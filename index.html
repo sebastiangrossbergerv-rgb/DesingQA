@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QA Design Lab · Diseño de Software para Ingenieros de Calidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ DESIGN TOKENS ============ */
+  :root {
+    --ink: #1a1614;
+    --paper: #f4efe6;
+    --paper-warm: #ebe3d3;
+    --accent: #d94f1e;        /* burnt orange */
+    --accent-2: #1f5e3a;      /* forest green */
+    --accent-3: #2a3a8c;      /* deep indigo */
+    --accent-4: #c89b1a;      /* mustard */
+    --muted: #6b5d4f;
+    --line: #2a221d;
+    --bad: #b8341e;
+    --good: #2f6b3a;
+    --warn: #b87f1a;
+
+    --serif: 'Fraunces', Georgia, serif;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+    --sans: 'Inter Tight', system-ui, sans-serif;
+
+    --max: 1280px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(217, 79, 30, 0.04) 0, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(42, 58, 140, 0.04) 0, transparent 40%);
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+  }
+
+  /* ============ NAV ============ */
+  nav.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  nav.topbar .inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand .dot {
+    width: 14px; height: 14px;
+    background: var(--accent);
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+  .nav-links {
+    display: flex; gap: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    flex-wrap: wrap;
+  }
+  .nav-links button {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 8px 14px;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    transition: all 0.15s;
+    border-radius: 4px;
+  }
+  .nav-links button:hover { background: var(--paper-warm); }
+  .nav-links button.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 64px 28px 48px;
+    position: relative;
+  }
+  .hero .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero .eyebrow::before {
+    content: ""; width: 32px; height: 1px; background: var(--ink);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(48px, 9vw, 124px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero .lede {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.2vw, 24px);
+    line-height: 1.45;
+    max-width: 720px;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+  .hero .stats {
+    display: flex; gap: 48px; flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .stat { font-family: var(--mono); }
+  .stat .n {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 42px;
+    color: var(--ink);
+    display: block;
+    line-height: 1;
+  }
+  .stat .l {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Decorative marks */
+  .hero-marks {
+    position: absolute;
+    top: 40px;
+    right: 28px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  @media (max-width: 720px) { .hero-marks { display: none; } }
+
+  /* ============ MAIN ============ */
+  main {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 32px 28px 96px;
+    position: relative;
+    z-index: 2;
+  }
+  .view { display: none; animation: fadeIn 0.35s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ SECTION HEADERS ============ */
+  .section-head {
+    margin-bottom: 36px;
+    border-top: 2px solid var(--ink);
+    padding-top: 18px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(32px, 5vw, 56px);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .section-head .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  /* ============ TUTORIAL MODE ============ */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0;
+    border: 1px solid var(--line);
+  }
+  .topic-card {
+    background: var(--paper);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 28px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .topic-card:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .topic-card .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .topic-card:hover .num { color: var(--accent-4); }
+  .topic-card h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .topic-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .topic-card:hover p { color: var(--paper-warm); }
+  .topic-card .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    margin-top: 12px;
+    align-self: flex-start;
+  }
+
+  /* Topic detail */
+  .topic-detail {
+    display: none;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(28px, 5vw, 64px);
+    margin-top: 24px;
+  }
+  .topic-detail.open { display: block; }
+  .back-btn {
+    background: transparent;
+    border: 1px solid var(--ink);
+    padding: 8px 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    margin-bottom: 28px;
+    transition: all 0.15s;
+  }
+  .back-btn:hover { background: var(--ink); color: var(--paper); }
+
+  .topic-detail h2 {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(36px, 6vw, 72px);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    margin-bottom: 16px;
+  }
+  .topic-detail .subtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .topic-detail h3 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 40px 0 14px;
+    letter-spacing: -0.02em;
+  }
+  .topic-detail h4 {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin: 28px 0 12px;
+  }
+  .topic-detail p { margin-bottom: 16px; font-size: 16px; }
+  .topic-detail ul { margin: 12px 0 18px 22px; }
+  .topic-detail ul li { margin-bottom: 6px; }
+
+  /* Code blocks */
+  pre.code {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 22px 24px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 16px 0 22px;
+    border-left: 4px solid var(--accent);
+    position: relative;
+  }
+  pre.code .label {
+    position: absolute;
+    top: 8px; right: 12px;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  pre.code.good { border-left-color: var(--good); }
+  pre.code.bad { border-left-color: var(--bad); }
+  pre.code .kw { color: #ff9966; }
+  pre.code .str { color: #c5e478; }
+  pre.code .com { color: #8a8580; font-style: italic; }
+  pre.code .fn { color: #87ceeb; }
+  pre.code .typ { color: #f5d76e; }
+
+  /* QA callout */
+  .qa-tip {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--accent-3);
+    padding: 18px 22px;
+    margin: 22px 0;
+    font-size: 14.5px;
+  }
+  .qa-tip .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent-3);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  @media (max-width: 720px) {
+    .comparison { grid-template-columns: 1fr; }
+  }
+  .comparison .col {
+    border: 1px solid var(--line);
+    padding: 18px;
+  }
+  .comparison .col.bad-col { border-left: 4px solid var(--bad); }
+  .comparison .col.good-col { border-left: 4px solid var(--good); }
+  .comparison .col h5 {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 10px;
+  }
+  .comparison .bad-col h5 { color: var(--bad); }
+  .comparison .good-col h5 { color: var(--good); }
+
+  /* ============ QUIZ MODE ============ */
+  .quiz-setup {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(28px, 5vw, 56px);
+    margin-bottom: 24px;
+  }
+  .quiz-setup h3 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .quiz-setup p { color: var(--muted); margin-bottom: 28px; }
+
+  .topic-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .chip {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: all 0.15s;
+    border-radius: 2px;
+  }
+  .chip:hover { background: var(--paper-warm); }
+  .chip.selected {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 16px 32px;
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+  .btn-primary:disabled {
+    background: var(--muted);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--ink);
+    padding: 14px 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-radius: 2px;
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+  /* Quiz Question */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  .progress-bar {
+    flex: 1;
+    margin: 0 16px;
+    height: 4px;
+    background: var(--paper-warm);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .quiz-question {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(24px, 4vw, 48px);
+  }
+  .q-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 4px 10px;
+    background: var(--accent);
+    color: var(--paper);
+    margin-bottom: 16px;
+    border-radius: 2px;
+  }
+  .q-text {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .q-code {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 20px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin-bottom: 20px;
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .option {
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    padding: 16px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    text-align: left;
+    font-family: inherit;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 3px;
+    color: var(--ink);
+  }
+  .option:hover:not(.locked) {
+    border-color: var(--ink);
+    background: var(--paper-warm);
+  }
+  .option .letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .option.correct {
+    background: #e8f0e4;
+    border-color: var(--good);
+    color: var(--good);
+  }
+  .option.correct .letter {
+    background: var(--good);
+    color: white;
+    border-color: var(--good);
+  }
+  .option.incorrect {
+    background: #f8e0db;
+    border-color: var(--bad);
+    color: var(--bad);
+  }
+  .option.incorrect .letter {
+    background: var(--bad);
+    color: white;
+    border-color: var(--bad);
+  }
+  .option.locked { cursor: default; }
+
+  .explanation {
+    margin-top: 18px;
+    padding: 20px;
+    background: var(--paper-warm);
+    border-left: 4px solid var(--accent-3);
+    border-radius: 0 4px 4px 0;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .explanation .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent-3);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .explanation p { font-size: 15px; line-height: 1.55; }
+  .explanation .qa-note {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--muted);
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  /* Quiz Results */
+  .results {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(28px, 5vw, 56px);
+    text-align: center;
+  }
+  .results .score-big {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(80px, 16vw, 180px);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .results .of {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .results .verdict {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .results .verdict.bad { color: var(--bad); }
+  .results .verdict.good { color: var(--good); }
+  .results .verdict.warn { color: var(--warn); }
+  .results .summary { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+  .results-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ============ FLASHCARDS ============ */
+  .flash-stage {
+    perspective: 1500px;
+    margin: 32px auto;
+    max-width: 760px;
+  }
+  .flashcard {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flash-side {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(24px, 5vw, 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  }
+  .flash-side.back {
+    transform: rotateY(180deg);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .flash-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .flash-side.back .flash-tag { color: var(--accent-4); }
+  .flash-term {
+    font-family: var(--serif);
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .flash-hint {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-top: auto;
+    padding-top: 16px;
+  }
+  .flash-def {
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .flash-def code {
+    background: rgba(255,255,255,0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.9em;
+  }
+  .flash-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .flash-counter {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--muted);
+    min-width: 60px;
+    text-align: center;
+  }
+  .icon-btn {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.15s;
+    border-radius: 50%;
+  }
+  .icon-btn:hover { background: var(--ink); color: var(--paper); }
+  .icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 28px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+  footer .row {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* Pattern card grid (for topic detail) */
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .pattern-grid .p-card {
+    border: 1px solid var(--line);
+    padding: 16px;
+    background: var(--paper-warm);
+  }
+  .pattern-grid .p-card h5 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pattern-grid .p-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Selection */
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--paper-warm); }
+  ::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 0; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="inner">
+    <div class="brand">
+      <span class="dot"></span>
+      QA · Design Lab
+    </div>
+    <div class="nav-links">
+      <button data-view="home" class="active">Inicio</button>
+      <button data-view="tutorial">Tutorial</button>
+      <button data-view="quiz">Examen</button>
+      <button data-view="flashcards">Flashcards</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ====================== HOME / HERO ====================== -->
+<div class="view active" id="view-home">
+  <section class="hero">
+    <div class="hero-marks">
+      Diseño II<br>
+      Patrones · SOLID · Refactoring<br>
+      Edición para QA
+    </div>
+    <div class="eyebrow">Manual de campo · v1.0</div>
+    <h1>El código<br>que <em>pruebas,</em><br>también se diseña.</h1>
+    <p class="lede">
+      Un laboratorio de estudio enfocado en lo que un Sr. QA Engineer debe dominar: principios SOLID, patrones de diseño, code smells y refactoring. Con ejemplos prácticos, examen interactivo y flashcards.
+    </p>
+    <div class="stats">
+      <div class="stat"><span class="n">12</span><span class="l">Temas</span></div>
+      <div class="stat"><span class="n">60+</span><span class="l">Preguntas</span></div>
+      <div class="stat"><span class="n">40+</span><span class="l">Flashcards</span></div>
+      <div class="stat"><span class="n">3</span><span class="l">Modos</span></div>
+    </div>
+  </section>
+
+  <main>
+    <div class="section-head">
+      <h2>Cómo usar este lab</h2>
+      <div class="meta">/ Guía rápida</div>
+    </div>
+
+    <div class="topic-grid">
+      <div class="topic-card" onclick="setView('tutorial')">
+        <div>
+          <div class="num">/ 01 — Lectura</div>
+          <h3>Tutorial guiado</h3>
+          <p>Recorre cada tema con teoría concisa y ejemplos prácticos en código. Pensado para QA: cómo cada concepto afecta la testeabilidad.</p>
+        </div>
+        <span class="tag">Empezar aquí →</span>
+      </div>
+      <div class="topic-card" onclick="setView('quiz')">
+        <div>
+          <div class="num">/ 02 — Práctica</div>
+          <h3>Examen interactivo</h3>
+          <p>Filtra por tema, responde, recibe explicación inmediata con un punto de vista de QA al final.</p>
+        </div>
+        <span class="tag">Modo evaluación →</span>
+      </div>
+      <div class="topic-card" onclick="setView('flashcards')">
+        <div>
+          <div class="num">/ 03 — Memorización</div>
+          <h3>Flashcards</h3>
+          <p>Repaso rápido tipo Anki. Voltea, avanza, repite. Ideal para fijar definiciones antes de una entrevista.</p>
+        </div>
+        <span class="tag">Repaso ágil →</span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top: 64px;">
+      <h2>Por qué a un QA le importa</h2>
+      <div class="meta">/ Mindset</div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border: 1px solid var(--line);">
+      <div style="padding: 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper);">
+        <div style="font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 12px;">Detección temprana</div>
+        <p style="font-family: var(--serif); font-size: 18px; line-height: 1.4;">Un QA con criterio de diseño detecta <em>fragilidad</em> en una clase antes de que se vuelva un bug en producción.</p>
+      </div>
+      <div style="padding: 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper-warm);">
+        <div style="font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-2); margin-bottom: 12px;">Testabilidad</div>
+        <p style="font-family: var(--serif); font-size: 18px; line-height: 1.4;">El código que viola SRP o DIP es <em>casi imposible</em> de mockear. Lo sabes cuando intentas escribir el primer unit test.</p>
+      </div>
+      <div style="padding: 32px; border-bottom: 1px solid var(--line); background: var(--paper);">
+        <div style="font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-3); margin-bottom: 12px;">Voz técnica</div>
+        <p style="font-family: var(--serif); font-size: 18px; line-height: 1.4;">Hablar de <em>code smells</em>, complejidad ciclomática y acoplamiento te coloca en igualdad con los devs en el code review.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ====================== TUTORIAL ====================== -->
+<div class="view" id="view-tutorial">
+  <main>
+    <div class="section-head">
+      <h2>Tutorial guiado</h2>
+      <div class="meta">/ 12 temas · Click en cada tarjeta</div>
+    </div>
+
+    <div class="topic-grid" id="topic-grid"></div>
+
+    <div class="topic-detail" id="topic-detail"></div>
+  </main>
+</div>
+
+<!-- ====================== QUIZ ====================== -->
+<div class="view" id="view-quiz">
+  <main>
+    <div class="section-head">
+      <h2>Examen</h2>
+      <div class="meta">/ Modo evaluación</div>
+    </div>
+
+    <div id="quiz-setup-screen" class="quiz-setup">
+      <h3>Configura tu examen</h3>
+      <p>Selecciona los temas, elige cuántas preguntas y empieza.</p>
+
+      <div style="font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px; color: var(--muted);">Temas</div>
+      <div class="topic-filter" id="topic-filter"></div>
+
+      <div style="font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px; color: var(--muted);">Cantidad de preguntas</div>
+      <div class="topic-filter" id="count-filter">
+        <button class="chip" data-count="5">5 preguntas</button>
+        <button class="chip selected" data-count="10">10 preguntas</button>
+        <button class="chip" data-count="20">20 preguntas</button>
+        <button class="chip" data-count="all">Todas</button>
+      </div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+        <button class="btn-primary" id="start-quiz">Comenzar examen →</button>
+        <button class="btn-ghost" id="select-all-topics">Seleccionar todos</button>
+      </div>
+    </div>
+
+    <div id="quiz-running-screen" style="display:none;">
+      <div class="quiz-progress">
+        <span id="q-counter">1 / 10</span>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span id="q-score">Aciertos: 0</span>
+      </div>
+      <div class="quiz-question">
+        <span class="q-tag" id="q-tag">Tema</span>
+        <div class="q-text" id="q-text"></div>
+        <div id="q-code-wrap"></div>
+        <div class="options" id="q-options"></div>
+        <div class="explanation" id="q-explanation">
+          <div class="label">Explicación</div>
+          <p id="exp-text"></p>
+          <div class="qa-note" id="qa-note"></div>
+        </div>
+        <div class="quiz-nav">
+          <button class="btn-ghost" id="quit-quiz">Salir</button>
+          <button class="btn-primary" id="next-question" disabled>Siguiente →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-results-screen" class="results" style="display:none;">
+      <div class="score-big" id="final-score">0</div>
+      <div class="of" id="final-of">de 10</div>
+      <div class="verdict" id="verdict-text"></div>
+      <div class="summary" id="summary-text"></div>
+      <div class="results-actions">
+        <button class="btn-primary" onclick="resetQuiz()">Otro examen →</button>
+        <button class="btn-ghost" onclick="setView('tutorial')">Repasar teoría</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ====================== FLASHCARDS ====================== -->
+<div class="view" id="view-flashcards">
+  <main>
+    <div class="section-head">
+      <h2>Flashcards</h2>
+      <div class="meta">/ Click en la tarjeta para voltear</div>
+    </div>
+
+    <div class="topic-filter" id="flash-filter" style="margin-bottom: 8px;"></div>
+
+    <div class="flash-stage">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="flash-side front">
+          <div class="flash-tag" id="flash-tag">Tema</div>
+          <div class="flash-term" id="flash-term">Término</div>
+          <div class="flash-hint">Click o presiona espacio para ver la respuesta</div>
+        </div>
+        <div class="flash-side back">
+          <div class="flash-tag" id="flash-tag-back">Tema</div>
+          <div class="flash-def" id="flash-def">Definición</div>
+          <div class="flash-hint" id="flash-example"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flash-controls">
+      <button class="icon-btn" id="flash-prev" onclick="prevCard()">←</button>
+      <span class="flash-counter" id="flash-counter">1 / 40</span>
+      <button class="icon-btn" id="flash-next" onclick="nextCard()">→</button>
+      <button class="btn-ghost" onclick="shuffleCards()">Mezclar</button>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="row">
+    <span>QA Design Lab · 2026</span>
+    <span>Apuntes basados en Diseño II</span>
+    <span>Hecho para aprender ⚙</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA: TOPICS (Tutorial)
+   ============================================================ */
+const TOPICS = [
+  {
+    id: 'relaciones-oo',
+    num: '01',
+    title: 'Relaciones OO',
+    subtitle: 'Dependencia, asociación, agregación, composición, herencia',
+    tag: 'Fundamentos',
+    content: `
+      <h3>¿Por qué importa para QA?</h3>
+      <p>Cuando lees un diagrama UML o el código que pruebas, identificar el <em>tipo de relación</em> entre clases te dice qué tan acoplado está el sistema. Más acoplamiento → más fragilidad → más superficie de pruebas que romper con cada cambio.</p>
+
+      <h4>Las 5 relaciones, de débil a fuerte</h4>
+      <div class="pattern-grid">
+        <div class="p-card"><h5>Dependencia</h5><p>Clase A <em>usa</em> brevemente a B (como parámetro o variable local). Sin estructura.</p></div>
+        <div class="p-card"><h5>Asociación</h5><p>A tiene una referencia a B como atributo. Estructural, pero sin "todo/parte".</p></div>
+        <div class="p-card"><h5>Agregación</h5><p>Todo/parte sin contención física. La parte sobrevive al todo.</p></div>
+        <div class="p-card"><h5>Composición</h5><p>Todo/parte con contención física. Si muere el todo, mueren las partes.</p></div>
+        <div class="p-card"><h5>Herencia</h5><p>"Es-un". B hereda comportamiento de A. Fuerte y permanente.</p></div>
+      </div>
+
+      <h4>Ejemplos en código</h4>
+      <pre class="code"><span class="com">// DEPENDENCIA — el método usa Logger pero no lo guarda</span>
+<span class="kw">class</span> <span class="typ">PaymentService</span> {
+    <span class="kw">public void</span> <span class="fn">charge</span>(<span class="typ">Order</span> o, <span class="typ">Logger</span> log) {
+        log.<span class="fn">info</span>(<span class="str">"Charging..."</span>);
+    }
+}
+
+<span class="com">// ASOCIACIÓN — Cart tiene una referencia a User</span>
+<span class="kw">class</span> <span class="typ">Cart</span> {
+    <span class="kw">private</span> <span class="typ">User</span> owner;  <span class="com">// referencia, no contención física</span>
+}
+
+<span class="com">// COMPOSICIÓN — el Pedido CONTIENE sus líneas; mueren con él</span>
+<span class="kw">class</span> <span class="typ">Order</span> {
+    <span class="kw">private final</span> <span class="typ">List</span>&lt;<span class="typ">OrderLine</span>&gt; lines = <span class="kw">new</span> <span class="typ">ArrayList</span>&lt;&gt;();
+}</pre>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA</span>
+        En tu test plan: una <em>composición</em> hace test setup más simple (creas el todo y las partes nacen contigo). Una <em>asociación</em> con inyección suele requerir mocks. Identifica la relación antes de escribir el unit test.
+      </div>
+
+      <h4>Heurística para identificar clases</h4>
+      <ul>
+        <li><strong>Sustantivos</strong> → candidatos a clases</li>
+        <li><strong>Verbos</strong> → candidatos a métodos</li>
+        <li><strong>Adjetivos</strong> → candidatos a atributos</li>
+      </ul>
+    `
+  },
+  {
+    id: 'olores',
+    num: '02',
+    title: 'Code Smells',
+    subtitle: 'Los 7 olores clásicos del software',
+    tag: 'Diagnóstico',
+    content: `
+      <h3>Catálogo de olores</h3>
+      <p>Un "olor" no es un bug, es una señal de que algo <em>huele mal</em> y probablemente se va a degradar. Como QA, son alarmas tempranas.</p>
+
+      <div class="pattern-grid">
+        <div class="p-card"><h5>Opacidad</h5><p>Nombres crípticos, comentarios inútiles. <em>"¿qué hace doStuff()?"</em></p></div>
+        <div class="p-card"><h5>Repetición innecesaria</h5><p>El mismo bloque copiado en 5 lugares. Cambias uno, olvidas los otros 4.</p></div>
+        <div class="p-card"><h5>Rigidez</h5><p>Un cambio simple causa cascada de cambios en muchos archivos.</p></div>
+        <div class="p-card"><h5>Complejidad innecesaria</h5><p>Código que no aporta valor. Candidato a código muerto.</p></div>
+        <div class="p-card"><h5>Fragilidad</h5><p>Cambias algo y se rompen cosas en lugares aparentemente no relacionados.</p></div>
+        <div class="p-card"><h5>Inmovilidad</h5><p>Hay código útil que no puedes extraer y reusar en otro proyecto.</p></div>
+        <div class="p-card"><h5>Viscosidad</h5><p>Es más fácil hacer las cosas mal que bien. El "atajo" gana siempre.</p></div>
+      </div>
+
+      <h4>Ejemplo: opacidad en estado salvaje</h4>
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Apesta</h5>
+          <pre class="code bad"><span class="kw">public boolean</span> <span class="fn">chk</span>(<span class="typ">int</span> x, <span class="typ">int</span> y) {
+    <span class="kw">if</span> (x &gt; 0 &amp;&amp; y &lt; 100) {
+        <span class="kw">return</span> <span class="kw">true</span>;
+    }
+    <span class="kw">return</span> <span class="kw">false</span>;
+}</pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Limpio</h5>
+          <pre class="code good"><span class="kw">public boolean</span> <span class="fn">isAgeValidForDiscount</span>(<span class="typ">int</span> age, <span class="typ">int</span> maxAge) {
+    <span class="kw">return</span> age &gt; <span class="typ">MIN_AGE</span>
+        &amp;&amp; age &lt; maxAge;
+}</pre>
+        </div>
+      </div>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA</span>
+        Cuando estés escribiendo nombres de tests (<code>shouldXWhenY</code>), si te cuesta describir lo que el método hace, es porque el método mismo tiene <em>opacidad</em>. El test te lo está diciendo.
+      </div>
+    `
+  },
+  {
+    id: 'solid',
+    num: '03',
+    title: 'Principios SOLID',
+    subtitle: 'Los cinco pilares del diseño orientado a objetos',
+    tag: 'SOLID',
+    content: `
+      <h3>S — Single Responsibility Principle</h3>
+      <p>Una clase tiene <em>una y solo una</em> razón para cambiar. Si un cambio de impuestos te obliga a tocar la clase <code>Reporte</code>, algo está mal.</p>
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Dos responsabilidades</h5>
+          <pre class="code bad"><span class="kw">class</span> <span class="typ">Invoice</span> {
+    <span class="kw">public</span> <span class="typ">BigDecimal</span> <span class="fn">calculateTotal</span>() { ... }
+    <span class="kw">public void</span> <span class="fn">saveToDatabase</span>() { ... }
+    <span class="kw">public void</span> <span class="fn">printPdf</span>() { ... }
+}</pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Separadas</h5>
+          <pre class="code good"><span class="kw">class</span> <span class="typ">Invoice</span> { ... <span class="com">// solo cálculo</span> }
+<span class="kw">class</span> <span class="typ">InvoiceRepository</span> { ... <span class="com">// persistencia</span> }
+<span class="kw">class</span> <span class="typ">InvoicePrinter</span> { ... <span class="com">// presentación</span> }</pre>
+        </div>
+      </div>
+
+      <h3>O — Open / Closed Principle</h3>
+      <p>Abierto para <em>extensión</em>, cerrado para <em>modificación</em>. Para agregar un nuevo tipo de descuento, no toques el código viejo: extiéndelo.</p>
+      <pre class="code"><span class="com">// En vez de un switch que crece infinitamente...</span>
+<span class="kw">interface</span> <span class="typ">DiscountStrategy</span> {
+    <span class="typ">BigDecimal</span> <span class="fn">apply</span>(<span class="typ">BigDecimal</span> price);
+}
+<span class="kw">class</span> <span class="typ">BlackFridayDiscount</span> <span class="kw">implements</span> <span class="typ">DiscountStrategy</span> { ... }
+<span class="kw">class</span> <span class="typ">StudentDiscount</span> <span class="kw">implements</span> <span class="typ">DiscountStrategy</span> { ... }
+<span class="com">// Agregar uno nuevo = nueva clase, cero modificaciones.</span></pre>
+
+      <h3>L — Liskov Substitution Principle</h3>
+      <p>Si <code>Pato</code> hereda de <code>Ave</code>, debe poder usarse en cualquier lugar donde se espere un <code>Ave</code> sin sorpresas. El clásico contraejemplo: <code>Cuadrado extends Rectángulo</code>.</p>
+      <pre class="code bad"><span class="kw">class</span> <span class="typ">Rectangle</span> {
+    <span class="kw">public void</span> <span class="fn">setWidth</span>(<span class="typ">int</span> w) { <span class="kw">this</span>.width = w; }
+    <span class="kw">public void</span> <span class="fn">setHeight</span>(<span class="typ">int</span> h) { <span class="kw">this</span>.height = h; }
+}
+<span class="kw">class</span> <span class="typ">Square</span> <span class="kw">extends</span> <span class="typ">Rectangle</span> {
+    <span class="kw">public void</span> <span class="fn">setWidth</span>(<span class="typ">int</span> w) {
+        <span class="kw">this</span>.width = w;
+        <span class="kw">this</span>.height = w;  <span class="com">// ¡sorpresa! cambia height</span>
+    }
+}
+<span class="com">// Test que rompe: setWidth(5); setHeight(10); expect height==10</span>
+<span class="com">// Falla con Square. LSP violado.</span></pre>
+
+      <h3>I — Interface Segregation Principle</h3>
+      <p>Mejor muchas interfaces pequeñas y específicas que una grande que obligue a implementar métodos vacíos.</p>
+
+      <h3>D — Dependency Inversion Principle</h3>
+      <p>Dependa de abstracciones, no de concreciones. La clase de alto nivel no debe importar al detalle de cómo guardas en MySQL.</p>
+      <pre class="code"><span class="com">// MAL: la clase de negocio conoce MySQL</span>
+<span class="kw">class</span> <span class="typ">OrderService</span> {
+    <span class="kw">private</span> <span class="typ">MySQLConnection</span> conn;  <span class="com">// ¡acoplada a la implementación!</span>
+}
+
+<span class="com">// BIEN: depende de una interfaz</span>
+<span class="kw">class</span> <span class="typ">OrderService</span> {
+    <span class="kw">private</span> <span class="typ">OrderRepository</span> repo;  <span class="com">// abstracción</span>
+    <span class="kw">public</span> <span class="fn">OrderService</span>(<span class="typ">OrderRepository</span> repo) { <span class="kw">this</span>.repo = repo; }
+}</pre>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA</span>
+        DIP es el principio que <em>te permite escribir unit tests</em>. Si una clase recibe sus dependencias por constructor (inyección), puedes pasarle mocks/stubs. Si usa <code>new</code> directo o singletons globales, prepárate para integration tests pesados.
+      </div>
+    `
+  },
+  {
+    id: 'axiomas',
+    num: '04',
+    title: 'Axiomas de Diseño',
+    subtitle: 'Cohesión, acoplamiento, KISS, divide y vencerás',
+    tag: 'Fundamentos',
+    content: `
+      <h3>Los 10 axiomas</h3>
+      <ol style="margin: 14px 0 22px 22px;">
+        <li><strong>Separación de responsabilidades</strong> — divide por capas/funciones</li>
+        <li><strong>Simplificar</strong> — KISS (Keep It Simple, Stupid)</li>
+        <li><strong>Alta cohesión</strong> — elementos relacionados juntos</li>
+        <li><strong>Bajo acoplamiento</strong> — pocas dependencias entre módulos</li>
+        <li><strong>Divide y vencerás</strong> — problemas pequeños son manejables</li>
+        <li><strong>Ocultamiento de información</strong> — esconde lo irrelevante</li>
+        <li><strong>Encapsulamiento</strong> — implementación detrás de interfaces</li>
+        <li><strong>Contratos</strong> — interfaces bien definidas</li>
+        <li><strong>Factoring</strong> — extraer lo común</li>
+        <li><strong>Abstracción</strong> — iterativo, alto a bajo nivel</li>
+      </ol>
+
+      <h4>Cohesión vs Acoplamiento (el dúo que define todo)</h4>
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Baja cohesión + Alto acoplamiento</h5>
+          <pre class="code bad"><span class="kw">class</span> <span class="typ">UtilityClass</span> {
+    <span class="kw">public static void</span> <span class="fn">sendEmail</span>() {...}
+    <span class="kw">public static void</span> <span class="fn">parseJSON</span>() {...}
+    <span class="kw">public static void</span> <span class="fn">calculateTax</span>() {...}
+    <span class="kw">public static void</span> <span class="fn">renderPDF</span>() {...}
+    <span class="com">// La "clase Dios" — todo y nada</span>
+}</pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Alta cohesión + Bajo acoplamiento</h5>
+          <pre class="code good"><span class="kw">class</span> <span class="typ">EmailSender</span> { ... }
+<span class="kw">class</span> <span class="typ">JsonParser</span> { ... }
+<span class="kw">class</span> <span class="typ">TaxCalculator</span> { ... }
+<span class="kw">class</span> <span class="typ">PdfRenderer</span> { ... }
+<span class="com">// Cada clase, una razón de ser</span></pre>
+        </div>
+      </div>
+
+      <h4>KISS y YAGNI</h4>
+      <ul>
+        <li><strong>KISS</strong>: Keep It Simple, Stupid. La solución más simple suele ser la correcta.</li>
+        <li><strong>YAGNI</strong>: You Aren't Gonna Need It. No agregues funciones "por si acaso".</li>
+        <li><strong>DRY</strong>: Don't Repeat Yourself. Si lo escribiste dos veces, abstrae.</li>
+      </ul>
+
+      <h4>Ley de Demeter (LoD)</h4>
+      <p>"Habla solo con tus amigos cercanos". No hagas cadenas como <code>order.getCustomer().getAddress().getCity().toUpperCase()</code>. Cada punto extra es acoplamiento extra.</p>
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Train wreck</h5>
+          <pre class="code bad"><span class="typ">String</span> city = order
+    .<span class="fn">getCustomer</span>()
+    .<span class="fn">getAddress</span>()
+    .<span class="fn">getCity</span>()
+    .<span class="fn">toUpperCase</span>();</pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Pregunta al amigo</h5>
+          <pre class="code good"><span class="typ">String</span> city = order.<span class="fn">getCustomerCity</span>();
+<span class="com">// La clase Order sabe cómo darte la ciudad,
+// tú no necesitas saber cómo está construida por dentro.</span></pre>
+        </div>
+      </div>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA</span>
+        Una violación de LoD se nota porque tu mock se vuelve una pesadilla: <code>when(order.getCustomer().getAddress().getCity()).thenReturn("SF")</code>. Si tu test parece una matrioska, el código viola Demeter.
+      </div>
+    `
+  },
+  {
+    id: 'creacionales',
+    num: '05',
+    title: 'Patrones Creacionales',
+    subtitle: 'Factory, Builder, Singleton',
+    tag: 'Patrones',
+    content: `
+      <h3>¿Qué hacen?</h3>
+      <p>Abstraen <em>cómo</em> se crean los objetos. Esconden las clases concretas que se instancian y desacoplan al cliente del proceso de creación.</p>
+
+      <h3>Factory Method</h3>
+      <p>Define una interfaz para crear objetos pero deja a las subclases decidir <em>cuál clase concreta</em> instanciar.</p>
+      <pre class="code"><span class="kw">abstract class</span> <span class="typ">PaymentProcessor</span> {
+    <span class="kw">public abstract</span> <span class="typ">Payment</span> <span class="fn">createPayment</span>();
+
+    <span class="kw">public void</span> <span class="fn">process</span>(<span class="typ">Order</span> order) {
+        <span class="typ">Payment</span> p = <span class="fn">createPayment</span>();  <span class="com">// la subclase decide</span>
+        p.<span class="fn">execute</span>(order);
+    }
+}
+<span class="kw">class</span> <span class="typ">StripeProcessor</span> <span class="kw">extends</span> <span class="typ">PaymentProcessor</span> {
+    <span class="kw">public</span> <span class="typ">Payment</span> <span class="fn">createPayment</span>() { <span class="kw">return new</span> <span class="typ">StripePayment</span>(); }
+}
+<span class="kw">class</span> <span class="typ">PayPalProcessor</span> <span class="kw">extends</span> <span class="typ">PaymentProcessor</span> {
+    <span class="kw">public</span> <span class="typ">Payment</span> <span class="fn">createPayment</span>() { <span class="kw">return new</span> <span class="typ">PayPalPayment</span>(); }
+}</pre>
+
+      <h3>Builder</h3>
+      <p>Para construir un objeto complejo paso a paso. El clásico: un constructor con 12 parámetros opcionales se convierte en <code>new Pizza.Builder().withCheese().withMushrooms().build()</code>.</p>
+      <pre class="code"><span class="typ">Pizza</span> p = <span class="kw">new</span> <span class="typ">Pizza</span>.<span class="typ">Builder</span>()
+    .<span class="fn">size</span>(<span class="str">"large"</span>)
+    .<span class="fn">crust</span>(<span class="str">"thin"</span>)
+    .<span class="fn">addTopping</span>(<span class="str">"mushrooms"</span>)
+    .<span class="fn">addTopping</span>(<span class="str">"olives"</span>)
+    .<span class="fn">build</span>();</pre>
+
+      <h3>Singleton</h3>
+      <p>Garantiza que una clase tenga <em>una sola</em> instancia con un punto de acceso global. Útil para configs, loggers, conexiones pesadas.</p>
+      <pre class="code"><span class="kw">class</span> <span class="typ">DatabaseConfig</span> {
+    <span class="kw">private static</span> <span class="typ">DatabaseConfig</span> instance;
+    <span class="kw">private</span> <span class="fn">DatabaseConfig</span>() { ... }  <span class="com">// constructor privado</span>
+
+    <span class="kw">public static</span> <span class="typ">DatabaseConfig</span> <span class="fn">getInstance</span>() {
+        <span class="kw">if</span> (instance == <span class="kw">null</span>) instance = <span class="kw">new</span> <span class="typ">DatabaseConfig</span>();
+        <span class="kw">return</span> instance;
+    }
+}</pre>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA · "Síndrome Singleton"</span>
+        El Singleton mal usado es el villano #1 de la testabilidad. Si <code>EmailService.getInstance().send(...)</code> está hardcodeado en medio de tu lógica, no puedes mockearlo sin gimnasia (PowerMock, etc.). En tu próximo code review pregunta: <em>"¿esto necesita ser singleton o solo un objeto inyectable de larga vida?"</em>
+      </div>
+    `
+  },
+  {
+    id: 'estructurales',
+    num: '06',
+    title: 'Patrones Estructurales',
+    subtitle: 'Adapter, Decorator, Bridge, Facade, DTO',
+    tag: 'Patrones',
+    content: `
+      <h3>Adapter</h3>
+      <p>Cuando dos interfaces no encajan, el adapter las traduce. Como un enchufe USB a HDMI.</p>
+      <pre class="code"><span class="com">// Sistema legacy</span>
+<span class="kw">interface</span> <span class="typ">OldPaymentAPI</span> { <span class="kw">void</span> <span class="fn">pay</span>(<span class="typ">int</span> cents); }
+
+<span class="com">// Sistema nuevo (espera otra forma)</span>
+<span class="kw">interface</span> <span class="typ">ModernPayment</span> { <span class="kw">void</span> <span class="fn">processPayment</span>(<span class="typ">Money</span> amount); }
+
+<span class="com">// Adapter traduce</span>
+<span class="kw">class</span> <span class="typ">PaymentAdapter</span> <span class="kw">implements</span> <span class="typ">ModernPayment</span> {
+    <span class="kw">private</span> <span class="typ">OldPaymentAPI</span> legacy;
+    <span class="kw">public void</span> <span class="fn">processPayment</span>(<span class="typ">Money</span> m) {
+        legacy.<span class="fn">pay</span>(m.<span class="fn">toCents</span>());
+    }
+}</pre>
+
+      <h3>Decorator</h3>
+      <p>Agrega funcionalidades a un objeto <em>sin modificar</em> su clase. Capas envolventes.</p>
+      <pre class="code"><span class="typ">Coffee</span> c = <span class="kw">new</span> <span class="typ">SimpleCoffee</span>();
+c = <span class="kw">new</span> <span class="typ">MilkDecorator</span>(c);
+c = <span class="kw">new</span> <span class="typ">SugarDecorator</span>(c);
+c = <span class="kw">new</span> <span class="typ">WhippedCreamDecorator</span>(c);
+<span class="typ">System</span>.out.<span class="fn">println</span>(c.<span class="fn">cost</span>());  <span class="com">// 5.50</span>
+<span class="typ">System</span>.out.<span class="fn">println</span>(c.<span class="fn">description</span>()); <span class="com">// "Coffee, milk, sugar, whipped cream"</span></pre>
+
+      <h3>Facade</h3>
+      <p>Una interfaz <em>simple</em> que esconde un subsistema complejo. Es el patrón detrás de muchas APIs públicas.</p>
+      <pre class="code"><span class="com">// Subsistema complejo: Audio, Video, Subtitles, DRM, Network</span>
+<span class="kw">class</span> <span class="typ">VideoPlayerFacade</span> {
+    <span class="kw">public void</span> <span class="fn">play</span>(<span class="typ">String</span> url) {
+        network.<span class="fn">connect</span>();
+        drm.<span class="fn">validate</span>();
+        codec.<span class="fn">decode</span>();
+        audio.<span class="fn">start</span>();
+        video.<span class="fn">start</span>();
+        <span class="com">// El cliente solo llama .play(), no necesita saber esto.</span>
+    }
+}</pre>
+
+      <h3>Bridge</h3>
+      <p>Separa una abstracción de su implementación para que ambas evolucionen sin tocarse. Útil cuando tienes una matriz "tipo × plataforma" que crecería en explosión combinatoria con herencia.</p>
+
+      <h3>DTO (Data Transfer Object)</h3>
+      <p>Objeto plano para transportar datos entre capas. Evita pasar 15 parámetros sueltos a un método.</p>
+      <pre class="code"><span class="com">// Sin DTO: lista de parámetros eterna</span>
+<span class="fn">createUser</span>(<span class="typ">String</span> n, <span class="typ">String</span> e, <span class="typ">int</span> a, <span class="typ">String</span> c, <span class="typ">String</span> p, <span class="typ">String</span> z, ...);
+
+<span class="com">// Con DTO: ordenado y extensible</span>
+<span class="fn">createUser</span>(<span class="typ">UserDTO</span> data);</pre>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA</span>
+        Cuando una API expone un DTO bien definido, tu suite de tests de contrato (API contract testing) es muchísimo más simple. Si recibes JSONs con estructura ad-hoc en cada endpoint, falta un DTO.
+      </div>
+    `
+  },
+  {
+    id: 'comportamiento',
+    num: '07',
+    title: 'Patrones de Comportamiento',
+    subtitle: 'Observer, Strategy',
+    tag: 'Patrones',
+    content: `
+      <h3>Observer (Publish/Subscribe)</h3>
+      <p>Cuando un objeto cambia, todos sus dependientes son notificados. Es la base de event-driven, listeners, RxJS, etc.</p>
+      <pre class="code"><span class="kw">class</span> <span class="typ">OrderSubject</span> {
+    <span class="kw">private</span> <span class="typ">List</span>&lt;<span class="typ">OrderObserver</span>&gt; observers = <span class="kw">new</span> <span class="typ">ArrayList</span>&lt;&gt;();
+
+    <span class="kw">public void</span> <span class="fn">subscribe</span>(<span class="typ">OrderObserver</span> o) { observers.<span class="fn">add</span>(o); }
+
+    <span class="kw">public void</span> <span class="fn">setStatus</span>(<span class="typ">String</span> status) {
+        <span class="kw">this</span>.status = status;
+        <span class="kw">for</span> (<span class="typ">OrderObserver</span> o : observers) o.<span class="fn">onChange</span>(status);
+    }
+}
+<span class="com">// EmailNotifier, SMSNotifier, AuditLogger... todos se enteran.</span>
+<span class="com">// Push: el sujeto envía datos. Pull: los observers piden datos.</span></pre>
+
+      <h3>Strategy</h3>
+      <p>Familia de algoritmos intercambiables. En lugar de un <code>switch</code> gigante, cada algoritmo es una clase.</p>
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Switch que crecerá para siempre</h5>
+          <pre class="code bad"><span class="kw">public</span> <span class="typ">BigDecimal</span> <span class="fn">calcShipping</span>(<span class="typ">String</span> method) {
+    <span class="kw">switch</span> (method) {
+        <span class="kw">case</span> <span class="str">"standard"</span>: <span class="kw">return</span> ...;
+        <span class="kw">case</span> <span class="str">"express"</span>: <span class="kw">return</span> ...;
+        <span class="kw">case</span> <span class="str">"overnight"</span>: <span class="kw">return</span> ...;
+        <span class="com">// y mañana habrá 8 más</span>
+    }
+}</pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Strategy</h5>
+          <pre class="code good"><span class="kw">interface</span> <span class="typ">ShippingStrategy</span> {
+    <span class="typ">BigDecimal</span> <span class="fn">calculate</span>(<span class="typ">Order</span> o);
+}
+<span class="kw">class</span> <span class="typ">StandardShipping</span> <span class="kw">implements</span> <span class="typ">ShippingStrategy</span> { ... }
+<span class="kw">class</span> <span class="typ">ExpressShipping</span> <span class="kw">implements</span> <span class="typ">ShippingStrategy</span> { ... }
+<span class="com">// Cliente solo recibe la estrategia.
+// Tests: una estrategia por test, aislado.</span></pre>
+        </div>
+      </div>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA</span>
+        Strategy es uno de los patrones más amigables para testing: cada estrategia se testea de forma aislada, y el cliente se testea con un mock de la interfaz. Si ves un <code>switch</code> de 200 líneas, sugiere strategy en el code review.
+      </div>
+    `
+  },
+  {
+    id: 'mvc',
+    num: '08',
+    title: 'MVC',
+    subtitle: 'Modelo, Vista, Controlador',
+    tag: 'Arquitectura',
+    content: `
+      <h3>Las tres capas</h3>
+      <div class="pattern-grid">
+        <div class="p-card"><h5>Vista</h5><p>Solicita y muestra datos al usuario. Valida entrada de usuario. <em>Nunca</em> contiene lógica de negocio.</p></div>
+        <div class="p-card"><h5>Controlador</h5><p>Expone servicios del modelo a las vistas. Entiende el protocolo y enruta requests.</p></div>
+        <div class="p-card"><h5>Modelo</h5><p>Lógica de negocio. <em>Agnóstico</em>: no sabe qué vista lo llamó. Una sola versión, sin importar cuántas vistas haya.</p></div>
+      </div>
+
+      <h3>Por qué importa</h3>
+      <ul>
+        <li>Reutilización: el mismo modelo sirve para web, móvil, CLI</li>
+        <li>Mantenimiento: tocar UI no toca lógica de negocio</li>
+        <li>Equipos especializados: frontend, backend, BD</li>
+        <li>Testabilidad: el modelo se testea sin levantar UI</li>
+      </ul>
+
+      <h4>El error clásico que detecta un QA</h4>
+      <pre class="code bad"><span class="com">// En un Controller — MAL</span>
+<span class="kw">public</span> <span class="typ">String</span> <span class="fn">getUserOrders</span>(<span class="typ">int</span> userId) {
+    <span class="typ">List</span>&lt;<span class="typ">Order</span>&gt; orders = orderRepo.<span class="fn">findByUser</span>(userId);
+
+    <span class="com">// Lógica de negocio en el controller — ❌</span>
+    <span class="kw">for</span> (<span class="typ">Order</span> o : orders) {
+        <span class="kw">if</span> (o.<span class="fn">getTotal</span>().<span class="fn">compareTo</span>(<span class="typ">BigDecimal</span>.<span class="typ">TEN</span>) &gt; 0) {
+            o.<span class="fn">applyDiscount</span>(<span class="str">"0.05"</span>);  <span class="com">// esto va en el modelo</span>
+        }
+    }
+    <span class="kw">return</span> json.<span class="fn">render</span>(orders);
+}</pre>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA</span>
+        Si tu test de un controller necesita preparar el estado de la base de datos para verificar el cálculo de un descuento, hay lógica de negocio mal ubicada. Los tests del modelo deberían cubrir eso sin tocar HTTP.
+      </div>
+
+      <h4>Integración (4ta capa común)</h4>
+      <p>Cualquier llamada externa (web services, sockets, colas) pasa por esta capa. Aísla el negocio de los detalles de comunicación.</p>
+    `
+  },
+  {
+    id: 'refactoring',
+    num: '09',
+    title: 'Refactoring',
+    subtitle: 'Mejorar diseño sin cambiar comportamiento',
+    tag: 'Mantenimiento',
+    content: `
+      <h3>Definición</h3>
+      <p>Es el arte de mejorar el diseño <em>sin cambiar el comportamiento externo</em>. La regla de oro: <strong>el comportamiento antes y después debe ser idéntico</strong>. Si necesitas arreglar bugs, eso no es refactoring.</p>
+
+      <h3>Tipos</h3>
+      <ul>
+        <li><strong>Small</strong>: refactorizar una clase</li>
+        <li><strong>Medium</strong>: varias clases relacionadas</li>
+        <li><strong>Large</strong>: dura semanas, afecta sistema completo</li>
+      </ul>
+
+      <h3>Catálogo esencial (extractos)</h3>
+
+      <h4>Extract Method</h4>
+      <p>Un método largo se vuelve difícil de entender. Extrae bloques con responsabilidad propia.</p>
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Antes</h5>
+          <pre class="code bad"><span class="kw">public void</span> <span class="fn">printOwing</span>() {
+    <span class="fn">printBanner</span>();
+
+    <span class="com">// imprime detalles</span>
+    <span class="typ">System</span>.out.<span class="fn">println</span>(<span class="str">"name: "</span> + name);
+    <span class="typ">System</span>.out.<span class="fn">println</span>(<span class="str">"amount: "</span> + <span class="fn">getOutstanding</span>());
+}</pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Después</h5>
+          <pre class="code good"><span class="kw">public void</span> <span class="fn">printOwing</span>() {
+    <span class="fn">printBanner</span>();
+    <span class="fn">printDetails</span>();
+}
+<span class="kw">private void</span> <span class="fn">printDetails</span>() {
+    <span class="typ">System</span>.out.<span class="fn">println</span>(<span class="str">"name: "</span> + name);
+    <span class="typ">System</span>.out.<span class="fn">println</span>(<span class="str">"amount: "</span> + <span class="fn">getOutstanding</span>());
+}</pre>
+        </div>
+      </div>
+
+      <h4>Replace Conditional with Polymorphism</h4>
+      <p>Los <code>switch</code> sobre tipos son grito de auxilio.</p>
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Antes</h5>
+          <pre class="code bad"><span class="kw">double</span> <span class="fn">getSpeed</span>() {
+    <span class="kw">switch</span> (type) {
+        <span class="kw">case</span> <span class="typ">EUROPEAN</span>: <span class="kw">return</span> <span class="fn">baseSpeed</span>();
+        <span class="kw">case</span> <span class="typ">AFRICAN</span>: <span class="kw">return</span> <span class="fn">baseSpeed</span>() - <span class="fn">load</span>();
+        <span class="kw">case</span> <span class="typ">NORWEGIAN</span>: <span class="kw">return</span> <span class="fn">topSpeed</span>();
+    }
+}</pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Después</h5>
+          <pre class="code good"><span class="kw">abstract class</span> <span class="typ">Bird</span> {
+    <span class="kw">abstract double</span> <span class="fn">getSpeed</span>();
+}
+<span class="kw">class</span> <span class="typ">EuropeanBird</span> { <span class="kw">double</span> <span class="fn">getSpeed</span>() {...} }
+<span class="kw">class</span> <span class="typ">AfricanBird</span>  { <span class="kw">double</span> <span class="fn">getSpeed</span>() {...} }</pre>
+        </div>
+      </div>
+
+      <h4>Otros del catálogo</h4>
+      <div class="pattern-grid">
+        <div class="p-card"><h5>Rename Method</h5><p>Renombra cuando el nombre miente o ya no refleja la función.</p></div>
+        <div class="p-card"><h5>Move Method</h5><p>Mueve un método a la clase que usa más sus datos.</p></div>
+        <div class="p-card"><h5>Inline Method</h5><p>Un método que solo delega — incorpora su cuerpo en el llamador.</p></div>
+        <div class="p-card"><h5>Pull Up Method</h5><p>Si subclases tienen el mismo método, súbelo a la superclase.</p></div>
+        <div class="p-card"><h5>Extract Interface</h5><p>Identifica un subconjunto de métodos y conviértelos en interfaz.</p></div>
+        <div class="p-card"><h5>Introduce Parameter Object</h5><p>Si pasas los mismos 4 parámetros juntos siempre, hazlos un DTO.</p></div>
+      </div>
+
+      <h3>Proceso de refactoring</h3>
+      <ol style="margin-left: 22px;">
+        <li>Seleccionar olor (smell)</li>
+        <li>Seleccionar forma de refactorización</li>
+        <li>Aplicar refactorización</li>
+        <li>Realizar pruebas</li>
+        <li>Comprobar que el comportamiento es igual</li>
+      </ol>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA</span>
+        Sin tests automatizados <em>no hay refactoring seguro</em>. La regla profesional: antes de refactorizar, asegúrate de tener una red de tests que detecte si el comportamiento cambia. Por eso un Sr. QA es el mejor aliado del equipo de refactoring.
+      </div>
+    `
+  },
+  {
+    id: 'metricas',
+    num: '10',
+    title: 'Métricas',
+    subtitle: 'Complejidad Ciclomática e Índice de Mantenibilidad',
+    tag: 'Medición',
+    content: `
+      <h3>Complejidad Ciclomática (CC)</h3>
+      <p>Cuenta los caminos lógicos independientes en un método. A mayor CC, más casos de prueba necesitas para cubrirlo.</p>
+
+      <h4>Cómo se calcula</h4>
+      <ul>
+        <li>Iniciar en <strong>1</strong></li>
+        <li>+1 por cada <code>if</code>, <code>while</code>, <code>for</code>, <code>repeat</code>, <code>&&</code>, <code>||</code></li>
+        <li>+1 por cada <code>case</code> en un <code>switch</code></li>
+      </ul>
+
+      <h4>Ejemplo</h4>
+      <pre class="code"><span class="kw">public</span> <span class="typ">String</span> <span class="fn">classify</span>(<span class="typ">int</span> age, <span class="kw">boolean</span> hasLicense) {
+    <span class="kw">if</span> (age &lt; <span class="typ">0</span>) <span class="kw">return</span> <span class="str">"invalid"</span>;          <span class="com">// +1</span>
+    <span class="kw">if</span> (age &lt; <span class="typ">18</span>) <span class="kw">return</span> <span class="str">"minor"</span>;            <span class="com">// +1</span>
+    <span class="kw">if</span> (age &gt;= <span class="typ">18</span> &amp;&amp; hasLicense) <span class="kw">return</span> <span class="str">"driver"</span>; <span class="com">// +1 if, +1 &&</span>
+    <span class="kw">if</span> (age &gt;= <span class="typ">65</span>) <span class="kw">return</span> <span class="str">"senior"</span>;            <span class="com">// +1</span>
+    <span class="kw">return</span> <span class="str">"adult"</span>;
+}
+<span class="com">// CC = 1 + 5 = 6 → simple, pero acercándose a "más complejo"</span></pre>
+
+      <h4>Tabla de riesgo</h4>
+      <div style="border: 1px solid var(--line); margin: 16px 0;">
+        <div style="display: grid; grid-template-columns: 1fr 2fr 1fr 2fr; font-family: var(--mono); font-size: 12px; background: var(--ink); color: var(--paper); padding: 10px 14px; text-transform: uppercase; letter-spacing: 0.1em;">
+          <span>CC</span><span>Interpretación</span><span>% Error</span><span>Mantenimiento</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 2fr 1fr 2fr; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 14px;">
+          <span><strong>1–10</strong></span><span>Simple</span><span>5%</span><span style="color: var(--good);">Bajo</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 2fr 1fr 2fr; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--paper-warm); font-size: 14px;">
+          <span><strong>11–20</strong></span><span>Más complejo</span><span>10%</span><span style="color: var(--warn);">Moderado</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 2fr 1fr 2fr; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 14px;">
+          <span><strong>21–50</strong></span><span>Complejo</span><span>20–40%</span><span style="color: var(--bad);">Alto</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 2fr 1fr 2fr; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--paper-warm); font-size: 14px;">
+          <span><strong>50–100</strong></span><span>Inestable</span><span>40%</span><span style="color: var(--bad);">Muy alto</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 2fr 1fr 2fr; padding: 10px 14px; font-size: 14px;">
+          <span><strong>&gt;100</strong></span><span>Holy Crap!</span><span>60%</span><span style="color: var(--bad);">Extremo</span>
+        </div>
+      </div>
+
+      <h3>Índice de Mantenibilidad (IM)</h3>
+      <p>Métrica entre 0 y 100. Mayor = más mantenible. Considera volumen, complejidad y líneas de código.</p>
+      <div style="border: 1px solid var(--line); margin: 16px 0;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr 3fr; font-family: var(--mono); font-size: 12px; background: var(--ink); color: var(--paper); padding: 10px 14px; text-transform: uppercase; letter-spacing: 0.1em;">
+          <span>Color</span><span>Rango</span><span>Mantenibilidad</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 3fr; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 14px;">
+          <span style="color: var(--good);">● Verde</span><span><strong>20–100</strong></span><span>Buena mantenibilidad</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 3fr; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--paper-warm); font-size: 14px;">
+          <span style="color: var(--warn);">● Amarillo</span><span><strong>10–19</strong></span><span>Moderadamente mantenible</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 3fr; padding: 10px 14px; font-size: 14px;">
+          <span style="color: var(--bad);">● Rojo</span><span><strong>0–9</strong></span><span>Baja mantenibilidad</span>
+        </div>
+      </div>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA</span>
+        En tu pipeline de CI puedes integrar SonarQube/Codacy/Code Climate. Si un PR sube la CC promedio de un módulo crítico de 8 a 22, esa es una señal para pedir más cobertura de pruebas <em>antes</em> de aprobar el merge. Métricas + QA criterio = pipeline saludable.
+      </div>
+    `
+  },
+  {
+    id: 'stupid',
+    num: '11',
+    title: 'STUPID',
+    subtitle: 'Lo opuesto a SOLID: qué evitar',
+    tag: 'Anti-patrones',
+    content: `
+      <h3>El acrónimo STUPID</h3>
+      <p>Cada letra es un anti-patrón que un Sr. QA debe reconocer al instante.</p>
+
+      <div class="pattern-grid">
+        <div class="p-card"><h5>S — Singleton</h5><p>Usar el patrón en todas partes. Lo vuelve la "variable global con clase" y mata la testabilidad.</p></div>
+        <div class="p-card"><h5>T — Tight Coupling</h5><p>Acoplamiento excesivo. Solución: inyección por parámetros + interfaces.</p></div>
+        <div class="p-card"><h5>U — Untestability</h5><p>Código que no se puede probar. Suele ser consecuencia de los anteriores.</p></div>
+        <div class="p-card"><h5>P — Premature Optimization</h5><p>Optimizar sin medir. Viola KISS y YAGNI.</p></div>
+        <div class="p-card"><h5>I — Indescriptive Naming</h5><p>Variables como <code>x</code>, <code>tmp</code>, <code>data2</code>. Opacidad pura.</p></div>
+        <div class="p-card"><h5>D — Duplication</h5><p>Copiar-pegar. Si lo pegaste dos veces, abstrae.</p></div>
+      </div>
+
+      <h4>Ejemplo: el cocktail STUPID</h4>
+      <pre class="code bad"><span class="kw">class</span> <span class="typ">U</span> {
+    <span class="kw">private static</span> <span class="typ">U</span> i;                              <span class="com">// S — singleton oculto</span>
+
+    <span class="kw">public void</span> <span class="fn">proc</span>(<span class="typ">String</span> d) {                       <span class="com">// I — proc, d... ¿qué es?</span>
+        <span class="typ">DB</span>.<span class="fn">getInstance</span>().<span class="fn">save</span>(d);                       <span class="com">// T — acoplado a singleton</span>
+        <span class="typ">Email</span>.<span class="fn">getInstance</span>().<span class="fn">send</span>(d);                    <span class="com">// T — y otro más</span>
+        <span class="com">// U — buena suerte mockeando esto para un test</span>
+
+        <span class="kw">for</span> (<span class="typ">int</span> j = <span class="typ">0</span>; j &lt; <span class="typ">1000000</span>; j++) {}          <span class="com">// P — optimización fantasma</span>
+
+        <span class="com">// D — copio-pego este bloque en 4 métodos más:</span>
+        <span class="typ">Logger</span>.<span class="fn">log</span>(<span class="str">"start"</span>); <span class="typ">Logger</span>.<span class="fn">log</span>(d); <span class="typ">Logger</span>.<span class="fn">log</span>(<span class="str">"end"</span>);
+    }
+}</pre>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA</span>
+        Cuando heredas una codebase legacy y los tests son inexistentes, busca STUPID. Cada hallazgo es una conversación útil con el equipo de devs. No es regañar — es identificar la deuda técnica con vocabulario común.
+      </div>
+    `
+  },
+  {
+    id: 'paquetes',
+    num: '12',
+    title: 'Principios de Paquetes',
+    subtitle: 'REP, CRP, CCP, ADP, SDP, SAP',
+    tag: 'Arquitectura',
+    content: `
+      <h3>Granularidad alta: principios de paquetes</h3>
+      <p>SOLID es para clases; estos principios son para <em>paquetes</em>, librerías y componentes. Te ayudan a decidir qué clases agrupar y cómo evolucionan juntas.</p>
+
+      <h4>Cohesión de paquetes (qué meto adentro)</h4>
+      <div class="pattern-grid">
+        <div class="p-card"><h5>REP — Reuse/Release Equivalence</h5><p>La unidad de reutilización es la unidad de release. Versiona lo que distribuyes.</p></div>
+        <div class="p-card"><h5>CRP — Common Reuse</h5><p>Las clases que se reutilizan juntas, se empaquetan juntas. Si importas el paquete, deberías usar (casi) todo.</p></div>
+        <div class="p-card"><h5>CCP — Common Closure</h5><p>Lo que cambia por el mismo motivo, va junto. Minimiza el "blast radius" de un cambio.</p></div>
+      </div>
+
+      <h4>Acoplamiento de paquetes (cómo se relacionan)</h4>
+      <div class="pattern-grid">
+        <div class="p-card"><h5>ADP — Acyclic Dependencies</h5><p>El grafo de dependencias entre paquetes <em>no debe tener ciclos</em>. Si A → B → A, todo se rompe.</p></div>
+        <div class="p-card"><h5>SDP — Stable Dependencies</h5><p>Depender en la dirección de la estabilidad. Lo inestable depende de lo estable.</p></div>
+        <div class="p-card"><h5>SAP — Stable Abstractions</h5><p>Lo estable debe ser abstracto. Para que sea estable pero extensible.</p></div>
+      </div>
+
+      <h4>Métricas SDP / SAP</h4>
+      <p><strong>Inestabilidad (I)</strong>: I = Ce / (Ca + Ce)</p>
+      <ul>
+        <li>Ce = dependencias salientes (efferent couplings)</li>
+        <li>Ca = dependencias entrantes (afferent couplings)</li>
+        <li>I cerca de 0 → muy estable (muchos dependen de él)</li>
+        <li>I cerca de 1 → muy inestable (depende de muchos)</li>
+      </ul>
+
+      <p><strong>Abstracción (A)</strong>: A = Na / Nc</p>
+      <ul>
+        <li>Na = número de clases abstractas (e interfaces)</li>
+        <li>Nc = número total de clases</li>
+        <li>A cerca de 0 → todo concreto</li>
+        <li>A cerca de 1 → todo abstracto</li>
+      </ul>
+
+      <h4>"La mañana después del síndrome"</h4>
+      <p>Si hay ciclos de dependencias, cualquier cambio se propaga en círculos: arreglas A, rompes B, arreglas B, rompes A. Solución típica: <strong>aplicar DIP</strong> introduciendo una interfaz que rompa el ciclo.</p>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA</span>
+        En arquitecturas micro-servicios o modulares, los ciclos de dependencias entre módulos son <em>el</em> indicador de que algo va a quemar en producción cuando alguien haga un cambio inocente. Herramientas como JDepend, Structure101 o ArchUnit (test framework!) te permiten escribir <em>tests de arquitectura</em> que fallan si alguien introduce un ciclo.
+      </div>
+    `
+  }
+];
+
+/* ============================================================
+   DATA: QUIZ QUESTIONS
+   ============================================================ */
+const QUESTIONS = [
+  // RELACIONES OO
+  {
+    topic: 'relaciones-oo',
+    topicLabel: 'Relaciones OO',
+    text: '¿Cuál relación implica que las "partes" se destruyen cuando se destruye el "todo"?',
+    options: ['Asociación', 'Agregación', 'Composición', 'Dependencia'],
+    correct: 2,
+    explanation: 'La composición es la única relación con contención física: si el todo muere, las partes mueren con él. La agregación comparte una referencia pero las partes pueden sobrevivir.',
+    qaNote: 'Para QA: en una composición, tus tests del "todo" generalmente no requieren mockear las "partes" porque ya las posee.'
+  },
+  {
+    topic: 'relaciones-oo',
+    topicLabel: 'Relaciones OO',
+    text: 'En este código, ¿qué tipo de relación existe entre PaymentService y Logger?',
+    code: 'class PaymentService {\n    public void charge(Order o, Logger log) {\n        log.info("Charging...");\n    }\n}',
+    options: ['Composición', 'Asociación', 'Dependencia', 'Herencia'],
+    correct: 2,
+    explanation: 'PaymentService no guarda Logger como atributo — lo recibe brevemente como parámetro. Es la relación más débil: dependencia. No es estructural.',
+    qaNote: 'Una dependencia es la más fácil de mockear: solo pasas un mock como parámetro al método.'
+  },
+  {
+    topic: 'relaciones-oo',
+    topicLabel: 'Relaciones OO',
+    text: 'Según la heurística de identificación de clases, los sustantivos son candidatos a:',
+    options: ['Métodos', 'Clases', 'Atributos', 'Paquetes'],
+    correct: 1,
+    explanation: 'Sustantivos → clases. Verbos → métodos. Adjetivos → atributos. Los artículos son simplemente artículos.',
+    qaNote: 'Esta heurística también te sirve para nombrar tests: el sustantivo es el sujeto bajo prueba, el verbo es la acción esperada.'
+  },
+  // CODE SMELLS
+  {
+    topic: 'olores',
+    topicLabel: 'Code Smells',
+    text: '"Cada cambio causa una cascada de cambios en paquetes, programas y clases" describe el olor:',
+    options: ['Fragilidad', 'Rigidez', 'Inmovilidad', 'Viscosidad'],
+    correct: 1,
+    explanation: 'Rigidez es la dificultad de mantenimiento por efectos cascada. Fragilidad es relacionada pero distinta: el código se ROMPE en muchos lugares cuando cambias algo.',
+    qaNote: 'En un sistema rígido, las suites de regresión deben ser amplias. Hablar de "rigidez" en code reviews es vocabulario profesional.'
+  },
+  {
+    topic: 'olores',
+    topicLabel: 'Code Smells',
+    text: '¿Qué olor describe "es más fácil implementar el cambio de forma incorrecta que hacerlo correctamente"?',
+    options: ['Opacidad', 'Viscosidad', 'Rigidez', 'Complejidad innecesaria'],
+    correct: 1,
+    explanation: 'Viscosidad: cuando el "camino del mal" es más corto que el "camino del bien", los devs eligen el atajo. Resultado: deuda técnica acelerada.',
+    qaNote: 'Detecta viscosidad observando los PRs: si todos usan workarounds repetidos en lugar de extender el diseño limpio, hay viscosidad.'
+  },
+  {
+    topic: 'olores',
+    topicLabel: 'Code Smells',
+    text: 'Un método llamado `doStuff(int x, int y)` que toma decisiones con números mágicos sin comentar, presenta:',
+    options: ['Inmovilidad', 'Fragilidad', 'Opacidad', 'Rigidez'],
+    correct: 2,
+    explanation: 'Opacidad es la dificultad para entender qué hace el código: nombres crípticos, sin contexto, números mágicos sin nombrar.',
+    qaNote: 'Si escribiendo el test te cuesta describir la condición en una oración, el método tiene opacidad.'
+  },
+  {
+    topic: 'olores',
+    topicLabel: 'Code Smells',
+    text: '"Líneas de código que se pueden unificar en una sola" describe:',
+    options: ['Complejidad innecesaria', 'Repetición innecesaria', 'Fragilidad', 'Inmovilidad'],
+    correct: 1,
+    explanation: 'Repetición innecesaria. Si la lógica está copiada, también lo están los bugs. Violación directa de DRY.',
+    qaNote: 'Cuando ves la misma lógica probada en 5 tests con copy-paste, ese es el momento de proponer refactoring al equipo de dev.'
+  },
+  // SOLID
+  {
+    topic: 'solid',
+    topicLabel: 'SOLID',
+    text: '¿Qué principio SOLID se viola en este código?',
+    code: 'class Invoice {\n    public BigDecimal calculateTotal() { ... }\n    public void saveToDatabase() { ... }\n    public void printPdf() { ... }\n    public void emailToCustomer() { ... }\n}',
+    options: ['LSP', 'OCP', 'SRP', 'DIP'],
+    correct: 2,
+    explanation: 'SRP (Single Responsibility): la clase tiene 4 razones distintas para cambiar — fórmula de cálculo, esquema de BD, formato PDF, infraestructura de email. Cualquiera de esos cambios la toca.',
+    qaNote: 'Una clase que viola SRP típicamente requiere docenas de mocks en cualquier test que la cubra. Si tu test setup ocupa media pantalla, sospecha de SRP.'
+  },
+  {
+    topic: 'solid',
+    topicLabel: 'SOLID',
+    text: '"Las entidades de software deben estar abiertas para extensión, cerradas para modificación" es:',
+    options: ['Open/Closed Principle', 'Single Responsibility', 'Liskov Substitution', 'Dependency Inversion'],
+    correct: 0,
+    explanation: 'OCP. Implementarlo bien suele requerir herencia, interfaces o composición + strategy. Mal implementado lleva a switch-case que crecen indefinidamente.',
+    qaNote: 'OCP te ayuda como QA: cuando se respeta, los tests existentes raramente se rompen al agregar features. Si cada feature rompe tests viejos, el código viola OCP.'
+  },
+  {
+    topic: 'solid',
+    topicLabel: 'SOLID',
+    text: 'Si "S" es subtipo de "T", entonces los objetos de tipo "T" deben poder reemplazarse con objetos de tipo "S" sin alterar el comportamiento. Esto es:',
+    options: ['Interface Segregation', 'Liskov Substitution', 'Open/Closed', 'Single Responsibility'],
+    correct: 1,
+    explanation: 'LSP (Liskov Substitution Principle). El ejemplo clásico de violación es Square extends Rectangle, donde Square cambia las dos dimensiones al asignar una.',
+    qaNote: 'Una violación de LSP se manifiesta en tests como: "este test pasa con la superclase pero falla con esta subclase". Si esto pasa, la herencia está mal modelada.'
+  },
+  {
+    topic: 'solid',
+    topicLabel: 'SOLID',
+    text: '¿Cuál de los siguientes incumple Dependency Inversion Principle?',
+    code: 'class OrderService {\n    private MySQLConnection db = new MySQLConnection();\n    public void save(Order o) { db.execute(...); }\n}',
+    options: [
+      'OrderService depende de una abstracción',
+      'OrderService depende de una implementación concreta (MySQLConnection)',
+      'OrderService usa demasiados métodos',
+      'No se viola ningún principio'
+    ],
+    correct: 1,
+    explanation: 'OrderService instancia y depende de MySQLConnection directamente. DIP exige depender de abstracciones (ej. una interfaz OrderRepository) inyectadas, no de detalles concretos.',
+    qaNote: 'Esta es la razón #1 por la que no puedes escribir un unit test rápido: no puedes sustituir MySQL por un mock sin levantar la BD real.'
+  },
+  {
+    topic: 'solid',
+    topicLabel: 'SOLID',
+    text: 'Tienes una interface `Worker` con 10 métodos. Algunos workers solo usan 3 de esos métodos pero deben implementarlos todos (con cuerpos vacíos o exceptions). ¿Qué principio violas?',
+    options: ['SRP', 'OCP', 'LSP', 'ISP'],
+    correct: 3,
+    explanation: 'ISP (Interface Segregation): "los clientes no deben ser forzados a depender de métodos que no usan". Solución: dividir Worker en interfaces más pequeñas y cohesivas.',
+    qaNote: 'Cuando ves métodos que lanzan UnsupportedOperationException en producción, casi siempre hay una violación de ISP detrás.'
+  },
+  // AXIOMAS
+  {
+    topic: 'axiomas',
+    topicLabel: 'Axiomas',
+    text: 'La medida de "qué tan relacionados están los elementos de un componente" se llama:',
+    options: ['Acoplamiento', 'Cohesión', 'Encapsulamiento', 'Abstracción'],
+    correct: 1,
+    explanation: 'Cohesión. Alta cohesión = elementos fuertemente relacionados con un solo propósito. Baja cohesión = clase Dios.',
+    qaNote: 'Alta cohesión correlaciona con tests pequeños y enfocados. Baja cohesión típicamente produce tests que cubren múltiples casos no relacionados en un mismo archivo.'
+  },
+  {
+    topic: 'axiomas',
+    topicLabel: 'Axiomas',
+    text: '"Habla solo con tus amigos cercanos, no con extraños" es:',
+    options: ['Open/Closed Principle', 'Law of Demeter', 'DRY', 'YAGNI'],
+    correct: 1,
+    explanation: 'Law of Demeter (LoD) o Principio del Menor Conocimiento. Evita cadenas como a.getB().getC().getD() — cada punto es acoplamiento.',
+    qaNote: 'Una cadena tipo train wreck (a.b().c().d().e()) hace tus mocks anidados como matrioshkas. Es señal directa para refactorizar.'
+  },
+  {
+    topic: 'axiomas',
+    topicLabel: 'Axiomas',
+    text: 'YAGNI significa:',
+    options: [
+      'Your Architecture Got Naturally Implemented',
+      'You Are Not Going to Implement',
+      'You Aren\'t Gonna Need It',
+      'Yet Another Generic Naming Issue'
+    ],
+    correct: 2,
+    explanation: 'You Aren\'t Gonna Need It. No agregues código "por si acaso lo necesitamos en el futuro". Implementa lo que sabes que necesitas hoy.',
+    qaNote: 'Código YAGNI = código que nadie testea bien porque "no se usa aún". Es donde se esconden bugs latentes.'
+  },
+  {
+    topic: 'axiomas',
+    topicLabel: 'Axiomas',
+    text: '¿Qué axioma se viola si tienes la misma fórmula de cálculo de impuesto duplicada en 7 lugares?',
+    options: ['KISS', 'DRY', 'YAGNI', 'LSP'],
+    correct: 1,
+    explanation: 'DRY (Don\'t Repeat Yourself). Si tienes que cambiar la tasa de impuesto, debes encontrar y modificar los 7 lugares — y olvidarás uno.',
+    qaNote: 'DRY también aplica a tests: si tu helper de setup está copiado en 5 test files, refactoriza a un fixture compartido.'
+  },
+  // CREACIONALES
+  {
+    topic: 'creacionales',
+    topicLabel: 'Creacionales',
+    text: 'Una clase que tiene un constructor privado y un método estático `getInstance()` implementa:',
+    options: ['Factory Method', 'Singleton', 'Builder', 'Strategy'],
+    correct: 1,
+    explanation: 'Singleton: constructor privado + método estático que devuelve la única instancia. Útil para configs y loggers, peligroso si se abusa.',
+    qaNote: 'El "síndrome Singleton": pone uno en todos lados → testabilidad cero. Pregunta siempre: ¿esto necesita ser singleton o solo un objeto de larga vida inyectable?'
+  },
+  {
+    topic: 'creacionales',
+    topicLabel: 'Creacionales',
+    text: '¿Cuál patrón usarías para construir un objeto Pizza con muchos parámetros opcionales (queso, masa, toppings, etc.)?',
+    options: ['Singleton', 'Builder', 'Factory Method', 'Observer'],
+    correct: 1,
+    explanation: 'Builder. Permite construir paso a paso un objeto complejo: new Pizza.Builder().size("L").addTopping("mushroom").build().',
+    qaNote: 'Builder hace los tests legibles: cada test puede crear su pizza específica de forma fluida, sin pasar nulls a un constructor de 8 parámetros.'
+  },
+  {
+    topic: 'creacionales',
+    topicLabel: 'Creacionales',
+    text: '¿Cuál es la consecuencia principal del abuso del patrón Singleton?',
+    options: [
+      'Mayor uso de memoria',
+      'Código más lento',
+      'Alto acoplamiento y baja testabilidad',
+      'Difícil de leer'
+    ],
+    correct: 2,
+    explanation: 'El abuso del Singleton crea dependencias globales ocultas. Las clases dependen del singleton sin declararlo explícitamente, lo que hace imposible sustituirlo por un mock en tests.',
+    qaNote: 'Un sistema lleno de singletons necesita herramientas como PowerMock o Mockito-inline para mocking estático. Sin ellas, los tests "unitarios" son realmente de integración.'
+  },
+  // ESTRUCTURALES
+  {
+    topic: 'estructurales',
+    topicLabel: 'Estructurales',
+    text: 'Tienes una API legacy con métodos `pay(int cents)` y necesitas integrarla con un sistema nuevo que espera `processPayment(Money m)`. ¿Qué patrón usas?',
+    options: ['Decorator', 'Adapter', 'Facade', 'Singleton'],
+    correct: 1,
+    explanation: 'Adapter. Es el patrón para hacer compatibles dos interfaces que no encajan. El Adapter "traduce" la llamada al formato esperado.',
+    qaNote: 'Cuando integras un sistema externo, un Adapter bien diseñado es donde colocas todos tus tests de integración. La lógica de negocio queda libre del formato externo.'
+  },
+  {
+    topic: 'estructurales',
+    topicLabel: 'Estructurales',
+    text: 'El patrón Decorator se conoce también como:',
+    options: ['Adaptador', 'Envoltorio (wrapper)', 'Puente', 'Fábrica'],
+    correct: 1,
+    explanation: 'Envoltorio o wrapper: rodea al objeto original con capas adicionales de funcionalidad sin modificar su clase.',
+    qaNote: 'Decorator se testea muy bien: cada decorador tiene su propio test enfocado, y combinaciones se prueban como integración.'
+  },
+  {
+    topic: 'estructurales',
+    topicLabel: 'Estructurales',
+    text: 'Una clase que expone un método simple `play(url)` pero internamente coordina audio, video, codec, DRM y red es un ejemplo de:',
+    options: ['Adapter', 'Bridge', 'Facade', 'Observer'],
+    correct: 2,
+    explanation: 'Facade. Provee una interfaz unificada y simple a un subsistema complejo. El cliente no necesita conocer los detalles internos.',
+    qaNote: 'Una Facade bien construida es tu superficie de pruebas más estable: testea el comportamiento público sin acoplarte a los detalles internos volátiles.'
+  },
+  {
+    topic: 'estructurales',
+    topicLabel: 'Estructurales',
+    text: '¿Para qué sirve un DTO (Data Transfer Object)?',
+    options: [
+      'Persistir datos en base de datos',
+      'Encapsular lógica de negocio',
+      'Transportar datos entre capas sin lógica de negocio',
+      'Implementar Singleton'
+    ],
+    correct: 2,
+    explanation: 'DTO es un objeto plano (POJO/POCO) que transporta datos. No contiene lógica, solo estructura. Evita listas de 15 parámetros sueltos.',
+    qaNote: 'Los DTOs son ideales para contract testing: defines un esquema (JSON Schema, Pact, OpenAPI) y validas que el DTO lo respete en cada cambio.'
+  },
+  // COMPORTAMIENTO
+  {
+    topic: 'comportamiento',
+    topicLabel: 'Comportamiento',
+    text: 'Cuando un objeto cambia su estado, otros objetos "dependientes" son notificados automáticamente. Esto es:',
+    options: ['Strategy', 'Observer', 'Decorator', 'Adapter'],
+    correct: 1,
+    explanation: 'Observer (Publish/Subscribe). El sujeto mantiene una lista de observers y los notifica al cambiar.',
+    qaNote: 'En tests de Observer, mockea los observers y verifica que recibieron las notificaciones esperadas con los argumentos correctos.'
+  },
+  {
+    topic: 'comportamiento',
+    topicLabel: 'Comportamiento',
+    text: 'Tienes un switch de 50 casos para calcular costos de envío según el método. ¿Qué patrón aplicarías?',
+    options: ['Singleton', 'Decorator', 'Strategy', 'Builder'],
+    correct: 2,
+    explanation: 'Strategy. Cada caso se convierte en una clase que implementa la interfaz ShippingStrategy. Agregar uno nuevo no toca el código existente (cumple OCP).',
+    qaNote: 'Strategy hace los tests modulares: cada estrategia se testea aislada, y el cliente se testea con un mock. Antes del switch eran 50 caminos en un solo test.'
+  },
+  {
+    topic: 'comportamiento',
+    topicLabel: 'Comportamiento',
+    text: 'En el patrón Observer, ¿cuál es la diferencia entre Push y Pull?',
+    options: [
+      'Push usa hilos, Pull no',
+      'Push envía la información en la notificación, Pull deja que el observer la solicite',
+      'Push es síncrono, Pull asíncrono',
+      'No hay diferencia'
+    ],
+    correct: 1,
+    explanation: 'Push: el sujeto envía los datos. Pull: el sujeto avisa que hubo cambio y los observers consultan lo que necesitan.',
+    qaNote: 'Pull tiende a generar menos tráfico de datos innecesarios pero más llamadas; Push es más eficiente si todos los observers necesitan los mismos datos.'
+  },
+  // MVC
+  {
+    topic: 'mvc',
+    topicLabel: 'MVC',
+    text: '¿Cuál capa NO debería contener lógica de negocio?',
+    options: ['Modelo', 'Vista', 'Integración', 'Todas las anteriores'],
+    correct: 1,
+    explanation: 'La Vista solo solicita y muestra datos. La lógica de negocio vive en el Modelo. El Controlador enruta. La Integración maneja comunicaciones externas.',
+    qaNote: 'Si tus tests E2E del frontend descubren bugs de lógica de negocio, hay lógica mal ubicada en la Vista. Esos bugs deberían ser detectados por unit tests del Modelo.'
+  },
+  {
+    topic: 'mvc',
+    topicLabel: 'MVC',
+    text: 'El Modelo en MVC debe ser:',
+    options: [
+      'Específico para cada Vista',
+      'Agnóstico — no debe saber qué Vista lo llama',
+      'Implementado en JavaScript',
+      'Un Singleton'
+    ],
+    correct: 1,
+    explanation: 'El Modelo es agnóstico al resto de las capas. Una sola implementación del Modelo sirve para Web, móvil, CLI o cualquier canal.',
+    qaNote: 'Esta agnosticidad es la que permite que tus tests unitarios del Modelo no necesiten levantar HTTP ni un browser.'
+  },
+  // REFACTORING
+  {
+    topic: 'refactoring',
+    topicLabel: 'Refactoring',
+    text: 'La regla de oro del refactoring es:',
+    options: [
+      'Reducir cantidad de líneas',
+      'Aumentar rendimiento',
+      'No cambiar el comportamiento externo',
+      'Corregir bugs al mismo tiempo'
+    ],
+    correct: 2,
+    explanation: 'Refactoring NO cambia el comportamiento externo. Si arreglas bugs simultáneamente, eso es otro tipo de cambio. Mezclarlos hace imposible saber qué causó qué.',
+    qaNote: 'Por esto QA es CRÍTICO en refactoring: tu suite de regresión es lo que garantiza que el comportamiento no cambió. Sin tests, no hay refactoring seguro.'
+  },
+  {
+    topic: 'refactoring',
+    topicLabel: 'Refactoring',
+    text: 'Tienes un método de 200 líneas con varios bloques que hacen cosas distintas. ¿Qué técnica aplicas?',
+    options: ['Rename Method', 'Move Method', 'Extract Method', 'Pull Up Method'],
+    correct: 2,
+    explanation: 'Extract Method: identificas bloques con responsabilidad propia y los conviertes en métodos privados con nombres descriptivos.',
+    qaNote: 'Después de Extract Method, cada método pequeño puede tener su propio test enfocado. Tu cobertura mejora sin escribir más assertions.'
+  },
+  {
+    topic: 'refactoring',
+    topicLabel: 'Refactoring',
+    text: 'Un `switch` grande sobre el "tipo" de un objeto se refactoriza idealmente con:',
+    options: [
+      'Extract Method',
+      'Replace Conditional with Polymorphism',
+      'Rename Method',
+      'Pull Up Field'
+    ],
+    correct: 1,
+    explanation: 'Replace Conditional with Polymorphism: cada caso del switch se convierte en una subclase que sobreescribe el método. Más OCP-friendly.',
+    qaNote: 'Esta refactorización suele bajar la complejidad ciclomática (CC) de un método grande a varios métodos de CC=1, lo cual baja el % de error esperado.'
+  },
+  {
+    topic: 'refactoring',
+    topicLabel: 'Refactoring',
+    text: 'Si pasas siempre los mismos 4 parámetros juntos a varios métodos, la técnica recomendada es:',
+    options: [
+      'Remove Parameter',
+      'Introduce Parameter Object',
+      'Hide Method',
+      'Inline Method'
+    ],
+    correct: 1,
+    explanation: 'Introduce Parameter Object: crea una clase (DTO) que agrupe esos parámetros. Reduce duplicación y mejora legibilidad.',
+    qaNote: 'Después de esta refactorización, tus tests pueden tener fixtures de "perfil de usuario", "datos de envío", etc., reusables y consistentes.'
+  },
+  // MÉTRICAS
+  {
+    topic: 'metricas',
+    topicLabel: 'Métricas',
+    text: 'Un método tiene 3 ifs, 1 while y un && dentro de un if. ¿Cuál es su Complejidad Ciclomática?',
+    options: ['4', '5', '6', '7'],
+    correct: 2,
+    explanation: 'Inicia en 1. +1 por cada if (3) → 4. +1 por while → 5. +1 por && → 6. CC = 6.',
+    qaNote: 'CC = 6 te dice cuántos caminos lógicos independientes hay. Como QA, ese es el mínimo de casos de prueba para cobertura de caminos.'
+  },
+  {
+    topic: 'metricas',
+    topicLabel: 'Métricas',
+    text: 'Un método con CC = 25 cae en la categoría:',
+    options: ['Simple', 'Más complejo', 'Complejo', 'Inestable'],
+    correct: 2,
+    explanation: 'CC entre 21-50 es "Complejo": 20-40% de error esperado, alto costo de mantenimiento. Es candidato urgente a refactoring.',
+    qaNote: 'Un CC de 25 te indica que necesitas al menos 25 casos de prueba para path coverage. Si tu test suite cubre menos, hay bugs latentes garantizados.'
+  },
+  {
+    topic: 'metricas',
+    topicLabel: 'Métricas',
+    text: 'En el Índice de Mantenibilidad (IM), un valor de 5 corresponde a:',
+    options: ['Buena mantenibilidad (verde)', 'Moderadamente mantenible (amarillo)', 'Baja mantenibilidad (rojo)', 'Excelente'],
+    correct: 2,
+    explanation: 'IM entre 0-9 = rojo, baja mantenibilidad. 10-19 amarillo, 20-100 verde.',
+    qaNote: 'Si un módulo crítico está en rojo, tu plan de pruebas de regresión debe ser exhaustivo. El IM es una buena señal para priorizar dónde invertir tiempo de QA.'
+  },
+  // STUPID
+  {
+    topic: 'stupid',
+    topicLabel: 'STUPID',
+    text: 'En el acrónimo STUPID, la "T" representa:',
+    options: ['Testing', 'Tight Coupling', 'Throw exceptions', 'Type safety'],
+    correct: 1,
+    explanation: 'Tight Coupling: acoplamiento excesivo entre módulos. Se evita inyectando dependencias por parámetro y usando interfaces.',
+    qaNote: 'Tight coupling = cuando un test "unitario" requiere levantar 5 colaboradores reales. Es la causa más común de tests lentos.'
+  },
+  {
+    topic: 'stupid',
+    topicLabel: 'STUPID',
+    text: 'Aplicar mejoras de performance sin medir primero es:',
+    options: ['Optimización justa', 'Premature Optimization', 'Pair Programming', 'YAGNI'],
+    correct: 1,
+    explanation: 'Premature Optimization. Violación clásica de KISS y YAGNI: optimizas algo que quizás no es cuello de botella, complicando el código sin beneficio real.',
+    qaNote: 'En QA, tus pruebas de performance deberían identificar dónde optimizar. Optimizar sin métricas previas es trabajar a ciegas.'
+  },
+  {
+    topic: 'stupid',
+    topicLabel: 'STUPID',
+    text: 'La "I" de STUPID significa:',
+    options: ['Inheritance abuse', 'Indescriptive Naming', 'Immutability', 'Interface mess'],
+    correct: 1,
+    explanation: 'Indescriptive Naming: nombres como x, tmp, data2, doStuff(). Versión extrema de opacidad.',
+    qaNote: 'Nombres opacos en producción aparecen también en logs y errores. Cuando un alert dice "Error in proc", buena suerte debuggeando.'
+  },
+  // PAQUETES
+  {
+    topic: 'paquetes',
+    topicLabel: 'Paquetes',
+    text: 'El principio ADP (Acyclic Dependencies) dice que entre paquetes:',
+    options: [
+      'Debe haber dependencias bidireccionales',
+      'No debe haber ciclos de dependencias',
+      'Solo puede haber 3 niveles de jerarquía',
+      'Todos deben depender de uno central'
+    ],
+    correct: 1,
+    explanation: 'ADP: el grafo de dependencias entre paquetes debe ser acíclico (un DAG). Los ciclos causan "morning after syndrome": arreglas A, rompes B, arreglas B, rompes A.',
+    qaNote: 'ArchUnit es una herramienta excelente que permite escribir tests de arquitectura que fallan automáticamente si se introduce un ciclo en el código.'
+  },
+  {
+    topic: 'paquetes',
+    topicLabel: 'Paquetes',
+    text: 'En la fórmula I = Ce / (Ca + Ce), un valor cercano a 1 indica:',
+    options: [
+      'Paquete muy estable',
+      'Paquete muy inestable',
+      'Paquete muy abstracto',
+      'Paquete muy concreto'
+    ],
+    correct: 1,
+    explanation: 'I cerca de 1 significa que el paquete depende de muchos otros (Ce alto) y pocos dependen de él (Ca bajo) → inestable: cambios externos lo afectan fácilmente.',
+    qaNote: 'Los paquetes inestables son candidatos a tener tests de regresión más amplios — cualquier cambio en sus dependencias puede romperlos.'
+  },
+  {
+    topic: 'paquetes',
+    topicLabel: 'Paquetes',
+    text: 'Según SAP (Stable Abstractions Principle), un paquete muy estable debería ser:',
+    options: ['Concreto', 'Abstracto', 'Pequeño', 'Privado'],
+    correct: 1,
+    explanation: 'SAP: un paquete estable (muchos dependen de él) debe ser también abstracto. Si es concreto y estable, sería rígido — imposible de extender sin romper a todos.',
+    qaNote: 'Interfaces y clases abstractas en paquetes núcleo son la base para sustituir implementaciones en tests con mocks/stubs.'
+  }
+];
+
+/* ============================================================
+   DATA: FLASHCARDS
+   ============================================================ */
+const FLASHCARDS = [
+  // Relaciones OO
+  { topic: 'Relaciones OO', term: 'Dependencia', def: 'Relación más débil. Objetos de una clase trabajan brevemente con objetos de otra (vía parámetro o variable local). No es estructural.', example: 'class A { void m(B b) { b.do(); } }' },
+  { topic: 'Relaciones OO', term: 'Asociación', def: 'Relación estructural con referencia como atributo. Sin "todo/parte", sin contención física.', example: 'class Order { private User customer; }' },
+  { topic: 'Relaciones OO', term: 'Agregación', def: 'Todo/parte sin contención física. La parte sobrevive al todo. Las partes pueden ser compartidas.', example: 'Universidad ↔ Profesor (un profesor puede dar clases en varias).' },
+  { topic: 'Relaciones OO', term: 'Composición', def: 'Todo/parte con contención física. Si se destruye el todo, las partes mueren con él.', example: 'class Order { private List<OrderLine> lines = new ArrayList<>(); }' },
+  { topic: 'Relaciones OO', term: 'Herencia', def: 'Relación "es-un". Una clase es tipo de otra. Generalización (arriba) → Especialización (abajo).', example: 'class Dog extends Animal' },
+
+  // Code smells
+  { topic: 'Code Smells', term: 'Opacidad', def: 'Dificultad para leer o entender el código. Nombres crípticos, números mágicos, comentarios inútiles.', example: 'void chk(int x, int y) { ... }' },
+  { topic: 'Code Smells', term: 'Repetición innecesaria', def: 'Líneas o bloques duplicados que se pueden unificar. Violación directa de DRY.', example: 'Misma fórmula de impuesto en 5 lugares distintos.' },
+  { topic: 'Code Smells', term: 'Rigidez', def: 'Dificultad de mantenimiento. Un cambio causa cascada de cambios en paquetes/clases.', example: 'Cambiar la firma de un método requiere editar 30 archivos.' },
+  { topic: 'Code Smells', term: 'Fragilidad', def: 'Cambios rompen código en lugares aparentemente no relacionados. Muy ligada a rigidez.', example: 'Modificas validación de email y se rompen tests de reportes.' },
+  { topic: 'Code Smells', term: 'Inmovilidad', def: 'Incapacidad de reutilizar código existente. Las partes útiles están demasiado acopladas a sacar.', example: 'Útil "Calculator" amarrada a logger interno propietario.' },
+  { topic: 'Code Smells', term: 'Viscosidad', def: 'Cuando es más fácil hacer lo incorrecto que lo correcto. El "atajo" gana siempre.', example: 'Agregar un if en lugar de extender la jerarquía como manda el diseño.' },
+  { topic: 'Code Smells', term: 'Complejidad innecesaria', def: 'Elementos que no aportan valor. Candidatos a código muerto.', example: 'Una capa de abstracción "por si acaso" que jamás se usó.' },
+
+  // SOLID
+  { topic: 'SOLID', term: 'SRP', def: 'Single Responsibility Principle. Una entidad debe tener una sola razón para cambiar. Alta cohesión.', example: 'Separa Invoice (cálculo) de InvoiceRepository (persistencia).' },
+  { topic: 'SOLID', term: 'OCP', def: 'Open/Closed Principle. Abierto para extensión, cerrado para modificación. Extiende sin tocar lo existente.', example: 'Interface DiscountStrategy + nuevas clases por cada nuevo descuento.' },
+  { topic: 'SOLID', term: 'LSP', def: 'Liskov Substitution Principle. Subtipos deben ser sustituibles por sus tipos base sin alterar el comportamiento.', example: 'Anti-ejemplo clásico: Square extends Rectangle rompe LSP.' },
+  { topic: 'SOLID', term: 'ISP', def: 'Interface Segregation Principle. Mejor varias interfaces pequeñas y específicas que una grande.', example: 'En vez de Worker con 10 métodos, divide en Eater, Sleeper, Coder.' },
+  { topic: 'SOLID', term: 'DIP', def: 'Dependency Inversion Principle. Depende de abstracciones, no de implementaciones concretas.', example: 'OrderService recibe un OrderRepository (interfaz), no un MySQLConnection.' },
+
+  // Axiomas y principios
+  { topic: 'Axiomas', term: 'Cohesión', def: 'Medida de interrelación entre elementos de un componente. Alta cohesión = mejor diseño.', example: 'Una clase EmailSender solo trata emails.' },
+  { topic: 'Axiomas', term: 'Acoplamiento', def: 'Medida de interconexión entre componentes. Bajo acoplamiento = mejor.', example: 'Inyección de dependencias reduce acoplamiento vs new directo.' },
+  { topic: 'Axiomas', term: 'KISS', def: 'Keep It Simple, Stupid. La solución más simple es usualmente la más correcta.', example: 'Un if claro > un map de funciones cripto-genérico para 2 casos.' },
+  { topic: 'Axiomas', term: 'YAGNI', def: 'You Aren\'t Gonna Need It. No añadir código pensando en necesidades futuras hipotéticas.', example: 'No abstraigas una clase "por si en un futuro hay 3 tipos".' },
+  { topic: 'Axiomas', term: 'DRY', def: 'Don\'t Repeat Yourself. No repitas la misma lógica en múltiples lugares.', example: 'Extrae la fórmula de IVA a un método único.' },
+  { topic: 'Axiomas', term: 'Law of Demeter', def: 'Principio del Menor Conocimiento. Solo te comunicas con tus amigos cercanos.', example: 'Evita: order.getUser().getAddress().getCity()' },
+  { topic: 'Axiomas', term: 'Encapsulamiento', def: 'Esconder los detalles de implementación detrás de una interfaz pública estable.', example: 'Atributos private + métodos públicos getters/setters controlados.' },
+  { topic: 'Axiomas', term: 'Abstracción', def: 'Recorrer el diseño desde alto nivel a bajo nivel de forma iterativa e incremental.', example: 'Primero modelas Order, luego sus campos, luego sus validaciones.' },
+
+  // Patrones
+  { topic: 'Patrones', term: 'Factory Method', def: 'Define una interfaz para crear objetos pero deja a las subclases decidir qué clase concreta instanciar.', example: 'PaymentProcessor.createPayment() — Stripe vs PayPal lo deciden las subclases.' },
+  { topic: 'Patrones', term: 'Builder', def: 'Construye un objeto complejo paso a paso. Útil para constructores con muchos parámetros opcionales.', example: 'new Pizza.Builder().size("L").addTopping("cheese").build()' },
+  { topic: 'Patrones', term: 'Singleton', def: 'Garantiza una sola instancia con punto de acceso global. Constructor privado + getInstance() estático.', example: 'DatabaseConfig.getInstance()' },
+  { topic: 'Patrones', term: 'Adapter', def: 'Traduce entre dos interfaces incompatibles. "Convertidor" entre sistemas que no encajan.', example: 'PaymentAdapter wraps OldPaymentAPI to expose ModernPayment interface.' },
+  { topic: 'Patrones', term: 'Decorator', def: 'Añade funcionalidades a un objeto envolviéndolo sin modificar su clase original. También llamado wrapper.', example: 'new SugarDecorator(new MilkDecorator(new Coffee()))' },
+  { topic: 'Patrones', term: 'Facade', def: 'Interfaz simple unificada que esconde la complejidad de un subsistema.', example: 'VideoPlayer.play(url) — internamente coordina audio, video, codec, DRM.' },
+  { topic: 'Patrones', term: 'Bridge', def: 'Separa abstracción de implementación para que evolucionen independientemente.', example: 'Renderer × Shape: cualquier combinación sin explosión combinatoria.' },
+  { topic: 'Patrones', term: 'Observer', def: 'Pub/Sub. Cuando un objeto cambia, todos sus observadores son notificados.', example: 'OrderSubject notifica a EmailNotifier, AuditLogger, SMSNotifier.' },
+  { topic: 'Patrones', term: 'Strategy', def: 'Familia de algoritmos intercambiables encapsulados en clases. Cliente recibe la estrategia.', example: 'ShippingStrategy: StandardShipping, ExpressShipping, OvernightShipping.' },
+  { topic: 'Patrones', term: 'DTO', def: 'Data Transfer Object. Objeto plano sin lógica que transporta datos entre capas.', example: 'createUser(UserDTO data) en vez de 15 parámetros sueltos.' },
+
+  // Refactoring
+  { topic: 'Refactoring', term: 'Refactoring', def: 'Mejorar el diseño del software sin cambiar su comportamiento externo.', example: 'Cambias estructura interna, los tests siguen verdes.' },
+  { topic: 'Refactoring', term: 'Extract Method', def: 'Tomar un bloque de código con responsabilidad propia y convertirlo en método separado.', example: 'Un método de 200 líneas → 8 métodos de 25 líneas cada uno.' },
+  { topic: 'Refactoring', term: 'Replace Conditional with Polymorphism', def: 'Reemplazar switch/if-else por jerarquía de clases con polimorfismo.', example: 'switch(type) { ... } → SubClassA, SubClassB con su propio override.' },
+  { topic: 'Refactoring', term: 'Introduce Parameter Object', def: 'Agrupar parámetros que viajan juntos siempre en un objeto/DTO.', example: 'method(a,b,c,d,e) → method(MyParams p)' },
+  { topic: 'Refactoring', term: 'Move Method', def: 'Trasladar un método a la clase que más usa sus datos.', example: 'Si Order.calculateUserDiscount() solo usa datos de User, muévelo a User.' },
+  { topic: 'Refactoring', term: 'Pull Up Method', def: 'Si dos subclases tienen el mismo método, súbelo a la superclase.', example: 'Cat.eat() y Dog.eat() idénticos → Animal.eat()' },
+  { topic: 'Refactoring', term: 'Inline Method', def: 'Si un método solo delega trivialmente, reemplaza llamadas por su cuerpo y elimínalo.', example: 'int getRating() { return moreThanFiveLateDeliveries() ? 2 : 1; } → inline donde se usa.' },
+
+  // Métricas
+  { topic: 'Métricas', term: 'Complejidad Ciclomática', def: 'Cantidad de caminos lógicos independientes en un método. Calcula: 1 + (cada if, while, for, &&, ||, case).', example: 'CC > 20 = candidato urgente a refactoring.' },
+  { topic: 'Métricas', term: 'Índice de Mantenibilidad', def: 'Métrica 0-100 que mide facilidad de mantenimiento. Verde 20-100, Amarillo 10-19, Rojo 0-9.', example: 'Considera CC + LOC + Halstead volume.' },
+
+  // STUPID
+  { topic: 'STUPID', term: 'STUPID', def: 'Anti-acrónimo: Singleton abuse, Tight coupling, Untestability, Premature optimization, Indescriptive naming, Duplication.', example: 'Si tu código tiene 3 de estos, hay deuda técnica seria.' },
+
+  // Paquetes
+  { topic: 'Paquetes', term: 'ADP', def: 'Acyclic Dependencies Principle. El grafo de dependencias entre paquetes no debe tener ciclos.', example: 'Si A → B → A, rompes el ciclo introduciendo una interfaz (DIP).' },
+  { topic: 'Paquetes', term: 'SDP', def: 'Stable Dependencies Principle. Dependa en la dirección de la estabilidad. I = Ce/(Ca+Ce).', example: 'Lo inestable depende de lo estable, no al revés.' },
+  { topic: 'Paquetes', term: 'SAP', def: 'Stable Abstractions Principle. Lo estable debe ser abstracto para mantener flexibilidad. A = Na/Nc.', example: 'Un paquete núcleo con muchas interfaces y clases abstractas.' }
+];
+
+/* ============================================================
+   APP STATE
+   ============================================================ */
+let state = {
+  currentView: 'home',
+  selectedTopics: new Set(TOPICS.map(t => t.id)),
+  questionCount: 10,
+  quizQuestions: [],
+  quizIndex: 0,
+  quizScore: 0,
+  quizAnswered: false,
+  flashIndex: 0,
+  flashCards: [...FLASHCARDS],
+  flashFilter: 'all'
+};
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function setView(view) {
+  state.currentView = view;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === view);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (view === 'tutorial') renderTopicGrid();
+  if (view === 'quiz') renderQuizSetup();
+  if (view === 'flashcards') renderFlashFilter();
+}
+
+document.querySelectorAll('.nav-links button').forEach(b => {
+  b.addEventListener('click', () => setView(b.dataset.view));
+});
+
+/* ============================================================
+   TUTORIAL
+   ============================================================ */
+function renderTopicGrid() {
+  const grid = document.getElementById('topic-grid');
+  document.getElementById('topic-detail').classList.remove('open');
+  grid.style.display = 'grid';
+  grid.innerHTML = TOPICS.map(t => `
+    <div class="topic-card" onclick="openTopic('${t.id}')">
+      <div>
+        <div class="num">/ ${t.num} — ${t.tag}</div>
+        <h3>${t.title}</h3>
+        <p>${t.subtitle}</p>
+      </div>
+      <span class="tag">Abrir →</span>
+    </div>
+  `).join('');
+}
+
+function openTopic(id) {
+  const topic = TOPICS.find(t => t.id === id);
+  if (!topic) return;
+  document.getElementById('topic-grid').style.display = 'none';
+  const detail = document.getElementById('topic-detail');
+  detail.classList.add('open');
+  detail.innerHTML = `
+    <button class="back-btn" onclick="closeTopic()">← Volver a temas</button>
+    <h2>${topic.title}</h2>
+    <div class="subtitle">${topic.subtitle}</div>
+    ${topic.content}
+  `;
+  window.scrollTo({ top: detail.offsetTop - 80, behavior: 'smooth' });
+}
+
+function closeTopic() {
+  renderTopicGrid();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+function renderQuizSetup() {
+  document.getElementById('quiz-setup-screen').style.display = 'block';
+  document.getElementById('quiz-running-screen').style.display = 'none';
+  document.getElementById('quiz-results-screen').style.display = 'none';
+
+  // Topic filter
+  const filter = document.getElementById('topic-filter');
+  filter.innerHTML = TOPICS.map(t => `
+    <button class="chip ${state.selectedTopics.has(t.id) ? 'selected' : ''}" data-topic="${t.id}">
+      ${t.title}
+    </button>
+  `).join('');
+  filter.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      const id = c.dataset.topic;
+      if (state.selectedTopics.has(id)) state.selectedTopics.delete(id);
+      else state.selectedTopics.add(id);
+      c.classList.toggle('selected');
+    });
+  });
+
+  // Count filter
+  document.querySelectorAll('#count-filter .chip').forEach(c => {
+    c.classList.toggle('selected', String(state.questionCount) === c.dataset.count);
+    c.onclick = () => {
+      document.querySelectorAll('#count-filter .chip').forEach(x => x.classList.remove('selected'));
+      c.classList.add('selected');
+      state.questionCount = c.dataset.count === 'all' ? 'all' : parseInt(c.dataset.count);
+    };
+  });
+}
+
+document.getElementById('select-all-topics').addEventListener('click', () => {
+  state.selectedTopics = new Set(TOPICS.map(t => t.id));
+  renderQuizSetup();
+});
+
+document.getElementById('start-quiz').addEventListener('click', () => {
+  if (state.selectedTopics.size === 0) {
+    alert('Selecciona al menos un tema');
+    return;
+  }
+  const pool = QUESTIONS.filter(q => state.selectedTopics.has(q.topic));
+  if (pool.length === 0) {
+    alert('No hay preguntas para esos temas');
+    return;
+  }
+  // shuffle
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  const n = state.questionCount === 'all' ? shuffled.length : Math.min(state.questionCount, shuffled.length);
+  state.quizQuestions = shuffled.slice(0, n);
+  state.quizIndex = 0;
+  state.quizScore = 0;
+  state.quizAnswered = false;
+  document.getElementById('quiz-setup-screen').style.display = 'none';
+  document.getElementById('quiz-running-screen').style.display = 'block';
+  renderCurrentQuestion();
+});
+
+function renderCurrentQuestion() {
+  const q = state.quizQuestions[state.quizIndex];
+  state.quizAnswered = false;
+  document.getElementById('q-counter').textContent = `${state.quizIndex + 1} / ${state.quizQuestions.length}`;
+  document.getElementById('q-score').textContent = `Aciertos: ${state.quizScore}`;
+  const pct = ((state.quizIndex) / state.quizQuestions.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-tag').textContent = q.topicLabel;
+  document.getElementById('q-text').textContent = q.text;
+  const codeWrap = document.getElementById('q-code-wrap');
+  if (q.code) {
+    codeWrap.innerHTML = `<pre class="q-code">${escapeHtml(q.code)}</pre>`;
+  } else {
+    codeWrap.innerHTML = '';
+  }
+  const opts = document.getElementById('q-options');
+  const letters = ['A', 'B', 'C', 'D'];
+  opts.innerHTML = q.options.map((opt, i) => `
+    <button class="option" data-i="${i}">
+      <span class="letter">${letters[i]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join('');
+  opts.querySelectorAll('.option').forEach(b => {
+    b.addEventListener('click', () => answerQuestion(parseInt(b.dataset.i)));
+  });
+  document.getElementById('q-explanation').classList.remove('show');
+  document.getElementById('next-question').disabled = true;
+  document.getElementById('next-question').textContent =
+    state.quizIndex === state.quizQuestions.length - 1 ? 'Ver resultados →' : 'Siguiente →';
+}
+
+function answerQuestion(i) {
+  if (state.quizAnswered) return;
+  state.quizAnswered = true;
+  const q = state.quizQuestions[state.quizIndex];
+  const opts = document.querySelectorAll('#q-options .option');
+  opts.forEach((o, idx) => {
+    o.classList.add('locked');
+    if (idx === q.correct) o.classList.add('correct');
+    else if (idx === i) o.classList.add('incorrect');
+  });
+  if (i === q.correct) state.quizScore++;
+  document.getElementById('q-score').textContent = `Aciertos: ${state.quizScore}`;
+  const exp = document.getElementById('q-explanation');
+  document.getElementById('exp-text').textContent = q.explanation;
+  document.getElementById('qa-note').textContent = '🧪 ' + (q.qaNote || '');
+  exp.classList.add('show');
+  document.getElementById('next-question').disabled = false;
+}
+
+document.getElementById('next-question').addEventListener('click', () => {
+  if (state.quizIndex < state.quizQuestions.length - 1) {
+    state.quizIndex++;
+    renderCurrentQuestion();
+  } else {
+    showResults();
+  }
+});
+
+document.getElementById('quit-quiz').addEventListener('click', () => {
+  if (confirm('¿Salir del examen?')) renderQuizSetup();
+});
+
+function showResults() {
+  document.getElementById('quiz-running-screen').style.display = 'none';
+  document.getElementById('quiz-results-screen').style.display = 'block';
+  document.getElementById('final-score').textContent = state.quizScore;
+  document.getElementById('final-of').textContent = `de ${state.quizQuestions.length}`;
+  const pct = (state.quizScore / state.quizQuestions.length) * 100;
+  const v = document.getElementById('verdict-text');
+  const s = document.getElementById('summary-text');
+  if (pct >= 80) {
+    v.textContent = 'Excelente — listo para code reviews exigentes';
+    v.className = 'verdict good';
+    s.textContent = 'Dominas los conceptos. Ahora aplícalos: identifica un code smell en tu próximo PR y proponlo en el review.';
+  } else if (pct >= 60) {
+    v.textContent = 'Bien — base sólida con espacio para pulir';
+    v.className = 'verdict warn';
+    s.textContent = 'Repasa los temas donde fallaste y vuelve a intentar. Especial atención a patrones y SOLID.';
+  } else {
+    v.textContent = 'A repasar — esto se construye con repetición';
+    v.className = 'verdict bad';
+    s.textContent = 'Ve al modo Tutorial, lee los temas con calma y usa las flashcards para fijar definiciones.';
+  }
+}
+
+function resetQuiz() {
+  renderQuizSetup();
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* ============================================================
+   FLASHCARDS
+   ============================================================ */
+function renderFlashFilter() {
+  const topics = [...new Set(FLASHCARDS.map(c => c.topic))];
+  const filter = document.getElementById('flash-filter');
+  filter.innerHTML = `
+    <button class="chip ${state.flashFilter === 'all' ? 'selected' : ''}" data-filter="all">Todas (${FLASHCARDS.length})</button>
+    ${topics.map(t => `
+      <button class="chip ${state.flashFilter === t ? 'selected' : ''}" data-filter="${t}">${t}</button>
+    `).join('')}
+  `;
+  filter.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      state.flashFilter = c.dataset.filter;
+      state.flashCards = state.flashFilter === 'all'
+        ? [...FLASHCARDS]
+        : FLASHCARDS.filter(x => x.topic === state.flashFilter);
+      state.flashIndex = 0;
+      renderFlashFilter();
+      renderFlashcard();
+    });
+  });
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const card = state.flashCards[state.flashIndex];
+  if (!card) return;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('flash-tag').textContent = card.topic;
+  document.getElementById('flash-tag-back').textContent = card.topic;
+  document.getElementById('flash-term').textContent = card.term;
+  document.getElementById('flash-def').textContent = card.def;
+  document.getElementById('flash-example').textContent = card.example ? '💡 ' + card.example : '';
+  document.getElementById('flash-counter').textContent = `${state.flashIndex + 1} / ${state.flashCards.length}`;
+  document.getElementById('flash-prev').disabled = state.flashIndex === 0;
+  document.getElementById('flash-next').disabled = state.flashIndex === state.flashCards.length - 1;
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function nextCard() {
+  if (state.flashIndex < state.flashCards.length - 1) {
+    state.flashIndex++;
+    renderFlashcard();
+  }
+}
+
+function prevCard() {
+  if (state.flashIndex > 0) {
+    state.flashIndex--;
+    renderFlashcard();
+  }
+}
+
+function shuffleCards() {
+  state.flashCards = [...state.flashCards].sort(() => Math.random() - 0.5);
+  state.flashIndex = 0;
+  renderFlashcard();
+}
+
+// Keyboard shortcuts for flashcards
+document.addEventListener('keydown', (e) => {
+  if (state.currentView !== 'flashcards') return;
+  if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+  if (e.key === ' ') { e.preventDefault(); flipCard(); }
+  if (e.key === 'ArrowRight') nextCard();
+  if (e.key === 'ArrowLeft') prevCard();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderTopicGrid();
+renderQuizSetup();
+renderFlashFilter();
+</script>
+</body>
+</html>

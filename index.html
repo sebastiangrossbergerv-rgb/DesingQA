@@ -1508,6 +1508,260 @@
   .flash-status-bar .dot-known { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
   .flash-status-bar .dot-unknown { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
   .flash-status-bar .dot-pending { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+
+  /* ============ STUDY GUIDE COMPONENTS ============ */
+
+  /* Analogy block — "Imagina que..." */
+  .analogy {
+    background: linear-gradient(135deg, rgba(255, 204, 0, 0.06), rgba(255, 46, 147, 0.04));
+    border: 1px solid rgba(255, 204, 0, 0.2);
+    border-left: 4px solid var(--accent-4);
+    padding: 22px 26px;
+    margin: 22px 0;
+    border-radius: 4px;
+    position: relative;
+  }
+  [data-theme="light"] .analogy {
+    background: linear-gradient(135deg, rgba(184, 134, 11, 0.05), rgba(217, 0, 143, 0.03));
+  }
+  .analogy .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent-4);
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .analogy p {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 0 0 10px 0 !important;
+  }
+  .analogy p:last-child { margin-bottom: 0 !important; }
+  .analogy strong { color: var(--accent-4); }
+
+  /* Problem statement — what hurts without this */
+  .problem-box {
+    background: rgba(255, 71, 87, 0.05);
+    border: 1px solid rgba(255, 71, 87, 0.18);
+    border-left: 4px solid var(--bad);
+    padding: 18px 22px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  [data-theme="light"] .problem-box {
+    background: rgba(217, 45, 32, 0.04);
+  }
+  .problem-box .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--bad);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .problem-box p {
+    margin-bottom: 8px !important;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* Detection signals — "Cómo lo detectas" */
+  .signals-box {
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    padding: 18px 22px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .signals-box .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent-2);
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .signals-box ul {
+    margin: 0 0 0 22px !important;
+    color: var(--ink) !important;
+  }
+  .signals-box ul li {
+    margin-bottom: 6px;
+    font-size: 14.5px;
+  }
+  .signals-box code {
+    background: var(--paper-elev);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 0.9em;
+    color: var(--accent);
+    border: 1px solid var(--line);
+  }
+
+  /* Trap box — common mistake */
+  .trap-box {
+    background: rgba(255, 165, 2, 0.05);
+    border: 1px solid rgba(255, 165, 2, 0.2);
+    border-left: 4px solid var(--warn);
+    padding: 18px 22px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  [data-theme="light"] .trap-box {
+    background: rgba(181, 71, 8, 0.04);
+  }
+  .trap-box .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--warn);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .trap-box p { font-size: 15px; line-height: 1.5; margin-bottom: 0 !important; }
+
+  /* Memorable summary — last takeaway */
+  .remember-box {
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.08), rgba(57, 255, 20, 0.04));
+    border: 2px solid var(--accent);
+    padding: 24px 28px;
+    margin: 28px 0;
+    border-radius: 4px;
+    text-align: center;
+    box-shadow: 0 0 32px rgba(0, 229, 255, 0.1);
+  }
+  [data-theme="light"] .remember-box {
+    background: linear-gradient(135deg, rgba(0, 102, 255, 0.05), rgba(0, 135, 90, 0.03));
+  }
+  .remember-box .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .remember-box p {
+    font-family: var(--display);
+    font-size: clamp(18px, 2.5vw, 22px);
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 !important;
+    font-style: italic;
+  }
+  .remember-box strong { color: var(--accent); font-style: normal; }
+
+  /* Steps list — numbered process */
+  .steps {
+    counter-reset: step;
+    list-style: none !important;
+    margin: 18px 0 !important;
+    padding: 0 !important;
+  }
+  .steps li {
+    counter-increment: step;
+    padding: 14px 18px 14px 56px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    margin-bottom: 8px !important;
+    border-radius: 4px;
+    position: relative;
+    font-size: 15px;
+    color: var(--ink) !important;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: var(--paper);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: var(--glow-cyan);
+  }
+  [data-theme="light"] .steps li::before { color: white; }
+  .steps li strong { color: var(--accent); }
+
+  /* TL;DR box */
+  .tldr {
+    background: var(--paper-elev);
+    border: 1px solid var(--line-strong);
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    border-radius: 4px;
+    border-top: 3px solid var(--accent);
+  }
+  .tldr .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .tldr p {
+    font-size: 15.5px !important;
+    line-height: 1.55 !important;
+    margin: 0 !important;
+    color: var(--ink) !important;
+  }
+
+  /* Section divider with label */
+  .section-divider {
+    margin: 36px 0 18px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-divider .line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .section-divider .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    padding: 4px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+  }
+
+  /* Source citation */
+  .source-cite {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-style: italic;
+  }
 </style>
 </head>
 <body>
@@ -1799,47 +2053,96 @@ const TOPICS = [
     subtitle: 'Dependencia, asociación, agregación, composición, herencia',
     tag: 'Fundamentos',
     content: `
-      <h3>¿Por qué importa para QA?</h3>
-      <p>Cuando lees un diagrama UML o el código que pruebas, identificar el <em>tipo de relación</em> entre clases te dice qué tan acoplado está el sistema. Más acoplamiento → más fragilidad → más superficie de pruebas que romper con cada cambio.</p>
-
-      <h4>Las 5 relaciones, de débil a fuerte</h4>
-      <div class="pattern-grid">
-        <div class="p-card"><h5>Dependencia</h5><p>Clase A <em>usa</em> brevemente a B (como parámetro o variable local). Sin estructura.</p></div>
-        <div class="p-card"><h5>Asociación</h5><p>A tiene una referencia a B como atributo. Estructural, pero sin "todo/parte".</p></div>
-        <div class="p-card"><h5>Agregación</h5><p>Todo/parte sin contención física. La parte sobrevive al todo.</p></div>
-        <div class="p-card"><h5>Composición</h5><p>Todo/parte con contención física. Si muere el todo, mueren las partes.</p></div>
-        <div class="p-card"><h5>Herencia</h5><p>"Es-un". B hereda comportamiento de A. Fuerte y permanente.</p></div>
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>Hay 5 formas en que las clases se relacionan. Van de débil (dependencia) a fuerte (herencia). Cuanto más fuerte la relación, más acoplado está el sistema y más cuidado hay que tener al cambiar las cosas.</p>
       </div>
 
-      <h4>Ejemplos en código</h4>
-      <pre class="code"><span class="com">// DEPENDENCIA — el método usa Logger pero no lo guarda</span>
+      <div class="analogy">
+        <div class="label">⚡ Imagina que...</div>
+        <p>Piensa en una <strong>universidad</strong>:</p>
+        <p>• Un <em>estudiante necesita un bolígrafo</em> para firmar un examen (lo usa un momento y ya). Eso es <strong>dependencia</strong>.</p>
+        <p>• Un <em>estudiante tiene un carné</em> universitario que lleva siempre. Eso es <strong>asociación</strong>.</p>
+        <p>• Una <em>universidad tiene profesores</em>, pero un profesor puede dar clases en varias universidades. Si la universidad cierra, el profesor sigue existiendo. Eso es <strong>agregación</strong>.</p>
+        <p>• Un <em>cuerpo humano tiene órganos</em>. Si el cuerpo muere, los órganos también. Eso es <strong>composición</strong>.</p>
+        <p>• Un <em>perro ES UN animal</em>. No "tiene un" animal — directamente lo es. Eso es <strong>herencia</strong>.</p>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Las 5 relaciones</div><div class="line"></div></div>
+
+      <h3>1. Dependencia · La más débil</h3>
+      <p>Objetos de una clase trabajan <em>brevemente</em> con objetos de otra. No es estructural — la clase no guarda una referencia permanente.</p>
+      <pre class="code"><span class="com">// PaymentService usa Logger solo dentro del método.
+// No lo guarda como atributo. Pura dependencia.</span>
 <span class="kw">class</span> <span class="typ">PaymentService</span> {
     <span class="kw">public void</span> <span class="fn">charge</span>(<span class="typ">Order</span> o, <span class="typ">Logger</span> log) {
-        log.<span class="fn">info</span>(<span class="str">"Charging..."</span>);
+        log.<span class="fn">info</span>(<span class="str">"Cobrando..."</span>);
     }
-}
-
-<span class="com">// ASOCIACIÓN — Cart tiene una referencia a User</span>
-<span class="kw">class</span> <span class="typ">Cart</span> {
-    <span class="kw">private</span> <span class="typ">User</span> owner;  <span class="com">// referencia, no contención física</span>
-}
-
-<span class="com">// COMPOSICIÓN — el Pedido CONTIENE sus líneas; mueren con él</span>
-<span class="kw">class</span> <span class="typ">Order</span> {
-    <span class="kw">private final</span> <span class="typ">List</span>&lt;<span class="typ">OrderLine</span>&gt; lines = <span class="kw">new</span> <span class="typ">ArrayList</span>&lt;&gt;();
 }</pre>
+
+      <h3>2. Asociación · Estructural pero suelta</h3>
+      <p>Una clase guarda una referencia a otra como atributo. Es estructural, pero <em>no</em> es relación todo/parte ni hay contención física.</p>
+      <pre class="code"><span class="com">// Cart "conoce" a User pero no es dueño de él</span>
+<span class="kw">class</span> <span class="typ">Cart</span> {
+    <span class="kw">private</span> <span class="typ">User</span> owner;  <span class="com">// referencia simple</span>
+}</pre>
+
+      <h3>3. Agregación · Todo/parte sin contención física</h3>
+      <p>"Todo" y "parte", pero las partes pueden sobrevivir al todo. Las partes son <em>compartibles</em>.</p>
+      <pre class="code"><span class="com">// Una Universidad agrega Profesores, pero
+// si la universidad cierra, los profesores siguen existiendo</span>
+<span class="kw">class</span> <span class="typ">Universidad</span> {
+    <span class="kw">private</span> <span class="typ">List</span>&lt;<span class="typ">Profesor</span>&gt; profesores;  <span class="com">// referencias externas</span>
+}</pre>
+
+      <h3>4. Composición · Todo/parte con contención física</h3>
+      <p>El "todo" CONTIENE a las "partes". Si el todo muere, las partes también. Las partes <em>no se comparten</em>.</p>
+      <pre class="code"><span class="com">// Un Order CONTIENE sus líneas — si borras el Order,
+// las líneas se van con él. Composición pura.</span>
+<span class="kw">class</span> <span class="typ">Order</span> {
+    <span class="kw">private final</span> <span class="typ">List</span>&lt;<span class="typ">OrderLine</span>&gt; lines =
+        <span class="kw">new</span> <span class="typ">ArrayList</span>&lt;&gt;();
+}</pre>
+
+      <h3>5. Herencia · La más fuerte</h3>
+      <p>Una clase ES UN tipo de otra. La generalización (clase padre) define lo común, la especialización (clase hija) agrega o sobrescribe.</p>
+      <pre class="code"><span class="kw">class</span> <span class="typ">Animal</span> {
+    <span class="kw">public void</span> <span class="fn">comer</span>() { ... }
+}
+
+<span class="kw">class</span> <span class="typ">Perro</span> <span class="kw">extends</span> <span class="typ">Animal</span> {
+    <span class="kw">public void</span> <span class="fn">ladrar</span>() { ... }
+}
+<span class="com">// Un Perro ES UN Animal. Siempre.</span></pre>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Cómo identificarlas</div><div class="line"></div></div>
+
+      <div class="signals-box">
+        <div class="label">🔍 Heurística para encontrar clases en una especificación</div>
+        <ul>
+          <li><strong>Sustantivos</strong> → candidatos a clases (Cliente, Pedido, Producto)</li>
+          <li><strong>Verbos</strong> → candidatos a métodos (procesar, validar, enviar)</li>
+          <li><strong>Adjetivos</strong> → candidatos a atributos (activo, urgente, vencido)</li>
+          <li><strong>Artículos</strong> (el, la, un) → simplemente artículos, ignóralos</li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <div class="label">⚠ Trampa común</div>
+        <p>Confundir agregación con composición. Pregúntate: <em>"Si destruyo el todo, ¿las partes siguen teniendo sentido?"</em> Si la respuesta es sí (un profesor sigue siendo profesor sin la universidad), es agregación. Si la respuesta es no (una línea de pedido sin pedido no significa nada), es composición.</p>
+      </div>
 
       <div class="qa-tip">
         <span class="label">Tip de QA</span>
-        En tu test plan: una <em>composición</em> hace test setup más simple (creas el todo y las partes nacen contigo). Una <em>asociación</em> con inyección suele requerir mocks. Identifica la relación antes de escribir el unit test.
+        En tu test plan: una <em>composición</em> hace test setup más simple (creas el todo y las partes nacen contigo). Una <em>asociación</em> con inyección suele requerir <strong>mocks</strong>. Identifica la relación antes de escribir el unit test — te ahorra horas de configuración.
       </div>
 
-      <h4>Heurística para identificar clases</h4>
-      <ul>
-        <li><strong>Sustantivos</strong> → candidatos a clases</li>
-        <li><strong>Verbos</strong> → candidatos a métodos</li>
-        <li><strong>Adjetivos</strong> → candidatos a atributos</li>
-      </ul>
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p>Débil a fuerte: <strong>Depende → Asocia → Agrega → Compone → Hereda.</strong> Más fuerza = más acoplamiento = más test pain.</p>
+      </div>
+
+      <div class="source-cite">Basado en: apuntes Conceptos y Axiomas de Diseño + Resumen Diseño II.</div>
     `
   },
   {
@@ -1849,43 +2152,119 @@ const TOPICS = [
     subtitle: 'Los 7 olores clásicos del software',
     tag: 'Diagnóstico',
     content: `
-      <h3>Catálogo de olores</h3>
-      <p>Un "olor" no es un bug, es una señal de que algo <em>huele mal</em> y probablemente se va a degradar. Como QA, son alarmas tempranas.</p>
-
-      <div class="pattern-grid">
-        <div class="p-card"><h5>Opacidad</h5><p>Nombres crípticos, comentarios inútiles. <em>"¿qué hace doStuff()?"</em></p></div>
-        <div class="p-card"><h5>Repetición innecesaria</h5><p>El mismo bloque copiado en 5 lugares. Cambias uno, olvidas los otros 4.</p></div>
-        <div class="p-card"><h5>Rigidez</h5><p>Un cambio simple causa cascada de cambios en muchos archivos.</p></div>
-        <div class="p-card"><h5>Complejidad innecesaria</h5><p>Código que no aporta valor. Candidato a código muerto.</p></div>
-        <div class="p-card"><h5>Fragilidad</h5><p>Cambias algo y se rompen cosas en lugares aparentemente no relacionados.</p></div>
-        <div class="p-card"><h5>Inmovilidad</h5><p>Hay código útil que no puedes extraer y reusar en otro proyecto.</p></div>
-        <div class="p-card"><h5>Viscosidad</h5><p>Es más fácil hacer las cosas mal que bien. El "atajo" gana siempre.</p></div>
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>Un "olor" (code smell) no es un bug — es una <em>señal</em> de que algo en el código va a causar problemas pronto. Como Kent Beck dice: "si huele mal, cámbialo". Los olores son tu sistema de alarma temprana.</p>
       </div>
 
-      <h4>Ejemplo: opacidad en estado salvaje</h4>
+      <div class="analogy">
+        <div class="label">⚡ Imagina que...</div>
+        <p>Es como entrar a una <strong>cocina sucia</strong>: la basura no es veneno todavía, pero <em>algo va a pasar</em> si no la sacas. El olor te avisa antes del problema real.</p>
+        <p>En código: si ves un método llamado <code>doStuff()</code>, todavía funciona, pero alguien (probablemente tú en 3 meses) va a sufrir intentando entenderlo. Eso es <strong>opacidad</strong>, y huele a problema.</p>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Los 7 olores clásicos</div><div class="line"></div></div>
+
+      <h3>1. Opacidad</h3>
+      <p>Código difícil de leer o entender. Nombres crípticos, números mágicos, métodos sin propósito claro.</p>
       <div class="comparison">
         <div class="col bad-col">
-          <h5>✘ Apesta</h5>
+          <h5>✘ Huele mal</h5>
           <pre class="code bad"><span class="kw">public boolean</span> <span class="fn">chk</span>(<span class="typ">int</span> x, <span class="typ">int</span> y) {
-    <span class="kw">if</span> (x &gt; 0 &amp;&amp; y &lt; 100) {
+    <span class="kw">if</span> (x &gt; <span class="typ">0</span> &amp;&amp; y &lt; <span class="typ">100</span>) {
         <span class="kw">return</span> <span class="kw">true</span>;
     }
     <span class="kw">return</span> <span class="kw">false</span>;
-}</pre>
+}
+<span class="com">// ¿chk de qué? ¿0 y 100 son qué?</span></pre>
         </div>
         <div class="col good-col">
-          <h5>✓ Limpio</h5>
-          <pre class="code good"><span class="kw">public boolean</span> <span class="fn">isAgeValidForDiscount</span>(<span class="typ">int</span> age, <span class="typ">int</span> maxAge) {
+          <h5>✓ Huele bien</h5>
+          <pre class="code good"><span class="kw">private static final int</span> <span class="typ">MIN_AGE</span> = <span class="typ">0</span>;
+
+<span class="kw">public boolean</span> <span class="fn">isAgeValidForDiscount</span>(
+    <span class="typ">int</span> age, <span class="typ">int</span> maxAge
+) {
     <span class="kw">return</span> age &gt; <span class="typ">MIN_AGE</span>
         &amp;&amp; age &lt; maxAge;
 }</pre>
         </div>
       </div>
 
+      <h3>2. Repetición innecesaria (DRY violado)</h3>
+      <p>Líneas de código que aparecen idénticas o casi idénticas en varios lugares. Si tienes que arreglar un bug, tienes que arreglarlo N veces. Y siempre olvidas una.</p>
+      <p>Fowler lo llama "Duplicated Code" y lo pone como <strong>el olor #1</strong> en su catálogo.</p>
+      <pre class="code bad"><span class="com">// La misma lógica de descuento en 3 lugares.
+// Cuando cambie el porcentaje, hay que buscarlo en todos.</span>
+<span class="kw">class</span> <span class="typ">OrderService</span> {
+    <span class="kw">double</span> <span class="fn">applyDiscount</span>(<span class="kw">double</span> total) {
+        <span class="kw">return</span> total * <span class="typ">0.9</span>;  <span class="com">// 10% off</span>
+    }
+}
+<span class="kw">class</span> <span class="typ">InvoiceService</span> {
+    <span class="kw">double</span> <span class="fn">discountedTotal</span>(<span class="kw">double</span> t) {
+        <span class="kw">return</span> t * <span class="typ">0.9</span>;  <span class="com">// 10% off — copy/paste</span>
+    }
+}</pre>
+
+      <h3>3. Rigidez</h3>
+      <p>Cada cambio causa una <em>cascada</em> de cambios en muchas clases, paquetes y módulos. Cambiar la firma de un método te obliga a tocar 20 archivos.</p>
+
+      <h3>4. Fragilidad</h3>
+      <p>Hermana de la rigidez. Cambias algo en un lugar y <em>se rompen cosas en otros lugares aparentemente no relacionados</em>. Nadie quiere tocar el código por miedo.</p>
+
+      <h3>5. Inmovilidad</h3>
+      <p>El código tiene piezas útiles que podrías reutilizar en otro proyecto, pero están tan acopladas al sistema actual que <em>no se pueden extraer</em>.</p>
+
+      <h3>6. Viscosidad</h3>
+      <p>El caso más insidioso: <em>es más fácil hacer las cosas mal que bien</em>. El equipo siempre toma el atajo. Si "lo correcto" requiere 8 archivos y "el truco" requiere 1 if, gana el truco — siempre.</p>
+
+      <h3>7. Complejidad innecesaria</h3>
+      <p>Elementos que <em>no aportan valor</em>. Capas de abstracción "por si acaso", métodos que no se usan, parámetros muertos. Suelen volverse código muerto.</p>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Bonus: olores de Fowler</div><div class="line"></div></div>
+
+      <p>Martin Fowler en su libro <em>Refactoring</em> agrega más olores muy útiles que valen la pena conocer:</p>
+
+      <div class="pattern-grid">
+        <div class="p-card"><h5>Long Method</h5><p>Un método de 200 líneas. Si necesitas comentarios para explicar bloques internos, es señal de extraer métodos.</p></div>
+        <div class="p-card"><h5>Large Class</h5><p>Una clase con 30 atributos y 50 métodos. Suele esconder varias responsabilidades disfrazadas de una.</p></div>
+        <div class="p-card"><h5>Long Parameter List</h5><p>Un método que pide 8 parámetros. Solución: agruparlos en un objeto (DTO).</p></div>
+        <div class="p-card"><h5>Feature Envy</h5><p>Un método de la clase A usa más datos de la clase B que de A. Está "envidiando" la otra clase — debería vivir allá.</p></div>
+        <div class="p-card"><h5>Data Clumps</h5><p>Los mismos 3-4 parámetros siempre viajan juntos. Pista: deberían ser una clase.</p></div>
+        <div class="p-card"><h5>Switch Statements</h5><p>Un switch sobre un "tipo" es OO mal hecho. Reemplázalo por polimorfismo.</p></div>
+        <div class="p-card"><h5>Shotgun Surgery</h5><p>Un cambio te obliga a tocar muchas clases con pequeños ajustes. Es lo opuesto a Divergent Change.</p></div>
+        <div class="p-card"><h5>Speculative Generality</h5><p>Abstracciones "por si algún día las necesitamos". Si no se usan, son ruido.</p></div>
+      </div>
+
+      <div class="signals-box">
+        <div class="label">🔍 Cómo detectar olores en code review</div>
+        <ul>
+          <li>¿Necesitas comentarios para entender un bloque? → <strong>extrae método</strong></li>
+          <li>¿Tienes que abrir 3 archivos para entender un cambio? → <strong>shotgun surgery</strong></li>
+          <li>¿El método tiene scroll? → <strong>long method</strong></li>
+          <li>¿Ves <code>data1, data2, info, tmp</code>? → <strong>opacidad</strong></li>
+          <li>¿Ves el mismo <code>if/switch</code> en 5 lugares? → <strong>switch statements</strong></li>
+          <li>¿Te da miedo cambiar algo? → <strong>fragilidad</strong></li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <div class="label">⚠ Trampa común</div>
+        <p>No confundir <em>rigidez</em> con <em>fragilidad</em>. La <strong>rigidez</strong> es la dificultad para hacer un cambio (hay que tocar muchos lugares). La <strong>fragilidad</strong> es que el cambio rompe cosas inesperadas en otros módulos. Suelen ir juntas, pero son distintas.</p>
+      </div>
+
       <div class="qa-tip">
         <span class="label">Tip de QA</span>
-        Cuando estés escribiendo nombres de tests (<code>shouldXWhenY</code>), si te cuesta describir lo que el método hace, es porque el método mismo tiene <em>opacidad</em>. El test te lo está diciendo.
+        Cuando estás escribiendo el nombre de un test (<code>shouldXWhenY</code>) y te cuesta describir qué hace el método, es porque el método mismo tiene <em>opacidad</em>. <strong>El test te lo está diciendo.</strong> Llévalo al code review.
       </div>
+
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p>"Si huele mal, cámbialo." — <strong>Kent Beck</strong>. Los olores no son bugs, son <strong>predicciones</strong> de bugs futuros.</p>
+      </div>
+
+      <div class="source-cite">Basado en: Fowler "Refactoring" Cap. 3 + apuntes Conceptos y Axiomas.</div>
     `
   },
   {
@@ -1895,37 +2274,112 @@ const TOPICS = [
     subtitle: 'Los cinco pilares del diseño orientado a objetos',
     tag: 'SOLID',
     content: `
-      <h3>S — Single Responsibility Principle</h3>
-      <p>Una clase tiene <em>una y solo una</em> razón para cambiar. Si un cambio de impuestos te obliga a tocar la clase <code>Reporte</code>, algo está mal.</p>
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>SOLID es un acrónimo de Robert C. Martin (Uncle Bob) que reúne 5 principios de diseño OO. Memorízalo así: <strong>S</strong>ingle Responsibility, <strong>O</strong>pen/Closed, <strong>L</strong>iskov Substitution, <strong>I</strong>nterface Segregation, <strong>D</strong>ependency Inversion. Si los respetas, tu código será fácil de mantener, testear y extender.</p>
+      </div>
+
+      <div class="analogy">
+        <div class="label">⚡ Imagina que...</div>
+        <p>SOLID es como las <strong>5 reglas básicas de un buen restaurante</strong>:</p>
+        <p>• <strong>S</strong>: el chef de pasta no hace postres (una responsabilidad).<br>
+        • <strong>O</strong>: para meter un platillo nuevo al menú no rediseñas la cocina (extender sin modificar).<br>
+        • <strong>L</strong>: si pides "agua", cualquier mesero te trae agua (sustituibilidad).<br>
+        • <strong>I</strong>: el lavaplatos no necesita saber recetas (interfaces específicas).<br>
+        • <strong>D</strong>: el chef pide "una proteína", no "un pollo marca X" (depender de abstracciones).</p>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ S — Single Responsibility</div><div class="line"></div></div>
+
+      <h3>SRP — Single Responsibility Principle</h3>
+      <p>"Una clase debe tener <em>una y solo una</em> razón para cambiar." Si un cambio de impuestos te obliga a tocar la misma clase que maneja PDF, algo está mal: tienes dos responsabilidades en una.</p>
+
+      <div class="problem-box">
+        <div class="label">// El problema sin SRP</div>
+        <p>Una clase que sabe calcular, guardar en BD y formatear PDF cambia <em>tres veces más seguido</em>. Cada cambio puede romper los otros aspectos. Y peor: requiere mocks de BD y PDF para testear la lógica del cálculo.</p>
+      </div>
+
       <div class="comparison">
         <div class="col bad-col">
-          <h5>✘ Dos responsabilidades</h5>
+          <h5>✘ Tres responsabilidades</h5>
           <pre class="code bad"><span class="kw">class</span> <span class="typ">Invoice</span> {
-    <span class="kw">public</span> <span class="typ">BigDecimal</span> <span class="fn">calculateTotal</span>() { ... }
-    <span class="kw">public void</span> <span class="fn">saveToDatabase</span>() { ... }
-    <span class="kw">public void</span> <span class="fn">printPdf</span>() { ... }
+    <span class="typ">BigDecimal</span> <span class="fn">calculateTotal</span>() {...}
+    <span class="kw">void</span> <span class="fn">saveToDatabase</span>() {...}
+    <span class="kw">void</span> <span class="fn">printPdf</span>() {...}
 }</pre>
         </div>
         <div class="col good-col">
-          <h5>✓ Separadas</h5>
-          <pre class="code good"><span class="kw">class</span> <span class="typ">Invoice</span> { ... <span class="com">// solo cálculo</span> }
-<span class="kw">class</span> <span class="typ">InvoiceRepository</span> { ... <span class="com">// persistencia</span> }
-<span class="kw">class</span> <span class="typ">InvoicePrinter</span> { ... <span class="com">// presentación</span> }</pre>
+          <h5>✓ Una cada una</h5>
+          <pre class="code good"><span class="kw">class</span> <span class="typ">Invoice</span> {
+    <span class="typ">BigDecimal</span> <span class="fn">calculateTotal</span>() {...}
+}
+<span class="kw">class</span> <span class="typ">InvoiceRepository</span> {
+    <span class="kw">void</span> <span class="fn">save</span>(<span class="typ">Invoice</span> i) {...}
+}
+<span class="kw">class</span> <span class="typ">InvoicePrinter</span> {
+    <span class="kw">void</span> <span class="fn">printPdf</span>(<span class="typ">Invoice</span> i) {...}
+}</pre>
         </div>
       </div>
 
-      <h3>O — Open / Closed Principle</h3>
-      <p>Abierto para <em>extensión</em>, cerrado para <em>modificación</em>. Para agregar un nuevo tipo de descuento, no toques el código viejo: extiéndelo.</p>
-      <pre class="code"><span class="com">// En vez de un switch que crece infinitamente...</span>
-<span class="kw">interface</span> <span class="typ">DiscountStrategy</span> {
-    <span class="typ">BigDecimal</span> <span class="fn">apply</span>(<span class="typ">BigDecimal</span> price);
-}
-<span class="kw">class</span> <span class="typ">BlackFridayDiscount</span> <span class="kw">implements</span> <span class="typ">DiscountStrategy</span> { ... }
-<span class="kw">class</span> <span class="typ">StudentDiscount</span> <span class="kw">implements</span> <span class="typ">DiscountStrategy</span> { ... }
-<span class="com">// Agregar uno nuevo = nueva clase, cero modificaciones.</span></pre>
+      <div class="signals-box">
+        <div class="label">🔍 ¿Cómo saber si violas SRP?</div>
+        <ul>
+          <li>¿Puedes describir lo que hace tu clase <em>sin usar "y"</em>? Si dices "calcula totales <strong>y</strong> guarda en BD", son dos.</li>
+          <li>¿Cambia por más de una razón (negocio, persistencia, presentación)?</li>
+          <li>¿Tu test setup ocupa media pantalla con mocks? Probablemente SRP violado.</li>
+        </ul>
+      </div>
 
-      <h3>L — Liskov Substitution Principle</h3>
-      <p>Si <code>Pato</code> hereda de <code>Ave</code>, debe poder usarse en cualquier lugar donde se espere un <code>Ave</code> sin sorpresas. El clásico contraejemplo: <code>Cuadrado extends Rectángulo</code>.</p>
+      <div class="section-divider"><div class="line"></div><div class="label">/ O — Open / Closed</div><div class="line"></div></div>
+
+      <h3>OCP — Open / Closed Principle</h3>
+      <p>"Las entidades de software deben estar <strong>abiertas para extensión</strong>, <strong>cerradas para modificación</strong>." Para agregar un nuevo tipo de descuento, no tocas el código viejo: lo extiendes.</p>
+
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Switch que crece</h5>
+          <pre class="code bad"><span class="kw">double</span> <span class="fn">discount</span>(<span class="typ">String</span> type, <span class="kw">double</span> p) {
+    <span class="kw">switch</span> (type) {
+        <span class="kw">case</span> <span class="str">"BLACK_FRIDAY"</span>:
+            <span class="kw">return</span> p * <span class="typ">0.7</span>;
+        <span class="kw">case</span> <span class="str">"STUDENT"</span>:
+            <span class="kw">return</span> p * <span class="typ">0.85</span>;
+        <span class="com">// Cada nuevo descuento = modificar este método</span>
+    }
+}</pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Extensión por interfaz</h5>
+          <pre class="code good"><span class="kw">interface</span> <span class="typ">Discount</span> {
+    <span class="kw">double</span> <span class="fn">apply</span>(<span class="kw">double</span> p);
+}
+<span class="kw">class</span> <span class="typ">BlackFriday</span> <span class="kw">implements</span> <span class="typ">Discount</span> {
+    <span class="kw">public double</span> <span class="fn">apply</span>(<span class="kw">double</span> p) {
+        <span class="kw">return</span> p * <span class="typ">0.7</span>;
+    }
+}
+<span class="com">// Nuevo descuento = nueva clase
+// Cero cambios al código existente</span></pre>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <div class="label">⚠ Trampa común</div>
+        <p>Si <strong>incumples LSP</strong>, también incumples OCP. Pero al revés no siempre: puedes incumplir OCP sin tocar LSP. Es asimétrico.</p>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ L — Liskov Substitution</div><div class="line"></div></div>
+
+      <h3>LSP — Liskov Substitution Principle</h3>
+      <p>"Si <code>S</code> es subtipo de <code>T</code>, entonces los objetos de tipo <code>T</code> deben poder reemplazarse por objetos de tipo <code>S</code> sin alterar el comportamiento."</p>
+      <p>Traducido: si <code>Perro extends Animal</code>, donde sea que el código use un <code>Animal</code>, debes poder pasarle un <code>Perro</code> y todo seguir funcionando igual.</p>
+
+      <div class="analogy">
+        <div class="label">⚡ El clásico contraejemplo</div>
+        <p>Matemáticamente, un cuadrado <em>es</em> un rectángulo. Pero en código, hacer <code>Square extends Rectangle</code> rompe LSP. ¿Por qué?</p>
+      </div>
+
       <pre class="code bad"><span class="kw">class</span> <span class="typ">Rectangle</span> {
     <span class="kw">public void</span> <span class="fn">setWidth</span>(<span class="typ">int</span> w) { <span class="kw">this</span>.width = w; }
     <span class="kw">public void</span> <span class="fn">setHeight</span>(<span class="typ">int</span> h) { <span class="kw">this</span>.height = h; }
@@ -1933,32 +2387,103 @@ const TOPICS = [
 <span class="kw">class</span> <span class="typ">Square</span> <span class="kw">extends</span> <span class="typ">Rectangle</span> {
     <span class="kw">public void</span> <span class="fn">setWidth</span>(<span class="typ">int</span> w) {
         <span class="kw">this</span>.width = w;
-        <span class="kw">this</span>.height = w;  <span class="com">// ¡sorpresa! cambia height</span>
+        <span class="kw">this</span>.height = w;  <span class="com">// ¡sorpresa!</span>
     }
 }
-<span class="com">// Test que rompe: setWidth(5); setHeight(10); expect height==10</span>
-<span class="com">// Falla con Square. LSP violado.</span></pre>
 
-      <h3>I — Interface Segregation Principle</h3>
-      <p>Mejor muchas interfaces pequeñas y específicas que una grande que obligue a implementar métodos vacíos.</p>
+<span class="com">// Este test funciona con Rectangle:</span>
+<span class="typ">Rectangle</span> r = ...;
+r.<span class="fn">setWidth</span>(<span class="typ">5</span>);
+r.<span class="fn">setHeight</span>(<span class="typ">10</span>);
+<span class="fn">assertEquals</span>(<span class="typ">10</span>, r.<span class="fn">getHeight</span>());  <span class="com">// ✓</span>
 
-      <h3>D — Dependency Inversion Principle</h3>
-      <p>Dependa de abstracciones, no de concreciones. La clase de alto nivel no debe importar al detalle de cómo guardas en MySQL.</p>
-      <pre class="code"><span class="com">// MAL: la clase de negocio conoce MySQL</span>
+<span class="com">// Falla con Square — sustituibilidad rota.</span></pre>
+
+      <div class="signals-box">
+        <div class="label">🔍 Cómo detectar violaciones de LSP</div>
+        <ul>
+          <li>La subclase lanza <code>UnsupportedOperationException</code> en métodos que la superclase sí soporta</li>
+          <li>La subclase pide <em>más</em> precondiciones que la superclase</li>
+          <li>La subclase devuelve <em>menos</em> garantías que la superclase</li>
+          <li>El test que pasaba con la superclase falla con la subclase</li>
+        </ul>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ I — Interface Segregation</div><div class="line"></div></div>
+
+      <h3>ISP — Interface Segregation Principle</h3>
+      <p>"Los clientes no deben ser forzados a depender de métodos que no usan." Mejor <em>varias interfaces pequeñas y específicas</em> que una interfaz gigante que todos tienen que implementar.</p>
+
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Interfaz gorda</h5>
+          <pre class="code bad"><span class="kw">interface</span> <span class="typ">Worker</span> {
+    <span class="kw">void</span> <span class="fn">work</span>();
+    <span class="kw">void</span> <span class="fn">eat</span>();
+    <span class="kw">void</span> <span class="fn">sleep</span>();
+}
+<span class="kw">class</span> <span class="typ">Robot</span> <span class="kw">implements</span> <span class="typ">Worker</span> {
+    <span class="kw">public void</span> <span class="fn">work</span>() { ... }
+    <span class="kw">public void</span> <span class="fn">eat</span>() {
+        <span class="kw">throw new</span> <span class="typ">UnsupportedOperationException</span>();
+    }
+    <span class="com">// ¿Un robot come? Forzado a implementar.</span>
+}</pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Interfaces específicas</h5>
+          <pre class="code good"><span class="kw">interface</span> <span class="typ">Workable</span> { <span class="kw">void</span> <span class="fn">work</span>(); }
+<span class="kw">interface</span> <span class="typ">Eatable</span>   { <span class="kw">void</span> <span class="fn">eat</span>(); }
+<span class="kw">interface</span> <span class="typ">Sleepable</span> { <span class="kw">void</span> <span class="fn">sleep</span>(); }
+
+<span class="kw">class</span> <span class="typ">Robot</span> <span class="kw">implements</span> <span class="typ">Workable</span> { ... }
+<span class="kw">class</span> <span class="typ">Human</span> <span class="kw">implements</span>
+        <span class="typ">Workable</span>, <span class="typ">Eatable</span>, <span class="typ">Sleepable</span> { ... }</pre>
+        </div>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ D — Dependency Inversion</div><div class="line"></div></div>
+
+      <h3>DIP — Dependency Inversion Principle</h3>
+      <p>"Dependa de abstracciones, no de concreciones." La clase de alto nivel (lógica de negocio) no debe conocer detalles de bajo nivel (cómo guardas en MySQL).</p>
+
+      <pre class="code"><span class="com">// ✘ MAL: la lógica conoce MySQL directamente</span>
 <span class="kw">class</span> <span class="typ">OrderService</span> {
-    <span class="kw">private</span> <span class="typ">MySQLConnection</span> conn;  <span class="com">// ¡acoplada a la implementación!</span>
+    <span class="kw">private</span> <span class="typ">MySQLConnection</span> conn =
+        <span class="kw">new</span> <span class="typ">MySQLConnection</span>();  <span class="com">// ¡acoplada!</span>
+
+    <span class="kw">public void</span> <span class="fn">save</span>(<span class="typ">Order</span> o) {
+        conn.<span class="fn">execute</span>(<span class="str">"INSERT INTO orders..."</span>);
+    }
 }
 
-<span class="com">// BIEN: depende de una interfaz</span>
+<span class="com">// ✓ BIEN: depende de la abstracción</span>
+<span class="kw">interface</span> <span class="typ">OrderRepository</span> {
+    <span class="kw">void</span> <span class="fn">save</span>(<span class="typ">Order</span> o);
+}
+
 <span class="kw">class</span> <span class="typ">OrderService</span> {
-    <span class="kw">private</span> <span class="typ">OrderRepository</span> repo;  <span class="com">// abstracción</span>
-    <span class="kw">public</span> <span class="fn">OrderService</span>(<span class="typ">OrderRepository</span> repo) { <span class="kw">this</span>.repo = repo; }
+    <span class="kw">private final</span> <span class="typ">OrderRepository</span> repo;
+
+    <span class="kw">public</span> <span class="fn">OrderService</span>(<span class="typ">OrderRepository</span> repo) {
+        <span class="kw">this</span>.repo = repo;  <span class="com">// inyección</span>
+    }
+    <span class="kw">public void</span> <span class="fn">save</span>(<span class="typ">Order</span> o) {
+        repo.<span class="fn">save</span>(o);  <span class="com">// no sabe si es MySQL, Postgres, mock...</span>
+    }
 }</pre>
 
       <div class="qa-tip">
-        <span class="label">Tip de QA</span>
-        DIP es el principio que <em>te permite escribir unit tests</em>. Si una clase recibe sus dependencias por constructor (inyección), puedes pasarle mocks/stubs. Si usa <code>new</code> directo o singletons globales, prepárate para integration tests pesados.
+        <span class="label">Tip de QA · La clave de la testabilidad</span>
+        DIP es <strong>el</strong> principio que te permite escribir unit tests rápidos. Cuando una clase recibe dependencias por constructor, puedes pasarle un <em>mock</em> en el test. Cuando usa <code>new</code> directo o singletons, prepárate para integration tests pesados con BD real, red, archivos.
       </div>
+
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p><strong>S</strong>eparate · <strong>O</strong>pen · <strong>L</strong>iskov · <strong>I</strong>nterface · <strong>D</strong>ependency. <br>"Codigo SOLID = código mockeable."</p>
+      </div>
+
+      <div class="source-cite">Basado en: Robert C. Martin (Uncle Bob) "Clean Code" + apuntes Conceptos y Axiomas.</div>
     `
   },
   {
@@ -1968,30 +2493,54 @@ const TOPICS = [
     subtitle: 'Cohesión, acoplamiento, KISS, divide y vencerás',
     tag: 'Fundamentos',
     content: `
-      <h3>Los 10 axiomas</h3>
-      <ol style="margin: 14px 0 22px 22px;">
-        <li><strong>Separación de responsabilidades</strong> — divide por capas/funciones</li>
-        <li><strong>Simplificar</strong> — KISS (Keep It Simple, Stupid)</li>
-        <li><strong>Alta cohesión</strong> — elementos relacionados juntos</li>
-        <li><strong>Bajo acoplamiento</strong> — pocas dependencias entre módulos</li>
-        <li><strong>Divide y vencerás</strong> — problemas pequeños son manejables</li>
-        <li><strong>Ocultamiento de información</strong> — esconde lo irrelevante</li>
-        <li><strong>Encapsulamiento</strong> — implementación detrás de interfaces</li>
-        <li><strong>Contratos</strong> — interfaces bien definidas</li>
-        <li><strong>Factoring</strong> — extraer lo común</li>
-        <li><strong>Abstracción</strong> — iterativo, alto a bajo nivel</li>
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>Los axiomas son <em>verdades fundamentales</em> del diseño OO. No son patrones — son principios universales que aplican a clases, métodos, paquetes, sistemas. Si los respetas, los demás conceptos (SOLID, patrones, refactoring) caen por su peso.</p>
+      </div>
+
+      <div class="analogy">
+        <div class="label">⚡ Imagina que...</div>
+        <p>Diseñar software sin axiomas es como <strong>cocinar sin reglas básicas de higiene</strong>: podrías cocinar algo comestible, pero tarde o temprano alguien se enferma. Los axiomas son las "reglas de higiene" del código.</p>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Los 10 axiomas</div><div class="line"></div></div>
+
+      <ol class="steps">
+        <li><strong>Separación de responsabilidades</strong> — Dividir el sistema por capas o funciones. Es la base de MVC, microservicios y SRP.</li>
+        <li><strong>Simplificar (KISS)</strong> — Keep It Simple, Stupid. La solución más simple suele ser la correcta.</li>
+        <li><strong>Alta cohesión</strong> — Los elementos relacionados van juntos en el mismo componente.</li>
+        <li><strong>Bajo acoplamiento</strong> — Pocas dependencias entre componentes. Evitar el spaghetti.</li>
+        <li><strong>Divide y vencerás</strong> — Problemas grandes se resuelven dividiéndolos en problemas pequeños.</li>
+        <li><strong>Ocultamiento de información</strong> — Esconder detalles irrelevantes detrás de interfaces.</li>
+        <li><strong>Encapsulamiento</strong> — Cambiar la implementación interna sin afectar a los clientes.</li>
+        <li><strong>Contratos</strong> — Interfaces bien definidas, completas y documentadas.</li>
+        <li><strong>Factoring</strong> — Extraer lo común para reutilizar (relacionado con DRY).</li>
+        <li><strong>Abstracción</strong> — Recorrer del alto al bajo nivel de forma iterativa.</li>
       </ol>
 
-      <h4>Cohesión vs Acoplamiento (el dúo que define todo)</h4>
+      <div class="section-divider"><div class="line"></div><div class="label">/ Cohesión vs Acoplamiento</div><div class="line"></div></div>
+
+      <h3>El dúo que define todo</h3>
+      <p>Si memorizas solo dos axiomas, que sean estos. La calidad de un diseño se puede resumir en una frase: <strong>alta cohesión, bajo acoplamiento</strong>.</p>
+
+      <div class="analogy">
+        <div class="label">⚡ Pensemos en una oficina</div>
+        <p>• <strong>Alta cohesión</strong>: los del equipo de contabilidad están todos juntos, trabajan en lo mismo. Sentido.</p>
+        <p>• <strong>Baja cohesión</strong>: en un escritorio hay un contador, una diseñadora y un mecánico. No hay tema común.</p>
+        <p>• <strong>Bajo acoplamiento</strong>: contabilidad pasa los reportes a gerencia por un correo. Si contabilidad se muda, gerencia no se entera.</p>
+        <p>• <strong>Alto acoplamiento</strong>: contabilidad y gerencia comparten escritorio, computadora y notas en post-it. Cualquier cambio rompe todo.</p>
+      </div>
+
       <div class="comparison">
         <div class="col bad-col">
           <h5>✘ Baja cohesión + Alto acoplamiento</h5>
-          <pre class="code bad"><span class="kw">class</span> <span class="typ">UtilityClass</span> {
-    <span class="kw">public static void</span> <span class="fn">sendEmail</span>() {...}
-    <span class="kw">public static void</span> <span class="fn">parseJSON</span>() {...}
-    <span class="kw">public static void</span> <span class="fn">calculateTax</span>() {...}
-    <span class="kw">public static void</span> <span class="fn">renderPDF</span>() {...}
-    <span class="com">// La "clase Dios" — todo y nada</span>
+          <pre class="code bad"><span class="kw">class</span> <span class="typ">Utils</span> {
+    <span class="kw">static void</span> <span class="fn">sendEmail</span>() {...}
+    <span class="kw">static void</span> <span class="fn">parseJSON</span>() {...}
+    <span class="kw">static void</span> <span class="fn">calculateTax</span>() {...}
+    <span class="kw">static void</span> <span class="fn">renderPDF</span>() {...}
+    <span class="com">// Clase "Dios" — todo y nada
+    // Todos los demás módulos la importan</span>
 }</pre>
         </div>
         <div class="col good-col">
@@ -2000,40 +2549,74 @@ const TOPICS = [
 <span class="kw">class</span> <span class="typ">JsonParser</span> { ... }
 <span class="kw">class</span> <span class="typ">TaxCalculator</span> { ... }
 <span class="kw">class</span> <span class="typ">PdfRenderer</span> { ... }
-<span class="com">// Cada clase, una razón de ser</span></pre>
+<span class="com">// Cada una con un propósito claro,
+// usadas solo por quien las necesita</span></pre>
         </div>
       </div>
 
-      <h4>KISS y YAGNI</h4>
-      <ul>
-        <li><strong>KISS</strong>: Keep It Simple, Stupid. La solución más simple suele ser la correcta.</li>
-        <li><strong>YAGNI</strong>: You Aren't Gonna Need It. No agregues funciones "por si acaso".</li>
-        <li><strong>DRY</strong>: Don't Repeat Yourself. Si lo escribiste dos veces, abstrae.</li>
-      </ul>
+      <div class="section-divider"><div class="line"></div><div class="label">/ Los acrónimos famosos</div><div class="line"></div></div>
 
-      <h4>Ley de Demeter (LoD)</h4>
-      <p>"Habla solo con tus amigos cercanos". No hagas cadenas como <code>order.getCustomer().getAddress().getCity().toUpperCase()</code>. Cada punto extra es acoplamiento extra.</p>
+      <h3>KISS · Keep It Simple, Stupid</h3>
+      <p>"La solución más simple es usualmente la correcta." Si tienes dos opciones que funcionan, elige la que tu compañero entienda en 5 segundos.</p>
+
+      <h3>YAGNI · You Aren't Gonna Need It</h3>
+      <p>No agregues código pensando "por si lo necesito en el futuro". Casi nunca lo vas a necesitar, y mientras tanto es código que mantener, probar y leer.</p>
+
+      <h3>DRY · Don't Repeat Yourself</h3>
+      <p>"Si tienes el mismo código en dos lugares, también tienes los mismos bugs en dos lugares." Cada pieza de conocimiento debe tener una representación única en el sistema.</p>
+
+      <h3>Ley de Demeter (LoD) · Principio del Menor Conocimiento</h3>
+      <p>"Habla solo con tus amigos cercanos, no con extraños." No hagas cadenas largas de llamadas como <code>a.getB().getC().getD()</code> — cada punto extra es acoplamiento extra.</p>
+
       <div class="comparison">
         <div class="col bad-col">
-          <h5>✘ Train wreck</h5>
+          <h5>✘ Train wreck (acoplamiento total)</h5>
           <pre class="code bad"><span class="typ">String</span> city = order
     .<span class="fn">getCustomer</span>()
     .<span class="fn">getAddress</span>()
     .<span class="fn">getCity</span>()
-    .<span class="fn">toUpperCase</span>();</pre>
+    .<span class="fn">toUpperCase</span>();
+<span class="com">// Order conoce a Customer
+// Customer conoce a Address
+// Address conoce a City
+// Cualquier cambio rompe esta cadena</span></pre>
         </div>
         <div class="col good-col">
-          <h5>✓ Pregunta al amigo</h5>
+          <h5>✓ Pregúntale al amigo directo</h5>
           <pre class="code good"><span class="typ">String</span> city = order.<span class="fn">getCustomerCity</span>();
-<span class="com">// La clase Order sabe cómo darte la ciudad,
-// tú no necesitas saber cómo está construida por dentro.</span></pre>
+<span class="com">// Order se encarga de saber cómo
+// llegar a la ciudad. El cliente
+// solo pregunta una cosa.</span></pre>
         </div>
+      </div>
+
+      <div class="signals-box">
+        <div class="label">🔍 Cómo detectar problemas en code review</div>
+        <ul>
+          <li>¿Una clase importa de 15 paquetes distintos? → <strong>alto acoplamiento</strong></li>
+          <li>¿Una clase tiene <code>Utils</code>, <code>Helper</code> o <code>Manager</code> en el nombre? → probable <strong>baja cohesión</strong></li>
+          <li>¿Ves cadenas <code>a.b().c().d()</code>? → violación de <strong>Demeter</strong></li>
+          <li>¿Funciones con parámetros "por si acaso"? → violación de <strong>YAGNI</strong></li>
+          <li>¿La misma fórmula en 3 lugares? → violación de <strong>DRY</strong></li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <div class="label">⚠ Trampa común</div>
+        <p>Confundir <strong>cohesión</strong> con <strong>acoplamiento</strong>. Cohesión es <em>interna</em>: qué tan relacionados están los elementos <em>dentro</em> de una clase. Acoplamiento es <em>externo</em>: qué tan ligada está esa clase con <em>otras</em>. <em>Baja cohesión casi siempre genera alto acoplamiento</em>, pero son cosas distintas.</p>
       </div>
 
       <div class="qa-tip">
         <span class="label">Tip de QA</span>
-        Una violación de LoD se nota porque tu mock se vuelve una pesadilla: <code>when(order.getCustomer().getAddress().getCity()).thenReturn("SF")</code>. Si tu test parece una matrioska, el código viola Demeter.
+        Una violación de LoD se manifiesta en tus tests como una pesadilla de mocks: <code>when(order.getCustomer().getAddress().getCity()).thenReturn("SF")</code>. Si tu test parece una <em>matrioska</em>, el código viola Demeter. Es una métrica de calidad gratis: <strong>cuenta los puntos por línea</strong>.
       </div>
+
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p>"Alta cohesión + bajo acoplamiento" es el <strong>mantra del buen diseño</strong>. Si lo logras, el resto sigue.</p>
+      </div>
+
+      <div class="source-cite">Basado en: apuntes Conceptos y Axiomas de Diseño (preguntas 18–29).</div>
     `
   },
   {
@@ -2043,51 +2626,127 @@ const TOPICS = [
     subtitle: 'Factory, Builder, Singleton',
     tag: 'Patrones',
     content: `
-      <h3>¿Qué hacen?</h3>
-      <p>Abstraen <em>cómo</em> se crean los objetos. Esconden las clases concretas que se instancian y desacoplan al cliente del proceso de creación.</p>
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>Los patrones <strong>creacionales</strong> abstraen <em>cómo se crean los objetos</em>. En vez de hacer <code>new MiClaseConcreta()</code> por todos lados (acoplamiento total), centralizas la creación en un lugar y dejas al cliente pedir el objeto sin saber qué clase concreta recibirá.</p>
+      </div>
 
-      <h3>Factory Method</h3>
-      <p>Define una interfaz para crear objetos pero deja a las subclases decidir <em>cuál clase concreta</em> instanciar.</p>
+      <div class="analogy">
+        <div class="label">⚡ Imagina que...</div>
+        <p>Vas a un <strong>restaurante de comida rápida</strong>:</p>
+        <p>• <strong>Factory</strong>: pides "una hamburguesa" y la cocina decide si te dan la simple, la con queso o la vegetariana según promoción del día.</p>
+        <p>• <strong>Builder</strong>: pides una pizza con ingredientes paso a paso (masa fina, queso doble, jamón, sin cebolla...).</p>
+        <p>• <strong>Singleton</strong>: hay <em>una sola</em> caja registradora oficial en todo el local. Todos los meseros pasan por ella.</p>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Factory Method</div><div class="line"></div></div>
+
+      <h3>Factory Method · Te doy lo que pidas sin que sepas cómo lo hago</h3>
+      <p>Define una <em>interfaz</em> para crear objetos, pero deja a las subclases decidir cuál clase concreta instanciar. El cliente solo conoce la interfaz/superclase.</p>
+
+      <div class="problem-box">
+        <div class="label">// Sin Factory</div>
+        <p>Si tu código tiene <code>new StripePayment()</code> hardcodeado, cuando quieras cambiar a PayPal tienes que buscar y reemplazar en todo el codebase. Y para los tests, no puedes pasar un mock fácilmente.</p>
+      </div>
+
       <pre class="code"><span class="kw">abstract class</span> <span class="typ">PaymentProcessor</span> {
+    <span class="com">// La subclase decide qué Payment concreto crear</span>
     <span class="kw">public abstract</span> <span class="typ">Payment</span> <span class="fn">createPayment</span>();
 
     <span class="kw">public void</span> <span class="fn">process</span>(<span class="typ">Order</span> order) {
-        <span class="typ">Payment</span> p = <span class="fn">createPayment</span>();  <span class="com">// la subclase decide</span>
+        <span class="typ">Payment</span> p = <span class="fn">createPayment</span>();
         p.<span class="fn">execute</span>(order);
     }
 }
+
 <span class="kw">class</span> <span class="typ">StripeProcessor</span> <span class="kw">extends</span> <span class="typ">PaymentProcessor</span> {
-    <span class="kw">public</span> <span class="typ">Payment</span> <span class="fn">createPayment</span>() { <span class="kw">return new</span> <span class="typ">StripePayment</span>(); }
+    <span class="kw">public</span> <span class="typ">Payment</span> <span class="fn">createPayment</span>() {
+        <span class="kw">return new</span> <span class="typ">StripePayment</span>();
+    }
 }
 <span class="kw">class</span> <span class="typ">PayPalProcessor</span> <span class="kw">extends</span> <span class="typ">PaymentProcessor</span> {
-    <span class="kw">public</span> <span class="typ">Payment</span> <span class="fn">createPayment</span>() { <span class="kw">return new</span> <span class="typ">PayPalPayment</span>(); }
+    <span class="kw">public</span> <span class="typ">Payment</span> <span class="fn">createPayment</span>() {
+        <span class="kw">return new</span> <span class="typ">PayPalPayment</span>();
+    }
 }</pre>
 
-      <h3>Builder</h3>
-      <p>Para construir un objeto complejo paso a paso. El clásico: un constructor con 12 parámetros opcionales se convierte en <code>new Pizza.Builder().withCheese().withMushrooms().build()</code>.</p>
-      <pre class="code"><span class="typ">Pizza</span> p = <span class="kw">new</span> <span class="typ">Pizza</span>.<span class="typ">Builder</span>()
+      <div class="section-divider"><div class="line"></div><div class="label">/ Builder</div><div class="line"></div></div>
+
+      <h3>Builder · Construir paso a paso lo que tiene muchas piezas</h3>
+      <p>Cuando un objeto tiene <em>muchos parámetros opcionales</em>, un constructor con 10 argumentos es ilegible. Builder te permite armar el objeto fluidamente, pieza por pieza.</p>
+
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Constructor monstruo</h5>
+          <pre class="code bad"><span class="typ">Pizza</span> p = <span class="kw">new</span> <span class="typ">Pizza</span>(
+    <span class="str">"large"</span>, <span class="str">"thin"</span>, <span class="kw">true</span>, <span class="kw">false</span>,
+    <span class="kw">true</span>, <span class="kw">false</span>, <span class="kw">null</span>, <span class="kw">true</span>,
+    <span class="typ">8</span>, <span class="str">"BBQ"</span>
+);
+<span class="com">// ¿Qué significa cada parámetro?
+// ¿Por qué hay nulls? ¿Qué orden van?</span></pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Builder fluido</h5>
+          <pre class="code good"><span class="typ">Pizza</span> p = <span class="kw">new</span> <span class="typ">Pizza</span>.<span class="typ">Builder</span>()
     .<span class="fn">size</span>(<span class="str">"large"</span>)
     .<span class="fn">crust</span>(<span class="str">"thin"</span>)
     .<span class="fn">addTopping</span>(<span class="str">"mushrooms"</span>)
     .<span class="fn">addTopping</span>(<span class="str">"olives"</span>)
-    .<span class="fn">build</span>();</pre>
+    .<span class="fn">sauce</span>(<span class="str">"BBQ"</span>)
+    .<span class="fn">build</span>();
+<span class="com">// Cada línea se autoexplica</span></pre>
+        </div>
+      </div>
 
-      <h3>Singleton</h3>
-      <p>Garantiza que una clase tenga <em>una sola</em> instancia con un punto de acceso global. Útil para configs, loggers, conexiones pesadas.</p>
+      <div class="section-divider"><div class="line"></div><div class="label">/ Singleton</div><div class="line"></div></div>
+
+      <h3>Singleton · Hay uno, solo uno, y lo conocen todos</h3>
+      <p>Garantiza que una clase tenga <em>una sola</em> instancia en todo el sistema con un punto de acceso global. Útil para configs, loggers, conexiones a recursos pesados.</p>
+
       <pre class="code"><span class="kw">class</span> <span class="typ">DatabaseConfig</span> {
     <span class="kw">private static</span> <span class="typ">DatabaseConfig</span> instance;
-    <span class="kw">private</span> <span class="fn">DatabaseConfig</span>() { ... }  <span class="com">// constructor privado</span>
+
+    <span class="com">// Constructor privado — nadie puede hacer new desde fuera</span>
+    <span class="kw">private</span> <span class="fn">DatabaseConfig</span>() { ... }
 
     <span class="kw">public static</span> <span class="typ">DatabaseConfig</span> <span class="fn">getInstance</span>() {
-        <span class="kw">if</span> (instance == <span class="kw">null</span>) instance = <span class="kw">new</span> <span class="typ">DatabaseConfig</span>();
+        <span class="kw">if</span> (instance == <span class="kw">null</span>) {
+            instance = <span class="kw">new</span> <span class="typ">DatabaseConfig</span>();
+        }
         <span class="kw">return</span> instance;
     }
-}</pre>
+}
+
+<span class="com">// Uso:
+// DatabaseConfig.getInstance().getConnectionString()</span></pre>
+
+      <div class="trap-box">
+        <div class="label">⚠ El Síndrome Singleton</div>
+        <p>El Singleton es el patrón <strong>más mal usado</strong> de toda la programación OO. Como es tan fácil de implementar y "siempre está disponible", la gente lo usa para TODO. Resultado: dependencias globales ocultas, código imposible de testear, acoplamiento extremo.</p>
+        <p>Regla práctica: si <em>de verdad</em> nadie más debería tener otra instancia (ej: el config singleton de tu app), úsalo. Si solo "es más cómodo", probablemente quieres un objeto inyectable de larga vida.</p>
+      </div>
+
+      <div class="signals-box">
+        <div class="label">🔍 Cuándo usar cada uno</div>
+        <ul>
+          <li><strong>Factory</strong>: cuando el tipo concreto a crear depende del contexto, la configuración, o el momento de ejecución.</li>
+          <li><strong>Builder</strong>: cuando hay un objeto con muchos parámetros opcionales o validaciones complejas.</li>
+          <li><strong>Singleton</strong>: cuando <em>de verdad</em> el sistema requiere una sola instancia compartida. Y duda dos veces antes de usarlo.</li>
+        </ul>
+      </div>
 
       <div class="qa-tip">
         <span class="label">Tip de QA · "Síndrome Singleton"</span>
-        El Singleton mal usado es el villano #1 de la testabilidad. Si <code>EmailService.getInstance().send(...)</code> está hardcodeado en medio de tu lógica, no puedes mockearlo sin gimnasia (PowerMock, etc.). En tu próximo code review pregunta: <em>"¿esto necesita ser singleton o solo un objeto inyectable de larga vida?"</em>
+        Si en el código de producción ves <code>EmailService.getInstance().send(...)</code> hardcodeado en medio de la lógica de negocio, no puedes mockear el envío de email en tus tests sin gimnasias (PowerMock, mockito-inline, etc.). En el próximo code review pregunta: <em>"¿esto necesita ser singleton o solo un objeto inyectable de larga vida?"</em>
       </div>
+
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p><strong>Factory</strong>: "tú pide, yo decido qué darte." · <strong>Builder</strong>: "tú dime cada paso." · <strong>Singleton</strong>: "hay uno, no toques."</p>
+      </div>
+
+      <div class="source-cite">Basado en: Head First Design Patterns (O'Reilly) + Gang of Four patterns.</div>
     `
   },
   {
@@ -2097,60 +2756,165 @@ const TOPICS = [
     subtitle: 'Adapter, Decorator, Bridge, Facade, DTO',
     tag: 'Patrones',
     content: `
-      <h3>Adapter</h3>
-      <p>Cuando dos interfaces no encajan, el adapter las traduce. Como un enchufe USB a HDMI.</p>
-      <pre class="code"><span class="com">// Sistema legacy</span>
-<span class="kw">interface</span> <span class="typ">OldPaymentAPI</span> { <span class="kw">void</span> <span class="fn">pay</span>(<span class="typ">int</span> cents); }
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>Los patrones <strong>estructurales</strong> resuelven el problema de cómo <em>componer clases y objetos</em> para formar estructuras más grandes sin perder flexibilidad. En vez de heredar todo (rígido), envuelven, traducen o delegan (flexible).</p>
+      </div>
 
-<span class="com">// Sistema nuevo (espera otra forma)</span>
-<span class="kw">interface</span> <span class="typ">ModernPayment</span> { <span class="kw">void</span> <span class="fn">processPayment</span>(<span class="typ">Money</span> amount); }
+      <div class="analogy">
+        <div class="label">⚡ Imagina que...</div>
+        <p>Cada patrón es un <strong>adaptador físico</strong> del mundo real:</p>
+        <p>• <strong>Adapter</strong> es un convertidor de enchufe (americano → europeo).</p>
+        <p>• <strong>Decorator</strong> es ponerle accesorios a tu carro (turbo, alerón, GPS) sin cambiar el motor.</p>
+        <p>• <strong>Facade</strong> es el panel de control de un ascensor: aprietas "5" y no sabes qué sucede mecánicamente.</p>
+        <p>• <strong>Bridge</strong> es un control remoto que sirve para varios televisores.</p>
+        <p>• <strong>DTO</strong> es la bolsa del supermercado: junta cosas para llevarlas todas al carro.</p>
+      </div>
 
-<span class="com">// Adapter traduce</span>
+      <div class="section-divider"><div class="line"></div><div class="label">/ Adapter</div><div class="line"></div></div>
+
+      <h3>Adapter · El traductor entre interfaces incompatibles</h3>
+      <p>Cuando dos clases tienen interfaces que <em>no encajan</em>, el Adapter traduce entre ellas. Es el patrón estrella cuando integras sistemas legacy con sistemas nuevos.</p>
+
+      <pre class="code"><span class="com">// Sistema legacy — tiene su forma de cobrar</span>
+<span class="kw">interface</span> <span class="typ">OldPaymentAPI</span> {
+    <span class="kw">void</span> <span class="fn">pay</span>(<span class="typ">int</span> cents);
+}
+
+<span class="com">// Sistema nuevo — espera otro contrato</span>
+<span class="kw">interface</span> <span class="typ">ModernPayment</span> {
+    <span class="kw">void</span> <span class="fn">processPayment</span>(<span class="typ">Money</span> amount);
+}
+
+<span class="com">// Adapter traduce — el "convertidor de enchufe"</span>
 <span class="kw">class</span> <span class="typ">PaymentAdapter</span> <span class="kw">implements</span> <span class="typ">ModernPayment</span> {
     <span class="kw">private</span> <span class="typ">OldPaymentAPI</span> legacy;
+
     <span class="kw">public void</span> <span class="fn">processPayment</span>(<span class="typ">Money</span> m) {
         legacy.<span class="fn">pay</span>(m.<span class="fn">toCents</span>());
     }
 }</pre>
 
-      <h3>Decorator</h3>
-      <p>Agrega funcionalidades a un objeto <em>sin modificar</em> su clase. Capas envolventes.</p>
+      <div class="section-divider"><div class="line"></div><div class="label">/ Decorator</div><div class="line"></div></div>
+
+      <h3>Decorator · Agregar funcionalidades sin tocar la clase original</h3>
+      <p>Conocido como <em>wrapper</em>. Permite añadir comportamiento <em>en capas</em>, una sobre otra, sin modificar la clase base. Es la alternativa flexible a la herencia para combinar funcionalidades.</p>
+
+      <div class="analogy">
+        <div class="label">⚡ El ejemplo clásico: Starbucks</div>
+        <p>Tienes un <code>Coffee</code> base. Quieres agregarle leche, azúcar, crema batida. ¿Vas a crear <code>CoffeeWithMilk</code>, <code>CoffeeWithSugar</code>, <code>CoffeeWithMilkAndSugar</code>, <code>CoffeeWithMilkAndSugarAndCream</code>...? Explosión combinatoria. Con Decorator, envuelves capas.</p>
+      </div>
+
       <pre class="code"><span class="typ">Coffee</span> c = <span class="kw">new</span> <span class="typ">SimpleCoffee</span>();
 c = <span class="kw">new</span> <span class="typ">MilkDecorator</span>(c);
 c = <span class="kw">new</span> <span class="typ">SugarDecorator</span>(c);
 c = <span class="kw">new</span> <span class="typ">WhippedCreamDecorator</span>(c);
-<span class="typ">System</span>.out.<span class="fn">println</span>(c.<span class="fn">cost</span>());  <span class="com">// 5.50</span>
-<span class="typ">System</span>.out.<span class="fn">println</span>(c.<span class="fn">description</span>()); <span class="com">// "Coffee, milk, sugar, whipped cream"</span></pre>
 
-      <h3>Facade</h3>
-      <p>Una interfaz <em>simple</em> que esconde un subsistema complejo. Es el patrón detrás de muchas APIs públicas.</p>
-      <pre class="code"><span class="com">// Subsistema complejo: Audio, Video, Subtitles, DRM, Network</span>
+c.<span class="fn">cost</span>();         <span class="com">// 5.50 — suma todas las capas</span>
+c.<span class="fn">description</span>();  <span class="com">// "Coffee, milk, sugar, whipped cream"</span></pre>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Facade</div><div class="line"></div></div>
+
+      <h3>Facade · Una puerta simple a un edificio complejo</h3>
+      <p>Una <em>interfaz unificada y simple</em> a un subsistema complejo. El cliente apreta un solo botón y por dentro pasan muchas cosas coordinadas.</p>
+
+      <pre class="code"><span class="com">// Subsistema complejo con muchas piezas</span>
 <span class="kw">class</span> <span class="typ">VideoPlayerFacade</span> {
+    <span class="kw">private</span> <span class="typ">Network</span> network;
+    <span class="kw">private</span> <span class="typ">DRM</span> drm;
+    <span class="kw">private</span> <span class="typ">Codec</span> codec;
+    <span class="kw">private</span> <span class="typ">Audio</span> audio;
+    <span class="kw">private</span> <span class="typ">Video</span> video;
+
     <span class="kw">public void</span> <span class="fn">play</span>(<span class="typ">String</span> url) {
-        network.<span class="fn">connect</span>();
+        network.<span class="fn">connect</span>(url);
         drm.<span class="fn">validate</span>();
         codec.<span class="fn">decode</span>();
         audio.<span class="fn">start</span>();
         video.<span class="fn">start</span>();
-        <span class="com">// El cliente solo llama .play(), no necesita saber esto.</span>
     }
-}</pre>
+}
 
-      <h3>Bridge</h3>
-      <p>Separa una abstracción de su implementación para que ambas evolucionen sin tocarse. Útil cuando tienes una matriz "tipo × plataforma" que crecería en explosión combinatoria con herencia.</p>
+<span class="com">// El cliente solo hace:</span>
+player.<span class="fn">play</span>(<span class="str">"video.mp4"</span>);
+<span class="com">// No sabe nada de DRM, codecs, sockets, etc.</span></pre>
 
-      <h3>DTO (Data Transfer Object)</h3>
-      <p>Objeto plano para transportar datos entre capas. Evita pasar 15 parámetros sueltos a un método.</p>
-      <pre class="code"><span class="com">// Sin DTO: lista de parámetros eterna</span>
-<span class="fn">createUser</span>(<span class="typ">String</span> n, <span class="typ">String</span> e, <span class="typ">int</span> a, <span class="typ">String</span> c, <span class="typ">String</span> p, <span class="typ">String</span> z, ...);
+      <div class="section-divider"><div class="line"></div><div class="label">/ Bridge</div><div class="line"></div></div>
 
-<span class="com">// Con DTO: ordenado y extensible</span>
-<span class="fn">createUser</span>(<span class="typ">UserDTO</span> data);</pre>
+      <h3>Bridge · Separar abstracción de implementación</h3>
+      <p>Útil cuando tienes una <em>matriz de combinaciones</em> que explotaría con herencia. Ejemplo: 4 tipos de Forma × 3 plataformas de Render = 12 subclases. Con Bridge: 4 + 3 = 7 clases.</p>
+
+      <pre class="code"><span class="com">// La abstracción</span>
+<span class="kw">abstract class</span> <span class="typ">Shape</span> {
+    <span class="kw">protected</span> <span class="typ">Renderer</span> renderer;  <span class="com">// la "implementación" inyectada</span>
+
+    <span class="kw">public</span> <span class="fn">Shape</span>(<span class="typ">Renderer</span> r) { <span class="kw">this</span>.renderer = r; }
+    <span class="kw">public abstract void</span> <span class="fn">draw</span>();
+}
+
+<span class="kw">class</span> <span class="typ">Circle</span> <span class="kw">extends</span> <span class="typ">Shape</span> {
+    <span class="kw">public void</span> <span class="fn">draw</span>() { renderer.<span class="fn">drawCircle</span>(...); }
+}
+
+<span class="com">// Implementaciones</span>
+<span class="kw">interface</span> <span class="typ">Renderer</span> { <span class="kw">void</span> <span class="fn">drawCircle</span>(...); }
+<span class="kw">class</span> <span class="typ">SvgRenderer</span> <span class="kw">implements</span> <span class="typ">Renderer</span> { ... }
+<span class="kw">class</span> <span class="typ">CanvasRenderer</span> <span class="kw">implements</span> <span class="typ">Renderer</span> { ... }
+
+<span class="com">// Combinas: Circle + SvgRenderer, o Square + CanvasRenderer, etc.</span></pre>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ DTO</div><div class="line"></div></div>
+
+      <h3>DTO · Data Transfer Object</h3>
+      <p>Objeto <em>plano sin lógica</em> que transporta datos entre capas. Evita las listas eternas de parámetros.</p>
+
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Sin DTO</h5>
+          <pre class="code bad"><span class="kw">void</span> <span class="fn">createUser</span>(
+    <span class="typ">String</span> name, <span class="typ">String</span> email,
+    <span class="typ">int</span> age, <span class="typ">String</span> country,
+    <span class="typ">String</span> phone, <span class="typ">String</span> zip,
+    <span class="typ">String</span> address, <span class="typ">String</span> city,
+    <span class="kw">boolean</span> newsletter
+);
+<span class="com">// 9 parámetros. Pesadilla.</span></pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Con DTO</h5>
+          <pre class="code good"><span class="kw">class</span> <span class="typ">UserDTO</span> {
+    <span class="kw">public</span> <span class="typ">String</span> name;
+    <span class="kw">public</span> <span class="typ">String</span> email;
+    <span class="com">// ... y los demás campos</span>
+}
+
+<span class="kw">void</span> <span class="fn">createUser</span>(<span class="typ">UserDTO</span> data);
+<span class="com">// 1 parámetro. Limpio.</span></pre>
+        </div>
+      </div>
+
+      <div class="signals-box">
+        <div class="label">🔍 Cuándo usar cada uno</div>
+        <ul>
+          <li><strong>Adapter</strong>: integras un sistema externo o legacy con interfaz incompatible</li>
+          <li><strong>Decorator</strong>: necesitas combinar funcionalidades dinámicamente</li>
+          <li><strong>Facade</strong>: el cliente no debe saber la complejidad interna del subsistema</li>
+          <li><strong>Bridge</strong>: tienes una matriz combinatoria que crecerá con explosión</li>
+          <li><strong>DTO</strong>: pasas más de 3-4 parámetros relacionados, o cruzas capas</li>
+        </ul>
+      </div>
 
       <div class="qa-tip">
         <span class="label">Tip de QA</span>
-        Cuando una API expone un DTO bien definido, tu suite de tests de contrato (API contract testing) es muchísimo más simple. Si recibes JSONs con estructura ad-hoc en cada endpoint, falta un DTO.
+        Cuando una API expone un <strong>DTO bien definido</strong>, tu suite de <em>contract testing</em> (Pact, OpenAPI, JSON Schema) es trivial. Si recibes JSONs con estructura ad-hoc en cada endpoint, falta un DTO y los bugs de integración son inevitables.
       </div>
+
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p><strong>Adapter</strong>: traduce. <strong>Decorator</strong>: envuelve. <strong>Facade</strong>: esconde. <strong>Bridge</strong>: separa. <strong>DTO</strong>: agrupa.</p>
+      </div>
+
+      <div class="source-cite">Basado en: Head First Design Patterns + Resumen Diseño II.</div>
     `
   },
   {
@@ -2160,51 +2924,132 @@ c = <span class="kw">new</span> <span class="typ">WhippedCreamDecorator</span>(c
     subtitle: 'Observer, Strategy',
     tag: 'Patrones',
     content: `
-      <h3>Observer (Publish/Subscribe)</h3>
-      <p>Cuando un objeto cambia, todos sus dependientes son notificados. Es la base de event-driven, listeners, RxJS, etc.</p>
-      <pre class="code"><span class="kw">class</span> <span class="typ">OrderSubject</span> {
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>Los patrones de <strong>comportamiento</strong> definen <em>cómo se comunican y colaboran</em> los objetos entre sí. Observer notifica cambios. Strategy intercambia algoritmos. Ambos son la columna vertebral de sistemas event-driven y modulares.</p>
+      </div>
+
+      <div class="analogy">
+        <div class="label">⚡ Imagina que...</div>
+        <p>• <strong>Observer</strong> es como suscribirte a un <em>canal de YouTube</em>: cuando el creador sube video, te llega notificación. Tú no preguntas constantemente "¿hay nuevo?".</p>
+        <p>• <strong>Strategy</strong> es como ir al <em>restaurante</em> y elegir el método de pago: efectivo, tarjeta o transferencia. El restaurante no cambia su flujo según el método — solo cambia "la estrategia de cobro".</p>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Observer</div><div class="line"></div></div>
+
+      <h3>Observer · Publish / Subscribe</h3>
+      <p>Cuando un objeto (el <em>sujeto</em>) cambia su estado, todos sus dependientes (<em>observadores</em>) son notificados <em>automáticamente</em>. Es la base de event listeners, RxJS, Redux, sockets, sistemas de notificaciones, etc.</p>
+
+      <div class="problem-box">
+        <div class="label">// El problema sin Observer</div>
+        <p>Sin este patrón, cuando un Pedido cambia de estado, tendrías que <em>hardcodear</em> dentro del Pedido las llamadas: <code>emailService.send(); smsService.send(); auditLog.write();</code>. Cada vez que agregas un nuevo notificador, tocas el código del Pedido. Acoplamiento total.</p>
+      </div>
+
+      <pre class="code"><span class="com">// La interfaz que todo observador debe implementar</span>
+<span class="kw">interface</span> <span class="typ">OrderObserver</span> {
+    <span class="kw">void</span> <span class="fn">onStatusChange</span>(<span class="typ">String</span> newStatus);
+}
+
+<span class="com">// El sujeto observable</span>
+<span class="kw">class</span> <span class="typ">OrderSubject</span> {
     <span class="kw">private</span> <span class="typ">List</span>&lt;<span class="typ">OrderObserver</span>&gt; observers = <span class="kw">new</span> <span class="typ">ArrayList</span>&lt;&gt;();
+    <span class="kw">private</span> <span class="typ">String</span> status;
 
-    <span class="kw">public void</span> <span class="fn">subscribe</span>(<span class="typ">OrderObserver</span> o) { observers.<span class="fn">add</span>(o); }
+    <span class="kw">public void</span> <span class="fn">subscribe</span>(<span class="typ">OrderObserver</span> o) {
+        observers.<span class="fn">add</span>(o);
+    }
 
-    <span class="kw">public void</span> <span class="fn">setStatus</span>(<span class="typ">String</span> status) {
-        <span class="kw">this</span>.status = status;
-        <span class="kw">for</span> (<span class="typ">OrderObserver</span> o : observers) o.<span class="fn">onChange</span>(status);
+    <span class="kw">public void</span> <span class="fn">setStatus</span>(<span class="typ">String</span> s) {
+        <span class="kw">this</span>.status = s;
+        <span class="kw">for</span> (<span class="typ">OrderObserver</span> o : observers) {
+            o.<span class="fn">onStatusChange</span>(s);
+        }
     }
 }
-<span class="com">// EmailNotifier, SMSNotifier, AuditLogger... todos se enteran.</span>
-<span class="com">// Push: el sujeto envía datos. Pull: los observers piden datos.</span></pre>
 
-      <h3>Strategy</h3>
-      <p>Familia de algoritmos intercambiables. En lugar de un <code>switch</code> gigante, cada algoritmo es una clase.</p>
+<span class="com">// Uso: agregas tantos observadores como quieras
+// sin tocar OrderSubject.</span>
+order.<span class="fn">subscribe</span>(<span class="kw">new</span> <span class="typ">EmailNotifier</span>());
+order.<span class="fn">subscribe</span>(<span class="kw">new</span> <span class="typ">SMSNotifier</span>());
+order.<span class="fn">subscribe</span>(<span class="kw">new</span> <span class="typ">AuditLogger</span>());</pre>
+
+      <h4>Push vs Pull</h4>
+      <ul>
+        <li><strong>Push</strong>: el sujeto envía toda la información en la notificación. Eficiente si todos los observadores la necesitan.</li>
+        <li><strong>Pull</strong>: el sujeto solo avisa "cambié, ven a ver". Cada observador consulta los datos que le interesan. Menos tráfico inútil, más llamadas.</li>
+      </ul>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Strategy</div><div class="line"></div></div>
+
+      <h3>Strategy · Familia de algoritmos intercambiables</h3>
+      <p>Encapsula cada algoritmo en una clase con la misma interfaz. El cliente recibe la estrategia y la usa sin saber cuál de las implementaciones está usando. <em>Reemplaza switches gigantes</em>.</p>
+
       <div class="comparison">
         <div class="col bad-col">
           <h5>✘ Switch que crecerá para siempre</h5>
-          <pre class="code bad"><span class="kw">public</span> <span class="typ">BigDecimal</span> <span class="fn">calcShipping</span>(<span class="typ">String</span> method) {
+          <pre class="code bad"><span class="kw">public</span> <span class="typ">BigDecimal</span> <span class="fn">calcShipping</span>(
+    <span class="typ">String</span> method, <span class="typ">Order</span> o
+) {
     <span class="kw">switch</span> (method) {
-        <span class="kw">case</span> <span class="str">"standard"</span>: <span class="kw">return</span> ...;
-        <span class="kw">case</span> <span class="str">"express"</span>: <span class="kw">return</span> ...;
-        <span class="kw">case</span> <span class="str">"overnight"</span>: <span class="kw">return</span> ...;
-        <span class="com">// y mañana habrá 8 más</span>
+        <span class="kw">case</span> <span class="str">"standard"</span>:
+            <span class="kw">return</span> o.<span class="fn">weight</span>() * <span class="typ">2.5</span>;
+        <span class="kw">case</span> <span class="str">"express"</span>:
+            <span class="kw">return</span> o.<span class="fn">weight</span>() * <span class="typ">5.0</span>;
+        <span class="kw">case</span> <span class="str">"overnight"</span>:
+            <span class="kw">return</span> o.<span class="fn">weight</span>() * <span class="typ">12</span>;
+        <span class="com">// y mañana 8 más...</span>
     }
-}</pre>
+}
+<span class="com">// Cada nuevo método de envío
+// = modificar este switch
+// = violar OCP</span></pre>
         </div>
         <div class="col good-col">
           <h5>✓ Strategy</h5>
           <pre class="code good"><span class="kw">interface</span> <span class="typ">ShippingStrategy</span> {
     <span class="typ">BigDecimal</span> <span class="fn">calculate</span>(<span class="typ">Order</span> o);
 }
-<span class="kw">class</span> <span class="typ">StandardShipping</span> <span class="kw">implements</span> <span class="typ">ShippingStrategy</span> { ... }
-<span class="kw">class</span> <span class="typ">ExpressShipping</span> <span class="kw">implements</span> <span class="typ">ShippingStrategy</span> { ... }
+
+<span class="kw">class</span> <span class="typ">StandardShipping</span>
+    <span class="kw">implements</span> <span class="typ">ShippingStrategy</span> {
+    <span class="kw">public</span> <span class="typ">BigDecimal</span> <span class="fn">calculate</span>(<span class="typ">Order</span> o) {
+        <span class="kw">return</span> o.<span class="fn">weight</span>() * <span class="typ">2.5</span>;
+    }
+}
+<span class="kw">class</span> <span class="typ">ExpressShipping</span>
+    <span class="kw">implements</span> <span class="typ">ShippingStrategy</span> { ... }
+
 <span class="com">// Cliente solo recibe la estrategia.
-// Tests: una estrategia por test, aislado.</span></pre>
+// Cada estrategia testea aislada.</span></pre>
         </div>
+      </div>
+
+      <div class="signals-box">
+        <div class="label">🔍 Cuándo aplicar cada uno</div>
+        <ul>
+          <li><strong>Observer</strong>: cuando un evento debe disparar múltiples acciones independientes</li>
+          <li><strong>Observer</strong>: cuando los receptores se agregan/quitan dinámicamente</li>
+          <li><strong>Strategy</strong>: cuando ves un <code>switch</code> sobre el tipo de comportamiento</li>
+          <li><strong>Strategy</strong>: cuando una clase tiene varios métodos casi iguales con pequeñas diferencias</li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <div class="label">⚠ Trampa común</div>
+        <p>Confundir Observer con un sistema de eventos asíncrono. Observer <em>es sincrónico por defecto</em>: cuando el sujeto notifica, los observadores se ejecutan en orden, en el mismo hilo. Si quieres asincronía o cola de mensajes, agrégalo encima — no es parte del patrón.</p>
       </div>
 
       <div class="qa-tip">
         <span class="label">Tip de QA</span>
-        Strategy es uno de los patrones más amigables para testing: cada estrategia se testea de forma aislada, y el cliente se testea con un mock de la interfaz. Si ves un <code>switch</code> de 200 líneas, sugiere strategy en el code review.
+        <strong>Strategy</strong> es uno de los patrones más amigables para testing: cada estrategia se testea aislada con sus propios casos, y el cliente se testea con un mock de la interfaz. <strong>Observer</strong> es más tricky: necesitas verificar que los observadores se notificaron — Mockito con <code>verify(observer).onChange(...)</code> es tu amigo. Si ves un <code>switch</code> de 200 líneas en producción, sugiere Strategy en el code review.
       </div>
+
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p><strong>Observer</strong>: "te aviso cuando pase algo." · <strong>Strategy</strong>: "tú elige cómo lo hago."</p>
+      </div>
+
+      <div class="source-cite">Basado en: Head First Design Patterns Cap. 1-2 + Resumen Diseño II.</div>
     `
   },
   {
@@ -2214,42 +3059,121 @@ c = <span class="kw">new</span> <span class="typ">WhippedCreamDecorator</span>(c
     subtitle: 'Modelo, Vista, Controlador',
     tag: 'Arquitectura',
     content: `
-      <h3>Las tres capas</h3>
-      <div class="pattern-grid">
-        <div class="p-card"><h5>Vista</h5><p>Solicita y muestra datos al usuario. Valida entrada de usuario. <em>Nunca</em> contiene lógica de negocio.</p></div>
-        <div class="p-card"><h5>Controlador</h5><p>Expone servicios del modelo a las vistas. Entiende el protocolo y enruta requests.</p></div>
-        <div class="p-card"><h5>Modelo</h5><p>Lógica de negocio. <em>Agnóstico</em>: no sabe qué vista lo llamó. Una sola versión, sin importar cuántas vistas haya.</p></div>
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>MVC separa la aplicación en <strong>3 capas con responsabilidades distintas</strong>: la <em>Vista</em> muestra y pide datos al usuario, el <em>Controlador</em> enruta peticiones, el <em>Modelo</em> contiene la lógica de negocio. La regla de oro: el Modelo no debe saber qué Vista lo llama.</p>
       </div>
 
-      <h3>Por qué importa</h3>
+      <div class="analogy">
+        <div class="label">⚡ Imagina un restaurante</div>
+        <p>• <strong>Vista</strong> = el mesero. Toma tu orden y te trae el plato. No cocina.</p>
+        <p>• <strong>Controlador</strong> = el sistema de comandas. Recibe órdenes de los meseros, las enruta a la cocina correcta y devuelve los platos al mesero indicado.</p>
+        <p>• <strong>Modelo</strong> = la cocina. Aquí están las recetas, los ingredientes y la lógica. <em>No le importa</em> si la orden vino del comedor, del delivery o del drive-thru — solo cocina.</p>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Las 3 capas en detalle</div><div class="line"></div></div>
+
+      <h3>Vista</h3>
+      <p>Responsabilidades:</p>
       <ul>
-        <li>Reutilización: el mismo modelo sirve para web, móvil, CLI</li>
-        <li>Mantenimiento: tocar UI no toca lógica de negocio</li>
-        <li>Equipos especializados: frontend, backend, BD</li>
-        <li>Testabilidad: el modelo se testea sin levantar UI</li>
+        <li>Solicitar datos al usuario (formularios, inputs)</li>
+        <li>Presentar datos al usuario (HTML, GUI, consola)</li>
+        <li>Validar entrada de usuario (formato, requeridos)</li>
+        <li>Pedir servicios al controlador</li>
+      </ul>
+      <p>Puede haber <em>varias vistas</em> según el canal: web, móvil, CLI, API REST.</p>
+
+      <h3>Controlador</h3>
+      <p>Responsabilidades:</p>
+      <ul>
+        <li>Exponer servicios del Modelo a las distintas Vistas</li>
+        <li>Entender el protocolo de transporte (HTTP, sockets)</li>
+        <li>Enrutar el request al servicio correcto</li>
+        <li>Devolver la respuesta del Modelo a la Vista</li>
       </ul>
 
-      <h4>El error clásico que detecta un QA</h4>
-      <pre class="code bad"><span class="com">// En un Controller — MAL</span>
-<span class="kw">public</span> <span class="typ">String</span> <span class="fn">getUserOrders</span>(<span class="typ">int</span> userId) {
-    <span class="typ">List</span>&lt;<span class="typ">Order</span>&gt; orders = orderRepo.<span class="fn">findByUser</span>(userId);
+      <h3>Modelo</h3>
+      <p>Responsabilidades:</p>
+      <ul>
+        <li>Implementar la <strong>lógica de negocio</strong></li>
+        <li>Validar datos según reglas del dominio</li>
+        <li>Es <strong>agnóstico</strong>: no sabe quién lo llama</li>
+      </ul>
 
-    <span class="com">// Lógica de negocio en el controller — ❌</span>
+      <div class="section-divider"><div class="line"></div><div class="label">/ El error clásico que detecta un QA</div><div class="line"></div></div>
+
+      <div class="comparison">
+        <div class="col bad-col">
+          <h5>✘ Lógica de negocio en el controller</h5>
+          <pre class="code bad"><span class="kw">public</span> <span class="typ">String</span> <span class="fn">getUserOrders</span>(<span class="typ">int</span> userId) {
+    <span class="typ">List</span>&lt;<span class="typ">Order</span>&gt; orders =
+        orderRepo.<span class="fn">findByUser</span>(userId);
+
+    <span class="com">// ❌ lógica de negocio fuera del modelo</span>
     <span class="kw">for</span> (<span class="typ">Order</span> o : orders) {
-        <span class="kw">if</span> (o.<span class="fn">getTotal</span>().<span class="fn">compareTo</span>(<span class="typ">BigDecimal</span>.<span class="typ">TEN</span>) &gt; 0) {
-            o.<span class="fn">applyDiscount</span>(<span class="str">"0.05"</span>);  <span class="com">// esto va en el modelo</span>
+        <span class="kw">if</span> (o.<span class="fn">getTotal</span>() &gt; <span class="typ">10</span>) {
+            o.<span class="fn">applyDiscount</span>(<span class="str">"0.05"</span>);
         }
     }
     <span class="kw">return</span> json.<span class="fn">render</span>(orders);
 }</pre>
+        </div>
+        <div class="col good-col">
+          <h5>✓ Lógica en el modelo</h5>
+          <pre class="code good"><span class="com">// En Order (modelo)</span>
+<span class="kw">public void</span> <span class="fn">applyEligibleDiscounts</span>() {
+    <span class="kw">if</span> (total.<span class="fn">compareTo</span>(<span class="typ">TEN</span>) &gt; <span class="typ">0</span>) {
+        <span class="fn">applyDiscount</span>(<span class="str">"0.05"</span>);
+    }
+}
+
+<span class="com">// En el controller</span>
+<span class="kw">public</span> <span class="typ">String</span> <span class="fn">getUserOrders</span>(<span class="typ">int</span> uid) {
+    <span class="typ">List</span>&lt;<span class="typ">Order</span>&gt; orders =
+        orderService.<span class="fn">findWithDiscounts</span>(uid);
+    <span class="kw">return</span> json.<span class="fn">render</span>(orders);
+}</pre>
+        </div>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Beneficios</div><div class="line"></div></div>
+
+      <ul>
+        <li><strong>Reutilización</strong>: el mismo Modelo sirve para web, móvil, CLI y API</li>
+        <li><strong>Mantenimiento</strong>: cambiar la UI no toca la lógica de negocio</li>
+        <li><strong>Equipos especializados</strong>: frontend, backend y BD pueden avanzar en paralelo</li>
+        <li><strong>Testabilidad</strong>: el Modelo se testea sin levantar HTTP ni browser</li>
+      </ul>
+
+      <h4>Integración · la 4ta capa común</h4>
+      <p>En la práctica se agrega una capa de <strong>Integración</strong> para todas las llamadas externas (web services, sockets, colas de mensajes). Aísla el negocio de los detalles de comunicación.</p>
+
+      <div class="signals-box">
+        <div class="label">🔍 Cómo detectar MVC mal aplicado</div>
+        <ul>
+          <li>El controller tiene <code>if/for/switch</code> con reglas de negocio</li>
+          <li>La vista hace consultas SQL o llamadas a la BD directamente</li>
+          <li>El modelo importa clases de framework web (<code>HttpRequest</code>, <code>Session</code>)</li>
+          <li>Tienes que duplicar lógica para web y móvil porque "el controller la tenía"</li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <div class="label">⚠ Trampa común</div>
+        <p>El controller no es "la clase donde todo cabe". Su rol es <em>enrutar</em>, no calcular. Si tu controller tiene más de 30-40 líneas, probablemente está absorbiendo lógica que pertenece al modelo.</p>
+      </div>
 
       <div class="qa-tip">
         <span class="label">Tip de QA</span>
-        Si tu test de un controller necesita preparar el estado de la base de datos para verificar el cálculo de un descuento, hay lógica de negocio mal ubicada. Los tests del modelo deberían cubrir eso sin tocar HTTP.
+        Si tu test de un controller necesita <strong>preparar el estado de la BD</strong> para verificar el cálculo de un descuento, hay lógica de negocio mal ubicada. Los tests del Modelo deberían cubrir esa lógica <em>sin tocar HTTP, sin tocar BD real</em>. Si no se puede, es señal para refactorizar.
       </div>
 
-      <h4>Integración (4ta capa común)</h4>
-      <p>Cualquier llamada externa (web services, sockets, colas) pasa por esta capa. Aísla el negocio de los detalles de comunicación.</p>
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p><strong>Vista</strong>: muestra y pide. · <strong>Controlador</strong>: enruta. · <strong>Modelo</strong>: piensa. <em>Y el Modelo no sabe que la Vista existe.</em></p>
+      </div>
+
+      <div class="source-cite">Basado en: Resumen Diseño II (MVC) + Conceptos y Axiomas (capas).</div>
     `
   },
   {
@@ -2259,90 +3183,161 @@ c = <span class="kw">new</span> <span class="typ">WhippedCreamDecorator</span>(c
     subtitle: 'Mejorar diseño sin cambiar comportamiento',
     tag: 'Mantenimiento',
     content: `
-      <h3>Definición</h3>
-      <p>Es el arte de mejorar el diseño <em>sin cambiar el comportamiento externo</em>. La regla de oro: <strong>el comportamiento antes y después debe ser idéntico</strong>. Si necesitas arreglar bugs, eso no es refactoring.</p>
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>Refactoring es <strong>mejorar el diseño interno del código sin cambiar su comportamiento externo</strong>. Si el comportamiento cambia, eso no es refactoring (es bug fix, o feature, u otra cosa). Martin Fowler escribió el libro definitivo sobre esto.</p>
+      </div>
 
-      <h3>Tipos</h3>
-      <ul>
-        <li><strong>Small</strong>: refactorizar una clase</li>
-        <li><strong>Medium</strong>: varias clases relacionadas</li>
-        <li><strong>Large</strong>: dura semanas, afecta sistema completo</li>
-      </ul>
+      <div class="analogy">
+        <div class="label">⚡ Imagina que...</div>
+        <p>Refactoring es como <strong>ordenar el cuarto</strong>: la cama sigue siendo cama, la ropa sigue siendo ropa, las cosas siguen ahí. Pero ahora encuentras todo más rápido y no tropiezas con nada. <em>Mismo contenido, mejor estructura.</em></p>
+        <p>Lo opuesto: tirar la ropa vieja es <em>cambiar comportamiento</em> (algo dejó de estar). Eso no es refactoring.</p>
+      </div>
 
-      <h3>Catálogo esencial (extractos)</h3>
+      <div class="section-divider"><div class="line"></div><div class="label">/ La regla de oro</div><div class="line"></div></div>
 
-      <h4>Extract Method</h4>
-      <p>Un método largo se vuelve difícil de entender. Extrae bloques con responsabilidad propia.</p>
+      <div class="problem-box">
+        <div class="label">⚠ NO confundas refactoring con:</div>
+        <p><strong>Bug fixing</strong>: arreglar un comportamiento incorrecto. <strong>Cambio de feature</strong>: agregar o quitar funcionalidad. <strong>Optimización</strong>: hacer algo más rápido (puede cambiar caché, memoria, etc.). Refactoring es <em>solamente</em> mejorar la estructura interna manteniendo el comportamiento externo idéntico.</p>
+      </div>
+
+      <h3>Tipos por tamaño</h3>
+      <div class="pattern-grid">
+        <div class="p-card"><h5>Small</h5><p>Refactorizar una clase. Suele tomar minutos u horas.</p></div>
+        <div class="p-card"><h5>Medium</h5><p>Varias clases relacionadas. Días.</p></div>
+        <div class="p-card"><h5>Large</h5><p>Sistema completo. Semanas o meses. Riesgo alto.</p></div>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Catálogo esencial</div><div class="line"></div></div>
+
+      <h3>1. Extract Method · El más importante</h3>
+      <p>Si te encuentras escribiendo un comentario para explicar un bloque, ese bloque debería ser un método con un nombre que se explique solo. Fowler: <em>"99% de las veces, para acortar un método solo hay que hacer Extract Method"</em>.</p>
+
       <div class="comparison">
         <div class="col bad-col">
-          <h5>✘ Antes</h5>
+          <h5>✘ Método largo con comentarios</h5>
           <pre class="code bad"><span class="kw">public void</span> <span class="fn">printOwing</span>() {
     <span class="fn">printBanner</span>();
 
-    <span class="com">// imprime detalles</span>
+    <span class="com">// imprime detalles del cliente</span>
     <span class="typ">System</span>.out.<span class="fn">println</span>(<span class="str">"name: "</span> + name);
-    <span class="typ">System</span>.out.<span class="fn">println</span>(<span class="str">"amount: "</span> + <span class="fn">getOutstanding</span>());
+    <span class="typ">System</span>.out.<span class="fn">println</span>(<span class="str">"amount: "</span>
+        + <span class="fn">getOutstanding</span>());
 }</pre>
         </div>
         <div class="col good-col">
-          <h5>✓ Después</h5>
+          <h5>✓ Método extraído con nombre claro</h5>
           <pre class="code good"><span class="kw">public void</span> <span class="fn">printOwing</span>() {
     <span class="fn">printBanner</span>();
     <span class="fn">printDetails</span>();
 }
+
 <span class="kw">private void</span> <span class="fn">printDetails</span>() {
     <span class="typ">System</span>.out.<span class="fn">println</span>(<span class="str">"name: "</span> + name);
-    <span class="typ">System</span>.out.<span class="fn">println</span>(<span class="str">"amount: "</span> + <span class="fn">getOutstanding</span>());
+    <span class="typ">System</span>.out.<span class="fn">println</span>(<span class="str">"amount: "</span>
+        + <span class="fn">getOutstanding</span>());
 }</pre>
         </div>
       </div>
 
-      <h4>Replace Conditional with Polymorphism</h4>
-      <p>Los <code>switch</code> sobre tipos son grito de auxilio.</p>
+      <h3>2. Replace Conditional with Polymorphism</h3>
+      <p>Los <code>switch/if</code> sobre tipos son un grito de auxilio: piden polimorfismo. Cada caso se convierte en una subclase.</p>
+
       <div class="comparison">
         <div class="col bad-col">
-          <h5>✘ Antes</h5>
+          <h5>✘ Switch sobre tipo</h5>
           <pre class="code bad"><span class="kw">double</span> <span class="fn">getSpeed</span>() {
     <span class="kw">switch</span> (type) {
-        <span class="kw">case</span> <span class="typ">EUROPEAN</span>: <span class="kw">return</span> <span class="fn">baseSpeed</span>();
-        <span class="kw">case</span> <span class="typ">AFRICAN</span>: <span class="kw">return</span> <span class="fn">baseSpeed</span>() - <span class="fn">load</span>();
-        <span class="kw">case</span> <span class="typ">NORWEGIAN</span>: <span class="kw">return</span> <span class="fn">topSpeed</span>();
+        <span class="kw">case</span> <span class="typ">EUROPEAN</span>:
+            <span class="kw">return</span> <span class="fn">baseSpeed</span>();
+        <span class="kw">case</span> <span class="typ">AFRICAN</span>:
+            <span class="kw">return</span> <span class="fn">baseSpeed</span>() - <span class="fn">load</span>();
+        <span class="kw">case</span> <span class="typ">NORWEGIAN</span>:
+            <span class="kw">return</span> <span class="fn">topSpeed</span>();
     }
 }</pre>
         </div>
         <div class="col good-col">
-          <h5>✓ Después</h5>
+          <h5>✓ Polimorfismo</h5>
           <pre class="code good"><span class="kw">abstract class</span> <span class="typ">Bird</span> {
     <span class="kw">abstract double</span> <span class="fn">getSpeed</span>();
 }
-<span class="kw">class</span> <span class="typ">EuropeanBird</span> { <span class="kw">double</span> <span class="fn">getSpeed</span>() {...} }
-<span class="kw">class</span> <span class="typ">AfricanBird</span>  { <span class="kw">double</span> <span class="fn">getSpeed</span>() {...} }</pre>
+<span class="kw">class</span> <span class="typ">EuropeanBird</span> <span class="kw">extends</span> <span class="typ">Bird</span> {
+    <span class="kw">double</span> <span class="fn">getSpeed</span>() {
+        <span class="kw">return</span> <span class="fn">baseSpeed</span>();
+    }
+}
+<span class="com">// Cada subclase implementa su versión</span></pre>
         </div>
       </div>
 
-      <h4>Otros del catálogo</h4>
+      <h3>3. Introduce Parameter Object</h3>
+      <p>Cuando los mismos 3-4 parámetros viajan siempre juntos a varios métodos, son una clase disfrazada. Agrúpalos en un objeto (DTO).</p>
+
+      <pre class="code"><span class="com">// ✘ Antes — parámetros que siempre van juntos</span>
+<span class="kw">void</span> <span class="fn">searchOrders</span>(<span class="typ">Date</span> from, <span class="typ">Date</span> to, <span class="typ">String</span> status);
+<span class="kw">void</span> <span class="fn">exportOrders</span>(<span class="typ">Date</span> from, <span class="typ">Date</span> to, <span class="typ">String</span> status);
+<span class="kw">void</span> <span class="fn">deleteOrders</span>(<span class="typ">Date</span> from, <span class="typ">Date</span> to, <span class="typ">String</span> status);
+
+<span class="com">// ✓ Después — un objeto que los agrupa</span>
+<span class="kw">class</span> <span class="typ">OrderFilter</span> {
+    <span class="typ">Date</span> from;
+    <span class="typ">Date</span> to;
+    <span class="typ">String</span> status;
+}
+
+<span class="kw">void</span> <span class="fn">searchOrders</span>(<span class="typ">OrderFilter</span> f);
+<span class="kw">void</span> <span class="fn">exportOrders</span>(<span class="typ">OrderFilter</span> f);</pre>
+
+      <h3>Más técnicas del catálogo de Fowler</h3>
       <div class="pattern-grid">
-        <div class="p-card"><h5>Rename Method</h5><p>Renombra cuando el nombre miente o ya no refleja la función.</p></div>
-        <div class="p-card"><h5>Move Method</h5><p>Mueve un método a la clase que usa más sus datos.</p></div>
-        <div class="p-card"><h5>Inline Method</h5><p>Un método que solo delega — incorpora su cuerpo en el llamador.</p></div>
-        <div class="p-card"><h5>Pull Up Method</h5><p>Si subclases tienen el mismo método, súbelo a la superclase.</p></div>
-        <div class="p-card"><h5>Extract Interface</h5><p>Identifica un subconjunto de métodos y conviértelos en interfaz.</p></div>
-        <div class="p-card"><h5>Introduce Parameter Object</h5><p>Si pasas los mismos 4 parámetros juntos siempre, hazlos un DTO.</p></div>
+        <div class="p-card"><h5>Rename Method</h5><p>El nombre miente o ya no refleja qué hace. Renómbralo.</p></div>
+        <div class="p-card"><h5>Move Method</h5><p>Mueve el método a la clase cuyos datos usa más.</p></div>
+        <div class="p-card"><h5>Inline Method</h5><p>Si un método solo delega trivialmente, mete su cuerpo en el llamador.</p></div>
+        <div class="p-card"><h5>Pull Up Method</h5><p>Si varias subclases tienen el mismo método, súbelo a la superclase.</p></div>
+        <div class="p-card"><h5>Extract Interface</h5><p>Identifica un grupo de métodos cohesivos y conviértelos en interfaz.</p></div>
+        <div class="p-card"><h5>Replace Temp with Query</h5><p>Reemplaza variables temporales por llamadas a métodos.</p></div>
+        <div class="p-card"><h5>Extract Class</h5><p>Una clase grande con varias responsabilidades → divídela.</p></div>
+        <div class="p-card"><h5>Collapse Hierarchy</h5><p>Superclase y subclase ya son casi iguales → únelas.</p></div>
       </div>
 
-      <h3>Proceso de refactoring</h3>
-      <ol style="margin-left: 22px;">
-        <li>Seleccionar olor (smell)</li>
-        <li>Seleccionar forma de refactorización</li>
-        <li>Aplicar refactorización</li>
-        <li>Realizar pruebas</li>
-        <li>Comprobar que el comportamiento es igual</li>
+      <div class="section-divider"><div class="line"></div><div class="label">/ Proceso de refactoring</div><div class="line"></div></div>
+
+      <ol class="steps">
+        <li><strong>Identificar el olor</strong> que motivará el cambio (long method, duplicate code, etc.)</li>
+        <li><strong>Asegurar cobertura de tests</strong> — sin tests no hay refactoring seguro</li>
+        <li><strong>Elegir la técnica</strong> apropiada del catálogo</li>
+        <li><strong>Aplicar en pasos pequeños</strong> — un cambio a la vez</li>
+        <li><strong>Correr los tests</strong> después de cada paso</li>
+        <li><strong>Verificar que el comportamiento sea idéntico</strong></li>
       </ol>
 
-      <div class="qa-tip">
-        <span class="label">Tip de QA</span>
-        Sin tests automatizados <em>no hay refactoring seguro</em>. La regla profesional: antes de refactorizar, asegúrate de tener una red de tests que detecte si el comportamiento cambia. Por eso un Sr. QA es el mejor aliado del equipo de refactoring.
+      <div class="signals-box">
+        <div class="label">🔍 Cuándo refactorizar</div>
+        <ul>
+          <li><strong>Regla de las 3 veces</strong>: la primera, hazlo. La segunda igual (con incomodidad). La tercera, refactoriza.</li>
+          <li><strong>Antes de agregar un feature</strong>: si el código actual hace difícil añadirlo, refactoriza primero</li>
+          <li><strong>Durante code review</strong>: pequeños cambios para clarificar lo que vas leyendo</li>
+          <li><strong>Boy Scout Rule</strong>: "deja el código más limpio de como lo encontraste"</li>
+        </ul>
       </div>
+
+      <div class="trap-box">
+        <div class="label">⚠ Trampa común</div>
+        <p>Mezclar refactoring con bug fix en el mismo commit. Si lo haces, cuando algo se rompa en producción, nadie va a saber si fue por el refactor o por el fix. <strong>Regla profesional</strong>: <em>refactor commits y feature commits son commits distintos</em>. Idealmente, PRs distintos.</p>
+      </div>
+
+      <div class="qa-tip">
+        <span class="label">Tip de QA · Eres el aliado #1 del refactoring</span>
+        Sin tests automatizados <strong>no hay refactoring seguro</strong>. La regla profesional: antes de refactorizar, asegúrate de tener una red de tests que detecte si el comportamiento cambia. Por eso un <strong>Sr. QA</strong> es el mejor aliado del equipo de refactoring — tu suite de regresión es lo que da confianza para tocar el código viejo.
+      </div>
+
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p>"Refactoring es <strong>mejorar la estructura sin cambiar el comportamiento</strong>." Si los tests fallan, no era refactoring.</p>
+      </div>
+
+      <div class="source-cite">Basado en: Martin Fowler "Refactoring" (Cap. 1-6) + Resumen Diseño II catálogo.</div>
     `
   },
   {
@@ -2352,25 +3347,45 @@ c = <span class="kw">new</span> <span class="typ">WhippedCreamDecorator</span>(c
     subtitle: 'Complejidad Ciclomática e Índice de Mantenibilidad',
     tag: 'Medición',
     content: `
-      <h3>Complejidad Ciclomática (CC)</h3>
-      <p>Cuenta los caminos lógicos independientes en un método. A mayor CC, más casos de prueba necesitas para cubrirlo.</p>
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>Las métricas convierten el "este código está feo" en <strong>números objetivos</strong>. La <em>Complejidad Ciclomática</em> mide cuántos caminos lógicos hay en un método (más = más casos de prueba). El <em>Índice de Mantenibilidad</em> resume qué tan fácil es mantener algo (0-100, verde = bien).</p>
+      </div>
 
-      <h4>Cómo se calcula</h4>
+      <div class="analogy">
+        <div class="label">⚡ Imagina que...</div>
+        <p>La complejidad ciclomática es como contar las <strong>bifurcaciones de una carretera</strong>. Si vas en línea recta de A a B, hay 1 camino. Si en el medio hay un desvío, hay 2. Si hay 5 desvíos encadenados, hay 6 caminos posibles. <em>Cada camino necesita un test para estar seguro de que funciona.</em></p>
+      </div>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Complejidad Ciclomática (CC)</div><div class="line"></div></div>
+
+      <h3>¿Qué mide?</h3>
+      <p>El número de caminos lógicos independientes en un método. Cuanto mayor la CC:</p>
       <ul>
-        <li>Iniciar en <strong>1</strong></li>
-        <li>+1 por cada <code>if</code>, <code>while</code>, <code>for</code>, <code>repeat</code>, <code>&&</code>, <code>||</code></li>
-        <li>+1 por cada <code>case</code> en un <code>switch</code></li>
+        <li>Más casos de prueba necesitas para cobertura de caminos</li>
+        <li>Más probable que haya bugs ocultos en alguna rama</li>
+        <li>Más difícil de leer y mantener</li>
       </ul>
 
-      <h4>Ejemplo</h4>
+      <h4>Cómo se calcula</h4>
+      <ol class="steps">
+        <li>Empezar en <strong>1</strong> (todo método tiene al menos un camino)</li>
+        <li><strong>+1</strong> por cada <code>if</code>, <code>while</code>, <code>for</code>, <code>repeat</code></li>
+        <li><strong>+1</strong> por cada operador lógico <code>&amp;&amp;</code> o <code>||</code></li>
+        <li><strong>+1</strong> por cada <code>case</code> en un <code>switch</code></li>
+      </ol>
+
+      <h4>Ejemplo paso a paso</h4>
       <pre class="code"><span class="kw">public</span> <span class="typ">String</span> <span class="fn">classify</span>(<span class="typ">int</span> age, <span class="kw">boolean</span> hasLicense) {
-    <span class="kw">if</span> (age &lt; <span class="typ">0</span>) <span class="kw">return</span> <span class="str">"invalid"</span>;          <span class="com">// +1</span>
-    <span class="kw">if</span> (age &lt; <span class="typ">18</span>) <span class="kw">return</span> <span class="str">"minor"</span>;            <span class="com">// +1</span>
-    <span class="kw">if</span> (age &gt;= <span class="typ">18</span> &amp;&amp; hasLicense) <span class="kw">return</span> <span class="str">"driver"</span>; <span class="com">// +1 if, +1 &&</span>
-    <span class="kw">if</span> (age &gt;= <span class="typ">65</span>) <span class="kw">return</span> <span class="str">"senior"</span>;            <span class="com">// +1</span>
+    <span class="com">// Inicio: CC = 1</span>
+    <span class="kw">if</span> (age &lt; <span class="typ">0</span>) <span class="kw">return</span> <span class="str">"invalid"</span>;            <span class="com">// +1 → 2</span>
+    <span class="kw">if</span> (age &lt; <span class="typ">18</span>) <span class="kw">return</span> <span class="str">"minor"</span>;              <span class="com">// +1 → 3</span>
+    <span class="kw">if</span> (age &gt;= <span class="typ">18</span> &amp;&amp; hasLicense)            <span class="com">// +1 if, +1 && → 5</span>
+        <span class="kw">return</span> <span class="str">"driver"</span>;
+    <span class="kw">if</span> (age &gt;= <span class="typ">65</span>) <span class="kw">return</span> <span class="str">"senior"</span>;             <span class="com">// +1 → 6</span>
     <span class="kw">return</span> <span class="str">"adult"</span>;
 }
-<span class="com">// CC = 1 + 5 = 6 → simple, pero acercándose a "más complejo"</span></pre>
+<span class="com">// CC final = 6 → "simple" pero acercándose al límite</span></pre>
 
       <h4>Tabla de riesgo</h4>
       <div style="border: 1px solid var(--line); margin: 16px 0; border-radius: 4px; overflow: hidden;">
@@ -2394,8 +3409,12 @@ c = <span class="kw">new</span> <span class="typ">WhippedCreamDecorator</span>(c
         </div>
       </div>
 
-      <h3>Índice de Mantenibilidad (IM)</h3>
-      <p>Métrica entre 0 y 100. Mayor = más mantenible. Considera volumen, complejidad y líneas de código.</p>
+      <div class="section-divider"><div class="line"></div><div class="label">/ Índice de Mantenibilidad (IM)</div><div class="line"></div></div>
+
+      <h3>¿Qué mide?</h3>
+      <p>Mide qué tan fácil es mantener una pieza de código. Se calcula combinando complejidad ciclomática, líneas de código y volumen de Halstead (cuántos operadores y operandos hay).</p>
+      <p>Rango: <strong>0 a 100</strong>. Mayor número = más mantenible.</p>
+
       <div style="border: 1px solid var(--line); margin: 16px 0; border-radius: 4px; overflow: hidden;">
         <div style="display: grid; grid-template-columns: 1fr 1fr 3fr; font-family: var(--mono); font-size: 12px; background: var(--accent); color: #0a0e14; padding: 10px 14px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700;">
           <span>Color</span><span>Rango</span><span>Mantenibilidad</span>
@@ -2411,10 +3430,33 @@ c = <span class="kw">new</span> <span class="typ">WhippedCreamDecorator</span>(c
         </div>
       </div>
 
+      <div class="signals-box">
+        <div class="label">🔍 Herramientas para medir en la práctica</div>
+        <ul>
+          <li><strong>SonarQube</strong>: el estándar de la industria. Integra con CI/CD.</li>
+          <li><strong>CodeClimate</strong>: similar, más liviano. Buen reporte gráfico.</li>
+          <li><strong>Codacy</strong>: alternativa SaaS popular.</li>
+          <li><strong>JaCoCo + plugins</strong>: para proyectos Java específicos.</li>
+          <li><strong>ESLint complexity rule</strong>: para JavaScript/TypeScript en el editor.</li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <div class="label">⚠ Trampa común</div>
+        <p>Tratar las métricas como dogma. Un método de CC=15 puede estar perfectamente bien si su lógica es inherentemente compleja (ej: un parser, un evaluador de reglas). Las métricas son <em>señales</em>, no veredictos. Úsalas para iniciar conversaciones, no para reprobar PRs automáticamente.</p>
+      </div>
+
       <div class="qa-tip">
         <span class="label">Tip de QA</span>
-        En tu pipeline de CI puedes integrar SonarQube/Codacy/Code Climate. Si un PR sube la CC promedio de un módulo crítico de 8 a 22, esa es una señal para pedir más cobertura de pruebas <em>antes</em> de aprobar el merge. Métricas + QA criterio = pipeline saludable.
+        En tu pipeline de CI integra SonarQube/Codacy. Configura <strong>quality gates</strong>: si un PR sube la CC promedio de un módulo crítico de 8 a 22, eso es señal para pedir más cobertura de pruebas <em>antes</em> de aprobar el merge. Métricas + criterio de QA = pipeline saludable. <strong>Bonus</strong>: la CC te dice cuántos casos de prueba mínimo necesitas para cobertura de caminos (path coverage). Un método con CC=6 = al menos 6 tests.
       </div>
+
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p><strong>CC = caminos lógicos</strong>. <strong>IM = facilidad de mantener (0-100)</strong>. Las métricas son señales, no sentencias.</p>
+      </div>
+
+      <div class="source-cite">Basado en: Resumen Diseño II (CC e IM) + McCabe (1976) Cyclomatic Complexity.</div>
     `
   },
   {
@@ -2424,38 +3466,90 @@ c = <span class="kw">new</span> <span class="typ">WhippedCreamDecorator</span>(c
     subtitle: 'Lo opuesto a SOLID: qué evitar',
     tag: 'Anti-patrones',
     content: `
-      <h3>El acrónimo STUPID</h3>
-      <p>Cada letra es un anti-patrón que un Sr. QA debe reconocer al instante.</p>
-
-      <div class="pattern-grid">
-        <div class="p-card"><h5>S — Singleton</h5><p>Usar el patrón en todas partes. Lo vuelve la "variable global con clase" y mata la testabilidad.</p></div>
-        <div class="p-card"><h5>T — Tight Coupling</h5><p>Acoplamiento excesivo. Solución: inyección por parámetros + interfaces.</p></div>
-        <div class="p-card"><h5>U — Untestability</h5><p>Código que no se puede probar. Suele ser consecuencia de los anteriores.</p></div>
-        <div class="p-card"><h5>P — Premature Optimization</h5><p>Optimizar sin medir. Viola KISS y YAGNI.</p></div>
-        <div class="p-card"><h5>I — Indescriptive Naming</h5><p>Variables como <code>x</code>, <code>tmp</code>, <code>data2</code>. Opacidad pura.</p></div>
-        <div class="p-card"><h5>D — Duplication</h5><p>Copiar-pegar. Si lo pegaste dos veces, abstrae.</p></div>
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>STUPID es la <strong>antítesis de SOLID</strong>: un acrónimo de 6 anti-patrones que aparecen juntos en código legacy descuidado. Reconocerlos rápido te ahorra horas de debugging. Cada letra es una <em>conversación útil</em> en code review.</p>
       </div>
 
-      <h4>Ejemplo: el cocktail STUPID</h4>
-      <pre class="code bad"><span class="kw">class</span> <span class="typ">U</span> {
-    <span class="kw">private static</span> <span class="typ">U</span> i;                              <span class="com">// S — singleton oculto</span>
+      <div class="analogy">
+        <div class="label">⚡ Imagina que...</div>
+        <p>Si SOLID es comer bien y hacer ejercicio, STUPID es la <strong>dieta de comida rápida + sedentarismo</strong>: cada uno por sí solo no te mata, pero juntos garantizan problemas. Y casi siempre vienen en combo.</p>
+      </div>
 
-    <span class="kw">public void</span> <span class="fn">proc</span>(<span class="typ">String</span> d) {                       <span class="com">// I — proc, d... ¿qué es?</span>
-        <span class="typ">DB</span>.<span class="fn">getInstance</span>().<span class="fn">save</span>(d);                       <span class="com">// T — acoplado a singleton</span>
-        <span class="typ">Email</span>.<span class="fn">getInstance</span>().<span class="fn">send</span>(d);                    <span class="com">// T — y otro más</span>
-        <span class="com">// U — buena suerte mockeando esto para un test</span>
+      <div class="section-divider"><div class="line"></div><div class="label">/ Las 6 letras</div><div class="line"></div></div>
 
-        <span class="kw">for</span> (<span class="typ">int</span> j = <span class="typ">0</span>; j &lt; <span class="typ">1000000</span>; j++) {}          <span class="com">// P — optimización fantasma</span>
+      <h3>S — Singleton (abuse)</h3>
+      <p>Usar el patrón Singleton para todo, convirtiéndolo en una <em>variable global con disfraz</em>. Cada singleton es una dependencia oculta del sistema entero.</p>
+      <p><strong>Solución</strong>: pregúntate "¿de verdad necesito una sola instancia?". Si no, usa inyección de dependencias.</p>
 
-        <span class="com">// D — copio-pego este bloque en 4 métodos más:</span>
-        <span class="typ">Logger</span>.<span class="fn">log</span>(<span class="str">"start"</span>); <span class="typ">Logger</span>.<span class="fn">log</span>(d); <span class="typ">Logger</span>.<span class="fn">log</span>(<span class="str">"end"</span>);
+      <h3>T — Tight Coupling</h3>
+      <p>Acoplamiento excesivo entre módulos. La clase A no puede vivir sin las clases B, C, D, E. Cambiar B rompe A.</p>
+      <p><strong>Solución</strong>: aplicar DIP, inyectar dependencias por parámetro, depender de interfaces no de concreciones.</p>
+
+      <h3>U — Untestability</h3>
+      <p>Código que <em>no se puede testear</em> sin levantar el sistema entero. Suele ser <strong>consecuencia</strong> de las otras letras (singletons + acoplamiento = imposible mockear).</p>
+      <p><strong>Solución</strong>: si tu código es difícil de testear, casi siempre el problema es el diseño, no los tests.</p>
+
+      <h3>P — Premature Optimization</h3>
+      <p>"Optimizar" antes de medir si hay un problema. Sacrificas claridad por rendimiento que nadie pidió. Donald Knuth: <em>"Premature optimization is the root of all evil"</em>.</p>
+      <p><strong>Solución</strong>: KISS + YAGNI. Primero hazlo correcto, después rápido <em>si lo necesitas</em>.</p>
+
+      <h3>I — Indescriptive Naming</h3>
+      <p>Variables como <code>x</code>, <code>tmp</code>, <code>data2</code>, <code>doStuff()</code>. Es la opacidad llevada al extremo. Robert C. Martin dedica un capítulo entero de <em>Clean Code</em> a nombres significativos.</p>
+      <p><strong>Solución</strong>: el nombre debe responder qué hace, por qué existe, cómo se usa. Sin necesidad de un comentario.</p>
+
+      <h3>D — Duplication</h3>
+      <p>Código copiado-pegado. Si lo escribiste dos veces, abstrae. Violación directa de DRY.</p>
+      <p><strong>Solución</strong>: Extract Method, Extract Class, Pull Up Method (técnicas de refactoring).</p>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ El cóctel STUPID en acción</div><div class="line"></div></div>
+
+      <h3>Un solo método con las 6 letras</h3>
+      <pre class="code bad"><span class="kw">class</span> <span class="typ">U</span> {                                  <span class="com">// I — ¿qué es U?</span>
+    <span class="kw">private static</span> <span class="typ">U</span> i;                 <span class="com">// S — singleton oculto</span>
+
+    <span class="kw">public void</span> <span class="fn">proc</span>(<span class="typ">String</span> d) {          <span class="com">// I — proc, d... ¿qué?</span>
+        <span class="typ">DB</span>.<span class="fn">getInstance</span>().<span class="fn">save</span>(d);          <span class="com">// T — acoplado a singleton</span>
+        <span class="typ">Email</span>.<span class="fn">getInstance</span>().<span class="fn">send</span>(d);       <span class="com">// T — y otro más</span>
+        <span class="com">// U — buena suerte mockeando esto</span>
+
+        <span class="kw">for</span> (<span class="typ">int</span> j = <span class="typ">0</span>; j &lt; <span class="typ">1000000</span>; j++) {}  <span class="com">// P — optimización fantasma</span>
+
+        <span class="com">// D — este bloque está copiado en 4 métodos más</span>
+        <span class="typ">Logger</span>.<span class="fn">log</span>(<span class="str">"start"</span>);
+        <span class="typ">Logger</span>.<span class="fn">log</span>(d);
+        <span class="typ">Logger</span>.<span class="fn">log</span>(<span class="str">"end"</span>);
     }
 }</pre>
 
+      <div class="signals-box">
+        <div class="label">🔍 Cómo detectar STUPID en code review</div>
+        <ul>
+          <li>¿Ves <code>getInstance()</code> en medio de la lógica de negocio? → <strong>Singleton abuse</strong></li>
+          <li>¿La clase importa de 12 paquetes distintos? → <strong>Tight coupling</strong></li>
+          <li>¿No hay tests, o los hay pero son de integración? → <strong>Untestability</strong></li>
+          <li>¿Ves caching, optimización de loops sin profiling previo? → <strong>Premature optimization</strong></li>
+          <li>¿Ves <code>data</code>, <code>tmp</code>, <code>obj</code>, <code>x1</code>, <code>doIt()</code>? → <strong>Indescriptive naming</strong></li>
+          <li>¿La misma lógica está en 3+ lugares? → <strong>Duplication</strong></li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <div class="label">⚠ Trampa común</div>
+        <p>Pensar que STUPID solo aplica a código viejo. En realidad aparece <em>todos los días</em> en código nuevo cuando hay presión de fechas, equipos junior sin guía, o ausencia de code reviews rigurosos. La diferencia es que en código nuevo es <em>más barato</em> arreglarlo.</p>
+      </div>
+
       <div class="qa-tip">
         <span class="label">Tip de QA</span>
-        Cuando heredas una codebase legacy y los tests son inexistentes, busca STUPID. Cada hallazgo es una conversación útil con el equipo de devs. No es regañar — es identificar la deuda técnica con vocabulario común.
+        Cuando heredas una codebase legacy y los tests son inexistentes, busca STUPID. Cada hallazgo es una conversación útil con el equipo de devs. <strong>No es regañar</strong> — es identificar la deuda técnica con vocabulario común. Reportar "el método X tiene tight coupling con singletons de BD y email, lo que lo hace untestable" es 100× más útil que "esto está feo".
       </div>
+
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p><strong>SOLID</strong> es lo que quieres construir. <strong>STUPID</strong> es lo que vas a heredar.</p>
+      </div>
+
+      <div class="source-cite">Basado en: Resumen Diseño II + acrónimo popularizado por la comunidad OO post-Uncle Bob.</div>
     `
   },
   {
@@ -2465,47 +3559,103 @@ c = <span class="kw">new</span> <span class="typ">WhippedCreamDecorator</span>(c
     subtitle: 'REP, CRP, CCP, ADP, SDP, SAP',
     tag: 'Arquitectura',
     content: `
-      <h3>Granularidad alta: principios de paquetes</h3>
-      <p>SOLID es para clases; estos principios son para <em>paquetes</em>, librerías y componentes. Te ayudan a decidir qué clases agrupar y cómo evolucionan juntas.</p>
-
-      <h4>Cohesión de paquetes (qué meto adentro)</h4>
-      <div class="pattern-grid">
-        <div class="p-card"><h5>REP — Reuse/Release Equivalence</h5><p>La unidad de reutilización es la unidad de release. Versiona lo que distribuyes.</p></div>
-        <div class="p-card"><h5>CRP — Common Reuse</h5><p>Las clases que se reutilizan juntas, se empaquetan juntas. Si importas el paquete, deberías usar (casi) todo.</p></div>
-        <div class="p-card"><h5>CCP — Common Closure</h5><p>Lo que cambia por el mismo motivo, va junto. Minimiza el "blast radius" de un cambio.</p></div>
+      <div class="tldr">
+        <div class="label">// TL;DR</div>
+        <p>SOLID es para <em>clases</em>. Estos 6 principios son para <strong>paquetes, librerías y componentes</strong>. Te dicen qué clases agrupar (cohesión) y cómo deben relacionarse (acoplamiento). Indispensables en arquitecturas modulares y microservicios.</p>
       </div>
 
-      <h4>Acoplamiento de paquetes (cómo se relacionan)</h4>
-      <div class="pattern-grid">
-        <div class="p-card"><h5>ADP — Acyclic Dependencies</h5><p>El grafo de dependencias entre paquetes <em>no debe tener ciclos</em>. Si A → B → A, todo se rompe.</p></div>
-        <div class="p-card"><h5>SDP — Stable Dependencies</h5><p>Depender en la dirección de la estabilidad. Lo inestable depende de lo estable.</p></div>
-        <div class="p-card"><h5>SAP — Stable Abstractions</h5><p>Lo estable debe ser abstracto. Para que sea estable pero extensible.</p></div>
+      <div class="analogy">
+        <div class="label">⚡ Imagina que...</div>
+        <p>Si las clases son <strong>libros</strong>, los paquetes son <strong>estantes</strong>:</p>
+        <p>• Los libros de cocina van en el estante de cocina (cohesión)</p>
+        <p>• Si saco "Cocina Italiana" me llevo también "Salsas Italianas" porque se usan juntos</p>
+        <p>• El estante de cocina NO depende del estante de literatura clásica (acoplamiento)</p>
+        <p>• Cambiar el lugar del estante de cocina no debería afectar el resto de la biblioteca</p>
       </div>
 
-      <h4>Métricas SDP / SAP</h4>
-      <p><strong>Inestabilidad (I)</strong>: I = Ce / (Ca + Ce)</p>
-      <ul>
-        <li>Ce = dependencias salientes (efferent couplings)</li>
-        <li>Ca = dependencias entrantes (afferent couplings)</li>
-        <li>I cerca de 0 → muy estable (muchos dependen de él)</li>
-        <li>I cerca de 1 → muy inestable (depende de muchos)</li>
-      </ul>
+      <div class="section-divider"><div class="line"></div><div class="label">/ Cohesión de paquetes</div><div class="line"></div></div>
 
-      <p><strong>Abstracción (A)</strong>: A = Na / Nc</p>
-      <ul>
-        <li>Na = número de clases abstractas (e interfaces)</li>
-        <li>Nc = número total de clases</li>
-        <li>A cerca de 0 → todo concreto</li>
-        <li>A cerca de 1 → todo abstracto</li>
-      </ul>
+      <h3>¿Qué clases meto adentro?</h3>
 
-      <h4>"La mañana después del síndrome"</h4>
-      <p>Si hay ciclos de dependencias, cualquier cambio se propaga en círculos: arreglas A, rompes B, arreglas B, rompes A. Solución típica: <strong>aplicar DIP</strong> introduciendo una interfaz que rompa el ciclo.</p>
+      <h4>REP · Reuse / Release Equivalence Principle</h4>
+      <p>"La unidad de reutilización es la unidad de release." Si distribuyes algo para que otros lo usen, debe estar <em>versionado</em>. Sin versiones, nadie puede depender de ti con seguridad.</p>
+      <p><strong>Práctica</strong>: cada paquete tiene su versión semántica (semver: 1.2.3). Cambios breaking suben major.</p>
+
+      <h4>CRP · Common Reuse Principle</h4>
+      <p>"Las clases que se reutilizan juntas se empaquetan juntas." Si importas el paquete, deberías usar (casi) todas sus clases. Si solo usas una de 10, el paquete está mal cohesionado.</p>
+      <p><strong>Visto al revés</strong>: si las clases no se usan juntas, sepáralas en paquetes distintos.</p>
+
+      <h4>CCP · Common Closure Principle</h4>
+      <p>"Lo que cambia por el mismo motivo va junto." Es el SRP a nivel paquete. Minimiza el <em>blast radius</em>: un cambio debería tocar un solo paquete.</p>
+
+      <div class="section-divider"><div class="line"></div><div class="label">/ Acoplamiento de paquetes</div><div class="line"></div></div>
+
+      <h3>¿Cómo se relacionan entre sí?</h3>
+
+      <h4>ADP · Acyclic Dependencies Principle</h4>
+      <p>"El grafo de dependencias entre paquetes <strong>no debe tener ciclos</strong>." Si A depende de B y B depende de A (directa o indirectamente), tienes un problema serio.</p>
+
+      <div class="problem-box">
+        <div class="label">// "La mañana después del síndrome"</div>
+        <p>Cuando hay ciclos, cualquier cambio se propaga en círculo: arreglas A, se rompe B; arreglas B, se rompe A. Te despiertas al día siguiente y nada compila. Es uno de los problemas más dolorosos en sistemas legacy.</p>
+      </div>
+
+      <p><strong>Cómo romper un ciclo</strong>: aplicar <em>DIP</em>. Introduces una interfaz en un paquete neutral, y haces que ambos paquetes dependan de la interfaz en lugar de uno del otro.</p>
+
+      <h4>SDP · Stable Dependencies Principle</h4>
+      <p>"Depende en la dirección de la estabilidad." Lo que es inestable (cambia mucho) debe depender de lo estable (cambia poco), no al revés.</p>
+
+      <p><strong>Fórmula de inestabilidad</strong>:</p>
+      <pre class="code"><span class="com">// I = Ce / (Ca + Ce)
+//
+// Ce = dependencias salientes (efferent couplings)
+//      ¿De cuántos paquetes externos dependo yo?
+// Ca = dependencias entrantes (afferent couplings)
+//      ¿Cuántos paquetes dependen de mí?
+//
+// I = 0   → totalmente estable (muchos dependen, yo no dependo de nadie)
+// I = 1   → totalmente inestable (yo dependo de muchos, nadie depende de mí)</span></pre>
+
+      <h4>SAP · Stable Abstractions Principle</h4>
+      <p>"Lo estable debe ser abstracto." Si un paquete es muy estable (muchos dependen de él), también debe ser <em>abstracto</em>. Si no, sería rígido — imposible extenderlo sin romper a todos sus dependientes.</p>
+
+      <p><strong>Fórmula de abstracción</strong>:</p>
+      <pre class="code"><span class="com">// A = Na / Nc
+//
+// Na = número de clases abstractas e interfaces
+// Nc = número total de clases
+//
+// A = 0   → todo concreto
+// A = 1   → todo abstracto
+//
+// Idealmente: A + I ≈ 1 (zona de equilibrio)</span></pre>
+
+      <div class="signals-box">
+        <div class="label">🔍 Cómo detectar problemas en una arquitectura</div>
+        <ul>
+          <li>¿El módulo de "core" importa cosas del módulo de "ui"? → <strong>SDP violado</strong></li>
+          <li>¿Para usar el paquete A tienes que importar B, C y D? → <strong>ADP violado o CRP mal aplicado</strong></li>
+          <li>¿Un cambio simple toca 5 paquetes distintos? → <strong>CCP violado</strong></li>
+          <li>¿El paquete "estable" del que todos dependen es 100% clases concretas? → <strong>SAP violado</strong></li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <div class="label">⚠ Trampa común</div>
+        <p>Estos principios <strong>parecen teóricos</strong> hasta que estás en un proyecto de 200 módulos. En ese momento, ADP y SDP son lo único entre "todo funciona" y "el sistema entero quebrado por un cambio inocente". Aprenderlos antes de necesitarlos es la jugada inteligente.</p>
+      </div>
 
       <div class="qa-tip">
-        <span class="label">Tip de QA</span>
-        En arquitecturas micro-servicios o modulares, los ciclos de dependencias entre módulos son <em>el</em> indicador de que algo va a quemar en producción cuando alguien haga un cambio inocente. Herramientas como JDepend, Structure101 o ArchUnit (test framework!) te permiten escribir <em>tests de arquitectura</em> que fallan si alguien introduce un ciclo.
+        <span class="label">Tip de QA · Tests de arquitectura</span>
+        En arquitecturas micro-servicios o modulares, los ciclos de dependencias son <em>el</em> indicador de que algo va a quemar en producción. Herramientas como <strong>JDepend</strong>, <strong>Structure101</strong> o <strong>ArchUnit</strong> (este último es un test framework) te permiten escribir <em>tests de arquitectura</em> que fallan si alguien introduce un ciclo o rompe una regla. Hablas con un código que dice: <em>"si tocas esta línea, el build falla"</em>. Eso es deuda técnica controlada.
       </div>
+
+      <div class="remember-box">
+        <div class="label">★ Para recordar</div>
+        <p><strong>Cohesión</strong> (REP, CRP, CCP): qué meto adentro. <strong>Acoplamiento</strong> (ADP, SDP, SAP): cómo me conecto. <em>Ciclos = muerte.</em></p>
+      </div>
+
+      <div class="source-cite">Basado en: Resumen Diseño II + Robert C. Martin "Clean Architecture" / "Agile Software Development".</div>
     `
   }
 ];

@@ -1095,6 +1095,76 @@
   }
   ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
+  /* ============ MOTION & MICRO-INTERACTIONS ============ */
+  /* UI/UX Pro Max checklist: cursor-pointer, smooth transitions 150-300ms,
+     hover states, focus-visible, prefers-reduced-motion respected */
+
+  /* Everything clickable gets a pointer cursor */
+  button, .topic-card, .chip, .option, .flashcard,
+  .topic-progress-row, .nav-links button, .theme-toggle,
+  .icon-btn, [onclick] { cursor: pointer; }
+
+  /* Visible focus states for keyboard navigation (a11y) */
+  button:focus-visible,
+  .chip:focus-visible,
+  .option:focus-visible,
+  .topic-card:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  button:focus:not(:focus-visible) { outline: none; }
+
+  /* Motion: elements that animate in start hidden (JS reveals them).
+     Fallback below keeps them visible if JS/Motion never runs. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  /* Press feedback on interactive elements */
+  .topic-card:active,
+  .chip:active,
+  .btn-primary:active,
+  .btn-ghost:active,
+  .judge-btn:active,
+  .icon-btn:active,
+  .mark-toggle:active { transform: scale(0.97); }
+
+  .btn-primary, .btn-ghost, .chip, .icon-btn, .judge-btn,
+  .topic-card, .mark-toggle, .nav-links button, .theme-toggle,
+  .back-btn, .btn-mini, .option {
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease,
+                box-shadow 0.2s ease;
+  }
+
+  .topic-card { will-change: transform; }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Tabular figures so animated counters don't jump width */
+  .stat .n, .progress-header .pct, .results .score-big,
+  .progress-stat .n { font-variant-numeric: tabular-nums; }
+
+  /* Respect users who prefer reduced motion — CRITICAL a11y rule */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .brand .dot { animation: none !important; }
+  }
+
   /* ============ PROGRESS DASHBOARD ============ */
   .progress-dashboard {
     background: var(--paper-warm);
@@ -4733,5 +4803,175 @@ renderTopicGrid();
 renderQuizSetup();
 renderFlashFilter();
 </script>
+
+<!-- ============================================================
+     MOTION — fluid animations via the Motion library (motion.dev)
+     Loaded as an ES module from CDN. Degrades gracefully:
+     if it fails to load, the site stays fully functional and visible.
+     ============================================================ -->
+<script type="module">
+  // Respect reduced-motion: skip all JS animation entirely
+  const prefersReduced = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  let motion = null;
+  if (!prefersReduced) {
+    try {
+      motion = await import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm');
+    } catch (e) {
+      motion = null; // CDN blocked/offline — fall back to no animation
+    }
+  }
+
+  // Helper: make sure any .reveal elements are visible even if Motion fails
+  function forceVisible() {
+    document.querySelectorAll('.reveal').forEach(el => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  }
+
+  if (!motion) {
+    forceVisible();
+  } else {
+    const { animate, inView, stagger, hover } = motion;
+
+    /* ---- 1. Hero entrance: title, lede, stats cascade in ---- */
+    const heroBits = document.querySelectorAll(
+      '.hero .eyebrow, .hero h1, .hero .lede, .hero .stats .stat'
+    );
+    if (heroBits.length) {
+      animate(
+        heroBits,
+        { opacity: [0, 1], y: [28, 0] },
+        { duration: 0.7, delay: stagger(0.08), ease: [0.22, 1, 0.36, 1] }
+      );
+    }
+
+    /* ---- 2. Animate the brand dot with a gentle float ---- */
+    const dot = document.querySelector('.brand .dot');
+    if (dot) {
+      animate(
+        dot,
+        { rotate: [45, 405] },
+        { duration: 8, repeat: Infinity, ease: 'linear' }
+      );
+    }
+
+    /* ---- 3. Scroll-reveal: section headers, cards, dashboards ---- */
+    // We tag these dynamically so the markup stays clean.
+    function revealOnScroll(selector, opts = {}) {
+      inView(selector, (el) => {
+        animate(
+          el,
+          { opacity: [0, 1], y: [opts.y ?? 24, 0] },
+          {
+            duration: opts.duration ?? 0.6,
+            ease: [0.22, 1, 0.36, 1]
+          }
+        );
+        return () => {}; // run once per element
+      }, { amount: opts.amount ?? 0.15 });
+    }
+
+    revealOnScroll('.section-head');
+    revealOnScroll('.progress-dashboard', { y: 30 });
+    revealOnScroll('.qa-tip', { y: 18 });
+    revealOnScroll('.analogy', { y: 18 });
+    revealOnScroll('.remember-box', { y: 20 });
+    revealOnScroll('.tldr', { y: 16 });
+    revealOnScroll('.comparison', { y: 22 });
+    revealOnScroll('pre.code', { y: 18 });
+    revealOnScroll('.topic-progress-grid', { y: 20 });
+    revealOnScroll('.signals-box', { y: 18 });
+    revealOnScroll('.trap-box', { y: 18 });
+    revealOnScroll('.problem-box', { y: 18 });
+
+    /* ---- 4. Stagger the "Cómo usar" cards & mindset grid ---- */
+    inView('.topic-grid', (container) => {
+      const cards = container.querySelectorAll('.topic-card');
+      if (cards.length) {
+        animate(
+          cards,
+          { opacity: [0, 1], y: [30, 0], scale: [0.96, 1] },
+          { duration: 0.5, delay: stagger(0.06), ease: [0.22, 1, 0.36, 1] }
+        );
+      }
+      return () => {};
+    }, { amount: 0.1 });
+
+    /* ---- 5. Hover lift on topic cards (spring physics) ---- */
+    function attachCardHover() {
+      document.querySelectorAll('.topic-card').forEach(card => {
+        if (card.dataset.hoverBound) return;
+        card.dataset.hoverBound = '1';
+        hover(card, (element) => {
+          animate(element, { y: -6, scale: 1.02 },
+            { type: 'spring', stiffness: 400, damping: 25 });
+          return () =>
+            animate(element, { y: 0, scale: 1 },
+              { type: 'spring', stiffness: 400, damping: 25 });
+        });
+      });
+    }
+    attachCardHover();
+
+    /* ---- 6. Animated count-up for dashboard numbers ---- */
+    function countUp(el, target, suffix = '') {
+      const num = parseInt(target, 10);
+      if (isNaN(num)) return;
+      animate(0, num, {
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1],
+        onUpdate: (v) => { el.textContent = Math.round(v) + suffix; }
+      });
+    }
+    inView('.progress-dashboard', () => {
+      const pct = document.getElementById('global-pct');
+      if (pct) {
+        const target = pct.textContent;
+        countUp(pct, target, '%');
+      }
+      return () => {};
+    }, { amount: 0.4 });
+
+    /* ---- 7. Re-arm animations when views switch ---- */
+    // The SPA swaps views; re-bind hovers and reveal new content.
+    const origSetView = window.setView;
+    if (typeof origSetView === 'function') {
+      window.setView = function (view) {
+        origSetView(view);
+        // give the DOM a tick to render, then animate
+        requestAnimationFrame(() => {
+          attachCardHover();
+          if (view === 'tutorial') {
+            const cards = document.querySelectorAll('#topic-grid .topic-card');
+            if (cards.length) {
+              animate(cards,
+                { opacity: [0, 1], y: [24, 0] },
+                { duration: 0.45, delay: stagger(0.04),
+                  ease: [0.22, 1, 0.36, 1] });
+            }
+          }
+        });
+      };
+    }
+
+    /* ---- 8. Flashcard flip gets a springy scale pulse ---- */
+    const origFlip = window.flipCard;
+    if (typeof origFlip === 'function') {
+      window.flipCard = function () {
+        origFlip();
+        const card = document.getElementById('flashcard');
+        if (card) {
+          animate(card, { scale: [1, 1.03, 1] },
+            { duration: 0.4, ease: [0.34, 1.56, 0.64, 1] });
+        }
+      };
+    }
+  }
+</script>
 </body>
 </html>
+
